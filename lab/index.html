@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head>
+<link rel="canonical" href="https://vvtol.com/lab/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Active vibration isolation · VVTOL Lab</title>
+<meta name="description" content="Explore active vibration isolation in a one-axis simulation with velocity feedback. An interactive engineering note by Sergey Teterin.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#060b12;--panel:#0d1521;--line:#253040;--text:#f2f6fd;--sub:#afbed1;--blue:#52c7ff;--orange:#ff975d;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;background:radial-gradient(ellipse at 29% 10%,#10213980,transparent 58%),var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:100vh}
+button,a,input{touch-action:manipulation}
+button,a{color:inherit;font:inherit;text-decoration:none}
+button{border:none;background:none;cursor:pointer;padding:0}
+button:hover,a:hover{color:white;filter:brightness(1.2)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+header{background:#05090ff5;border-bottom:1px solid #ffffff14}
+.wrap{width:min(1170px,91%);margin:auto}
+nav,.row,.title,.legend,.value,.pair,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:74px;font-size:14px;color:var(--sub)}
+.brand{display:flex;align-items:center;gap:18px}
+.logo{width:128px;height:53px;display:grid;place-content:center;overflow:hidden}
+.logo img{height:148px}
+.brand span{padding-left:18px;border-left:1px solid #344051;line-height:1.55}
+.pair{gap:26px}
+.lang{border:1px solid #2e3948;border-radius:8px;display:flex;overflow:hidden;padding:3px;gap:2px}
+.lang button{font:600 13px/1.2 var(--mono);padding:6px 9px;border-radius:5px}
+.lang [aria-pressed=true]{color:white;background:#2b384b}
+.title{margin:36px 0 25px;align-items:flex-end}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,3.8vw,52px);font-weight:620;letter-spacing:-.043em;line-height:1.1}
+.title p{color:var(--sub);margin-top:11px;font-size:17px}
+.panel{display:grid;grid-template-columns:42% 58%;grid-template-areas:'rig plot' 'controls controls';border:1px solid #2a384a;border-radius:18px;overflow:hidden;background:var(--panel);box-shadow:0 12px 45px #0002}
+.rig{grid-area:rig;background:radial-gradient(ellipse at 50% 49%,#1d3853aa,transparent 67%),linear-gradient(150deg,#111f30,#0a121e);position:relative;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;border-right:1px solid var(--line)}
+.rig:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#91bfff24 1px,transparent 1px);background-size:18px 18px;z-index:-1;mask-image:linear-gradient(transparent 3%,black 40%,black 80%,transparent)}
+.rig .row{padding:21px 23px 0}
+h2{font-size:19px;letter-spacing:-.024em;font-weight:600}
+#pause,.reset{display:inline-flex;align-items:center;gap:7px;color:var(--sub);font-size:14px;min-height:36px}
+#pause svg,.reset svg{width:16px;height:16px}
+#rigSvg{width:100%;display:block;max-height:330px;overflow:visible}
+.rig .caption{color:var(--sub);font-size:13px;text-align:center;padding:3px 12px 17px}
+.plot{grid-area:plot;min-width:0;padding:24px 28px 17px;background:linear-gradient(135deg,#101b29,#0c131e)}
+.legend{justify-content:flex-start;gap:22px;font-size:14px;color:var(--sub);margin:12px 0 7px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend span:before{content:"";display:inline-block;width:23px;border-top:3px solid var(--blue)}
+.legend span:last-child:before{border-top:2px dashed var(--orange)}
+#chart{display:block;width:100%;height:228px;cursor:crosshair;touch-action:pan-y;user-select:none;overflow:visible}
+#chart text{font:13px var(--mono);fill:#acbcd0}
+.data{display:grid;grid-template-columns:1fr 1fr 1fr;padding-top:14px;border-top:1px solid var(--line);margin-top:6px}
+.data div+div{padding-left:20px;border-left:1px solid var(--line)}
+.data small{font-size:14px;color:var(--sub);display:block}
+.data b{font:500 24px/1.35 var(--mono);letter-spacing:-.055em;white-space:nowrap}
+.data b i{font:14px var(--mono);letter-spacing:0}
+#ampl,#gainDB{color:var(--blue)}
+.controls{grid-area:controls;display:grid;grid-template-columns:1fr 1fr .68fr;gap:36px;border-top:1px solid #2b394b;background:#111b29;padding:24px 28px 22px}
+.group{min-width:0}
+.value{font-size:15px;line-height:1.2;font-weight:500;min-height:29px}
+.value output{font:600 17px var(--mono);white-space:nowrap;color:var(--blue)}
+input[type=range]{appearance:none;width:100%;margin:7px 0 0;height:32px;background:transparent;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:linear-gradient(90deg,var(--blue) var(--pct),#35445a var(--pct))}
+input[type=range]::-moz-range-track{height:5px;border-radius:9px;background:linear-gradient(90deg,var(--blue) var(--pct),#35445a var(--pct))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;background:#d6f1ff;box-shadow:0 0 0 4px #4ccaff25;border:3px solid var(--blue);border-radius:50%;margin-top:-6.5px}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;background:#d6f1ff;border:3px solid var(--blue);border-radius:50%}
+.scale{font:13px/1.4 var(--mono);color:var(--sub);position:relative;margin-top:3px}
+#res{color:var(--blue);font:14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border-bottom:1px dashed #52c7ff80;position:absolute;left:40%;transform:translateX(-50%);white-space:nowrap;padding:3px}
+.toggle{border-radius:10px;background:#080f19;border:1px solid #2c394a;padding:4px;display:flex;margin-top:9px}
+.toggle button{flex:1;padding:9px 4px;color:#b9c9dd;font-size:15px;border-radius:7px;font-weight:560}
+#on[aria-pressed=true]{background:#53c7ff;color:#061a2b}
+#off[aria-pressed=true]{background:var(--orange);color:#281608}
+.off #ampl,.off #gainDB{color:var(--orange)}
+.off #activeKey{opacity:.54}
+.off #kvGroup{opacity:.48}
+input:disabled{cursor:default}
+.insight{display:flex;gap:13px;align-items:flex-start;margin:22px 4px 24px;color:#c5d5e9;font-size:16px}
+.insight svg{flex:none;color:var(--blue);margin-top:1px}
+details{border-block:1px solid var(--line);color:var(--sub);margin-bottom:20px}
+summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:16px 3px;color:#e1e9f4;font-size:16px;font-weight:520;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:22px var(--mono);color:var(--sub)}
+details[open] summary:after{content:'−'}
+.notes{padding:0 3px 23px;max-width:980px}
+.notes p+p{margin-top:10px}
+.formula{color:#d8efff;font:17px/1.7 var(--mono)}
+footer{padding:4px 0 30px;color:var(--sub);font-size:14px}
+footer a{color:var(--blue)}
+@media(max-width:980px){.wrap{width:94%}.controls{gap:22px;padding:20px}.data b{font-size:20px}.data div+div{padding-left:11px}.data small{font-size:13px}.plot{padding:20px 16px}.rig .row{padding:16px 15px 0}.value{font-size:14px}.value output{font-size:15px}.panel{grid-template-columns:41% 59%}}
+@media(max-width:780px){
+.wrap{max-width:600px;width:94%}nav{height:61px}.brand{gap:8px}.brand span{display:none}.logo{width:110px}.logo img{height:125px}.pair{gap:13px}
+.title{margin:24px 3px 20px}h1{font-size:clamp(27px,6.9vw,38px)}.title p{font-size:15px;margin-top:8px}.panel{display:flex;flex-direction:column;border-radius:14px}
+.rig{border:0}.rig .row{padding:11px 16px 0}#rigSvg{max-height:244px}.rig .caption{font-size:12px;padding:0 10px 12px}.controls{order:1;display:flex;flex-direction:column;gap:14px;padding:14px 18px 16px}.feedback{order:-1;display:flex;align-items:center;justify-content:space-between;gap:8px}.toggle{margin:0;width:46%}.toggle button{padding:7px 3px;font-size:14px}
+.value{font-size:15px;min-height:22px}input[type=range]{margin:2px 0 0}.scale{margin-top:0}
+.plot{order:2;border-top:1px solid var(--line);padding:18px 14px}#chart{height:210px}.data b{font-size:clamp(16px,4.7vw,22px)}.data b i{font-size:12px}.data small{font-size:12px}.data{grid-template-columns:1fr 1fr 1fr}.data div+div{padding-left:8px}.legend{gap:14px;font-size:13px}h2{font-size:17px}.insight{font-size:15px}footer{flex-wrap:wrap;font-size:13px}
+}
+@media(max-width:385px){.pair>a{display:none}.plot{padding-inline:10px}.data b{font-size:16px}.data small{font-size:12px}.controls{padding-inline:12px}.value{font-size:14px}}
+.brand .logo{display:flex;align-items:center;gap:6px;color:white;font:700 22px/1 Arial,sans-serif;letter-spacing:.04em;width:auto}.logo svg{width:34px;height:30px}@media(max-width:400px){.brand .logo{font-size:17px}.logo svg{width:25px}.pair{gap:7px}nav.wrap{font-size:12px;gap:5px}}
+</style></head>
+<body>
+<header><nav class="wrap"><a class="brand" href="../"><div class="logo"><svg viewBox="0 0 42 32" width="38" height="30" aria-hidden="true" style="fill:currentColor;stroke:none"><path fill="#71cfff" d="M0 4h8l10 18L29 4h8L20 31h-5z"/><path fill="#f3f9ff" d="M12 4h11l-5.5 10z"/><path fill="#ff8947" d="M31 19 42 2v13z"/></svg>VVTOL</div><span>Sergey Teterin</span></a>
+<div class="pair"><a href="../#active-vibration-isolation" data-i="project">View project</a><div class="lang"><button id="en">EN</button><button id="ru">RU</button></div></div></nav></header>
+<main class="wrap">
+<div class="title"><div><h1 data-i="title">Active vibration isolation</h1><p data-i="lead">Change the base frequency and compare the platform motion with feedback on and off.</p></div></div>
+<div class="panel">
+<section class="rig"><div class="row"><h2 data-i="rig">1-DOF simulation</h2><button id="pause"><svg viewBox="0 0 16 16" fill="currentColor"><path id="playIcon"/></svg><span></span></button></div>
+<svg id="rigSvg" viewBox="0 0 480 326" role="img"></svg>
+<p class="caption" data-i="caption">Illustrative model · Magnified motion at a fixed playback rate</p></section>
+<section class="plot">
+<div class="row"><h2 data-i="plot">Transmissibility</h2><button class="reset" id="reset"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a7 7 0 1 1 1 7M4 3v5h5"/></svg><span data-i="reset">Reset</span></button></div>
+<div class="legend"><span id="activeKey" data-i="active">Active control</span><span data-i="passive">Passive suspension</span></div>
+<svg id="chart" role="img"></svg>
+<div class="data">
+<div><small data-i="base">Base</small><b id="baseVal"></b></div>
+<div><small data-i="plate">Platform</small><b id="ampl"></b></div>
+<div><small data-i="gain">Gain</small><b id="gainDB"></b></div>
+</div></section>
+<div class="controls">
+<div class="group"><div class="value"><label for="freq" data-i="freq">Base frequency</label><output id="freqVal" for="freq"></output></div><input id="freq" type="range" min="0" max="2000" step="1"><div class="scale row"><span>0.3</span><button id="res" data-i="res">Natural frequency</button><span>30</span></div></div>
+<div class="group" id="kvGroup"><div class="value"><label for="kv" data-i="kv">Velocity gain</label><output id="kvVal" for="kv"></output></div><input id="kv" type="range" min="0" max="800" step="5"><div class="scale row"><span>0</span><span>800</span></div></div>
+<div class="group feedback"><div class="value" data-i="feedback" id="fbLabel">Velocity feedback</div><div role="group" aria-labelledby="fbLabel" class="toggle"><button id="off" data-i="off">Off</button><button id="on" data-i="on">On</button></div></div>
+</div></div>
+<div class="insight"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v2"/></svg><p id="result" aria-live="polite"></p></div>
+<details><summary data-i="more">Model and assumptions</summary><div class="notes"><p data-i="notes"></p><p class="formula">mẍ + c(ẋ − ẏ) + k(x − y) = −Kᵥẋ</p><p data-i="constants"></p><p data-i="limits"></p></div></details>
+<footer><span>Sergey Teterin · VVTOL</span><a href="../#active-vibration-isolation" data-i="project">View project</a></footer>
+</main><script src="model.js"></script><script src="lab.js?v=3"></script></body></html>
