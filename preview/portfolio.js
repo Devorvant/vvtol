@@ -8,7 +8,39 @@ const featured=[
   ['uav-autonomous','eVTOL · Tiltrotor concept'],
   ['active-vibration-isolation','Isolation platform · Concept']
 ];
-let visible=0,start;
+const hero=document.querySelector('.hero');
+const rotation=byId('rotation');
+const slideDelay=6000;
+let visible=0,start,timer,paused=false,hoveringLink=false;
+function scheduleSlide(){
+  clearTimeout(timer);
+  if(!rotation || paused || document.hidden || hoveringLink || start ||
+     document.activeElement===byId('featured') || document.querySelector('dialog[open]')) return;
+  timer=setTimeout(()=>setFrame(visible+1),slideDelay);
+}
+function setPaused(value){
+  paused=value;
+  rotation.classList.toggle('paused',paused);
+  rotation.title=paused?'Play slideshow':'Pause slideshow';
+  rotation.setAttribute('aria-label',rotation.title);
+  byId('featured').setAttribute('aria-live',paused?'polite':'off');
+  scheduleSlide();
+}
+if(rotation && frames.length>1){
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  setPaused(motion.matches);
+  rotation.hidden=false;
+  rotation.onclick=()=>setPaused(!paused);
+  motion.addEventListener('change',e=>{if(e.matches)setPaused(true)});
+  document.addEventListener('visibilitychange',scheduleSlide);
+  const caption=byId('featured');
+  caption.addEventListener('focus',scheduleSlide);
+  caption.addEventListener('blur',scheduleSlide);
+  caption.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='mouse'){hoveringLink=true;scheduleSlide()}
+  });
+  caption.addEventListener('pointerleave',()=>{hoveringLink=false;scheduleSlide()});
+}
 function setFrame(i){
   visible=(i+frames.length)%frames.length;
   frames.forEach((b,j)=>{
@@ -18,6 +50,7 @@ function setFrame(i){
   });
   const [id,title]=featured[visible];
   byId('featured').href='#'+id;byId('featured').textContent=title;
+  scheduleSlide();
 }
 frames.forEach((button,i)=>{
   button.onclick=()=>setFrame(i);
@@ -27,13 +60,14 @@ frames.forEach((button,i)=>{
     }
   };
 });
-const hero=document.querySelector('.hero');
-hero?.addEventListener('touchstart',e=>start=e.touches[0],{passive:true});
+hero?.addEventListener('touchstart',e=>{start=e.touches[0];scheduleSlide()},{passive:true});
+hero?.addEventListener('touchcancel',()=>{start=null;scheduleSlide()},{passive:true});
 hero?.addEventListener('touchend',e=>{
   if(!start)return;
   const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
-  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6)setFrame(visible-Math.sign(dx));
   start=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6)setFrame(visible-Math.sign(dx));
+  else scheduleSlide();
 },{passive:true});
 const filters=all('.filters button');
 function filter(by){
@@ -61,6 +95,7 @@ function syncProject() {
     match.showModal();
     match.scrollTop = 0;
   }
+  scheduleSlide();
 }
 function dismissProject() {
   if (history.state?.projectOpened) history.back();
