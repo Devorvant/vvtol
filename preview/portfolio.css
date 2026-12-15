@@ -30,9 +30,17 @@ nav a:hover,footer a:hover,.contactlinks a:hover,#featured:hover,.view,.plain,.l
 .hero{background:#070f1c;position:relative;isolation:isolate;border-bottom:1px solid var(--border)}
 .photos,.photos img,.photos:after,.hero:before{position:absolute;inset:0}
 .photos{z-index:-2;overflow:hidden}
-.photos img{width:69%;left:auto;height:100%;object-fit:cover;opacity:0;transition:opacity .85s ease;object-position:center 48%}
-.photos img.shown{opacity:1}
-.photos:after{content:'';background:linear-gradient(90deg,#070f1c 0%,#070f1c 31%,#070f1ce3 38%,#070f1c73 53%,#06101c08 76%),linear-gradient(0deg,#070f1cf7,#070f1c81 18%,#09162a0d 52%,#09152546)}
+.photos img{width:69%;left:auto;height:100%;object-fit:cover;opacity:0;object-position:center 48%}
+.photos img.shown{opacity:1;z-index:1}
+/* The previous photo stays underneath until the new one is fully opaque. */
+@media(prefers-reduced-motion:no-preference){
+ .photos{--dissolve:2.6s}
+ .photos img.previous{animation:hold-photo var(--dissolve) linear}
+ .photos img.entering{animation:reveal-photo var(--dissolve) cubic-bezier(.36,.08,.64,.92)}
+}
+@keyframes hold-photo{from,to{opacity:1}}
+@keyframes reveal-photo{from{opacity:0}to{opacity:1}}
+.photos:after{z-index:2;content:'';background:linear-gradient(90deg,#070f1c 0%,#070f1c 31%,#070f1ce3 38%,#070f1c73 53%,#06101c08 76%),linear-gradient(0deg,#070f1cf7,#070f1c81 18%,#09162a0d 52%,#09152546)}
 .hero:before{z-index:-1;content:'';inset:0 45% 0 0;background-image:linear-gradient(90deg,#8ebcf00c 1px,transparent 1px),linear-gradient(#8ebcf00c 1px,transparent 1px);background-size:50px 50px;mask-image:linear-gradient(90deg,#000,transparent)}
 .herogrid{display:grid;grid-template-columns:52% 48%;align-items:center;min-height:clamp(484px,38.3vw,600px);position:relative}
 .pitch{padding:60px 0}

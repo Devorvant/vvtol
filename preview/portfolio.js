@@ -42,9 +42,13 @@ if(rotation && frames.length>1){
   caption.addEventListener('pointerleave',()=>{hoveringLink=false;scheduleSlide()});
 }
 function setFrame(i){
+  const previous=visible;
   visible=(i+frames.length)%frames.length;
+  if(previous===visible){scheduleSlide();return;}
   frames.forEach((b,j)=>{
     b.setAttribute('aria-pressed',j===visible);
+    photos[j].classList.toggle('previous',j===previous);
+    photos[j].classList.toggle('entering',j===visible);
     photos[j].classList.toggle('shown',j===visible);
     photos[j].setAttribute('aria-hidden',j!==visible);
   });
