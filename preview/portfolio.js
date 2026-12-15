@@ -110,6 +110,15 @@ function dismissProject() {
   }
 }
 if (projects.length) {
+  // Pin a shorter column only once its last line can be read.
+  if ('ResizeObserver' in window) {
+    const sizes = new ResizeObserver(entries => {
+      for (const {target, contentRect} of entries) {
+        if (contentRect.height) target.style.setProperty('--column-height', Math.ceil(contentRect.height) + 'px');
+      }
+    });
+    all('dialog .inside > div').forEach(column => sizes.observe(column));
+  }
   document.addEventListener('click', e => {
     const link = e.target.closest('a');
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;

@@ -311,3 +311,44 @@ figcaption{font-size:13px;color:var(--dim);margin-top:12px}
   .services-list summary{padding:17px 0}
   .byline{flex-wrap:wrap;row-gap:0}
 }
+
+/* Project notes and full photographic sequences */
+dialog[data-project]{overflow-y:auto;scroll-padding-top:88px}
+dialog .inside{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);overflow-wrap:anywhere}
+dialog .project-copy,dialog .project-plates{position:sticky;top:min(91px,calc(90dvh - var(--column-height,100vh) - 24px))}
+dialog .modal-section-title{color:var(--ink);font-size:19px;letter-spacing:-.02em;line-height:1.28;margin:25px 0 9px}
+dialog .project-intro h3{margin-top:14px;font-size:23px}
+dialog .project-details>.modal-text:first-child{margin-top:12px}
+dialog .modal-role{font-size:15px;line-height:1.48}
+dialog .modal-text ul{margin-bottom:0}
+dialog .modal-tags{gap:6px}
+dialog .modal-tag{font-size:13px;color:#cce9ff}
+dialog .modal-image-block{margin:0}
+dialog .modal-image-block+.modal-image-block{margin-top:26px}
+dialog .modal-image-block>a{display:block;border-radius:9px;background:#091320;overflow:hidden}
+dialog .modal-image-block>a:hover{outline:1px solid var(--blue)}
+dialog .modal-image-block img{max-height:min(480px,58dvh)}
+dialog .modal-caption{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;line-height:1.45;margin:10px 0 0}
+dialog .modal-caption a{color:var(--blue);white-space:nowrap;align-self:start}
+dialog .modal-caption a:hover{text-decoration:underline}
+dialog .plate-number{color:#a7bfd4;white-space:nowrap;font-size:12px;line-height:1.7;font-variant-numeric:tabular-nums}
+dialog .project-supplement{border-top:1px solid var(--border);margin-top:22px}
+dialog .project-title{margin:16px 0 3px}
+dialog .chip-row{margin-top:9px}
+dialog .result-value{font-size:19px;font-weight:bold}
+@media(max-width:860px){
+ dialog .inside{grid-template-columns:minmax(0,1fr);gap:22px}
+ dialog .project-copy,dialog .project-plates{display:contents;position:static}
+ dialog .project-intro{order:-2}
+ dialog .project-plates>figure:first-child{order:-1}
+ dialog .modal-image-block+.modal-image-block,dialog .project-details>:first-child,dialog .project-supplement{margin-top:0}
+ dialog .project-supplement{border:0}
+ dialog .project-details>.modal-text:first-child,dialog .project-supplement>:first-child{margin-top:0}
+ dialog .modal-caption{font-size:13px}
+}
+@media(max-width:540px){
+ dialog .modal-caption{grid-template-columns:1fr auto;align-items:center}
+ dialog .modal-caption span:nth-child(2){grid-area:2/1/3/3}
+ dialog .modal-caption a{padding:5px 0;margin:-5px 0}
+ dialog .project-intro h3{font-size:20px}
+}

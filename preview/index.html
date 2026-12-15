@@ -6,8 +6,8 @@
 <meta name="description" content="Explore Sergey Teterin’s engineering research, flight simulations, precision mechatronics and opportunities for joint experiments.">
 <meta name="theme-color" content="#080f18">
 <link rel="preload" href="fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=5">
-<script src="portfolio.js?v=4" defer></script>
+<link rel="stylesheet" href="portfolio.css?v=8">
+<script src="portfolio.js?v=5" defer></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -138,40 +138,178 @@
 </div></section>
 <dialog data-project="uav-autonomous" aria-labelledby="title-uav-autonomous">
 <div class="dialoghead"><h2 id="title-uav-autonomous">Tiltrotor eVTOL</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
-<div class="inside"><div><div class="modal-role">Flight dynamics · Simulation</div><h3 class="modal-section-title">Where does the power go during transition?</h3>
-<div class="modal-text"><p>As the rotors tilt forward, the wing gradually takes over the job of supporting the aircraft. Power demand changes throughout the manoeuvre.</p><p>The plots show one simulated acceleration from 5 to 207 km/h. Read rotor angle, pitch, speed and power on the same time axis to see how they change together. The aircraft image is a concept rendering.</p></div><div><a class="plain" href="#partnerships">Explore a joint study →</a></div></div>
-<div class="modal-image-block"><a href="../r1.jpg" target="_blank" rel="noopener"><img src="../r1.jpg" loading="lazy" alt="Simulated transition from hover toward forward flight."></a><p class="modal-caption">Simulated transition from hover toward forward flight.</p>
-<div class="media-links"><a href="../r1.jpg" target="_blank" rel="noopener">Full size ↗</a><a href="../uav_autonomous.jpg" target="_blank" rel="noopener">Aircraft concept ↗</a></div></div></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Lead Control Systems &amp; AI Engineer</div>
+<h3 class="modal-section-title">Where does the power go during transition?</h3>
+<div class="modal-text"><p>As the rotors tilt forward, the wing gradually takes over the job of supporting the aircraft. Power demand changes throughout the manoeuvre.</p><p> Development of a flight control and stabilization system for an autonomous UAV based on a tiltrotor configuration (eVTOL). The project included modelling of flight dynamics, control algorithms and energy optimization in MATLAB/Simulink. </p></div></div>
+<div class="project-details"><div class="modal-text"><p> AI-based flight stability control and trajectory planning modules were implemented in Python and integrated with the onboard computer. Hardware-in-the-loop (HIL) simulation and testing were conducted to validate real-time performance. </p>
+<p> Results: improved flight stability, optimized power consumption and validated autonomous takeoff and landing scenarios. </p>
+<h3 class="modal-section-title">Skills and deliverables</h3>
+<ul> <li>MATLAB / Simulink – flight dynamics modelling and control design.</li> <li>Python – AI-based control modules and integration with onboard computer.</li> <li>Aerodynamic and energy analysis of eVTOL configuration.</li> <li>HIL simulation, test data analysis, performance tuning.</li> </ul>
+<div class="modal-tags"> <span class="modal-tag">MATLAB</span> <span class="modal-tag">Simulink</span> <span class="modal-tag">Python</span> <span class="modal-tag">UAV / eVTOL</span> <span class="modal-tag">Flight Dynamics</span> <span class="modal-tag">Machine Learning</span> </div></div>
+<a class="plain" href="#partnerships">Explore a joint study →</a></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="../uav_autonomous.jpg" target="_blank" rel="noopener" aria-label="Open full size: Autonomous tiltrotor UAV concept render"><img src="../uav_autonomous.jpg" width="1000" height="714" loading="lazy" decoding="async" alt="Autonomous tiltrotor UAV concept render"></a>
+<figcaption class="modal-caption"><span class="plate-number">01 / 02</span><span>Concept render of the autonomous tiltrotor UAV (eVTOL) used for control system design.</span><a href="../uav_autonomous.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 1">Full size ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../r1.jpg" target="_blank" rel="noopener" aria-label="Open full size: Flight dynamics response plots"><img src="../r1.jpg" width="1048" height="797" loading="lazy" decoding="async" alt="Flight dynamics response plots"></a>
+<figcaption class="modal-caption"><span class="plate-number">02 / 02</span><span>Simulated transition from 5 to 207 km/h. The plots compare rotor angle, attitude, load factors, pitch rate, speed and power demand over the same time interval.</span><a href="../r1.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 2">Full size ↗</a></figcaption>
+</figure>
+</div>
+</div>
 </dialog><dialog data-project="active-vibration-isolation" aria-labelledby="title-active-vibration-isolation">
 <div class="dialoghead"><h2 id="title-active-vibration-isolation">Active vibration isolation</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
-<div class="inside"><div><div class="modal-role">Mechatronics · Experimental hardware</div><h3 class="modal-section-title">How much motion reaches the platform?</h3>
-<div class="modal-text"><p>On the single-axis bench, I compare measured displacement and velocity with the model. A voice-coil actuator applies the force commanded by the feedback controller.</p><p>The six-axis concept extends this question to three translations and three rotations. The interactive lab isolates one axis so you can change the feedback gain and compare the two responses.</p></div><a class="action inline" href="lab/">Run simulation</a><div><a class="plain" href="#partnerships">Explore a joint study →</a></div></div>
-<div class="modal-image-block"><a href="bench.avif" target="_blank" rel="noopener"><img src="bench.avif" loading="lazy" alt="Photographs of the experimental single-axis bench."></a><p class="modal-caption">Photographs of the experimental single-axis bench.</p>
-<div class="media-links"><a href="bench.avif" target="_blank" rel="noopener">Full size ↗</a><a href="../vibration-isolation-concept.webp" target="_blank" rel="noopener">Six-axis concept ↗</a></div></div></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Control Systems &amp; Mechatronics Developer · CIF MSU</div>
+<h3 class="modal-section-title">How much motion reaches the platform?</h3>
+<div class="modal-text"><p>Development of an active vibration isolation and stabilization platform for precision scientific and industrial equipment. The work combines multi-axis feedback control, system dynamics, sensing, actuator integration and custom electronics.</p><p>On the single-axis bench, I compare measured displacement and velocity with the model. A voice-coil actuator applies the force commanded by the feedback controller.</p><a class="action inline" href="lab/">Run simulation</a></div></div>
+<div class="project-details"><h3 class="modal-section-title">My contribution</h3>
+<div class="modal-text"> <ul> <li>Developing control algorithms for six-degree-of-freedom vibration isolation, stabilization and active damping.</li> <li>Modeling and analyzing system dynamics, mechanical resonances and closed-loop behavior.</li> <li>Integrating voice-coil actuators, spring suspension, geophones and position sensors.</li> <li>Developing custom control electronics and actuator drive systems.</li> <li>Working on the interaction between the mechanical platform, sensors and feedback controller.</li> </ul> </div>
+<h3 class="modal-section-title">Collaboration</h3>
+<div class="modal-text"> Collaboration on precision engineering projects with Asferika and Nanotronika. </div>
+<h3 class="modal-section-title">Technical areas</h3>
+<div class="modal-tags"> <span class="modal-tag">Control Systems</span> <span class="modal-tag">Mechatronics</span> <span class="modal-tag">Active Vibration Isolation</span> <span class="modal-tag">6-DoF Stabilization</span> <span class="modal-tag">Dynamic Modeling</span> <span class="modal-tag">Feedback Control</span> <span class="modal-tag">Voice-Coil Actuators</span> <span class="modal-tag">Precision Engineering</span> </div>
+<a class="plain" href="#partnerships">Explore a joint study →</a></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="bench.avif" target="_blank" rel="noopener" aria-label="Open full size: Photo collage showing three views of the assembled experimental 1-DoF active vibration isolation test bench"><img src="bench.avif" width="560" height="420" loading="lazy" decoding="async" alt="Photo collage showing three views of the assembled experimental 1-DoF active vibration isolation test bench"></a>
+<figcaption class="modal-caption"><span class="plate-number">01 / 02</span><span>Experimental 1-DoF test bench — real hardware prototype for vibration control research.</span><a href="bench.avif" target="_blank" rel="noopener" aria-label="Full size, figure 1">Full size ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../vibration-isolation-concept.webp" target="_blank" rel="noopener" aria-label="Open full size: Concept illustration of a platform with spring suspension and active actuators"><img src="../vibration-isolation-concept.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Concept illustration of a platform with spring suspension and active actuators"></a>
+<figcaption class="modal-caption"><span class="plate-number">02 / 02</span><span>Concept illustration — indicative design, not the actual project hardware.</span><a href="../vibration-isolation-concept.webp" target="_blank" rel="noopener" aria-label="Full size, figure 2">Full size ↗</a></figcaption>
+</figure>
+<div class="project-supplement"><h3 class="modal-section-title">System focus</h3>
+<div class="vibration-focus"> <div class="project-item"> <div class="project-title">Multi-axis stabilization</div> <div class="project-meta">Control of platform translation and rotation across six degrees of freedom.</div> <div class="chip-row"><span class="chip">X</span><span class="chip">Y</span><span class="chip">Z</span><span class="chip">Roll</span><span class="chip">Pitch</span><span class="chip">Yaw</span></div> </div> <div class="project-item"> <div class="project-title">Sensing &amp; actuation</div> <div class="project-meta">Geophones and position sensors, voice-coil actuators and custom drive electronics.</div> </div> <div class="project-item"> <div class="project-title">Mechanical dynamics</div> <div class="project-meta">Spring suspension, mechanical resonances and coupling between platform motion and feedback control.</div> </div> <div class="project-item"> <div class="project-title">Engineering objective</div> <div class="project-meta">Vibration suppression and motion stabilization for precision scientific and industrial equipment.</div> </div> </div></div></div>
+</div>
 </dialog><dialog data-project="mc21-fcs" aria-labelledby="title-mc21-fcs">
 <div class="dialoghead"><h2 id="title-mc21-fcs">MC-21 flight controls</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
-<div class="inside"><div><div class="modal-role">Aircraft systems · Engineering experience</div><h3 class="modal-section-title">How does the aircraft respond to a pilot input?</h3>
-<div class="modal-text"><p>I developed and simulated automatic flight control algorithms in MATLAB/Simulink, analyzed stability and supported ground and flight tests.</p><p>The longitudinal model shows how the elevator and adjustable stabilizer work together. Comparing predicted and measured responses helps engineers assess how the aircraft handles a change in pitch.</p></div><div><a class="plain" href="about/">About the engineer →</a></div></div>
-<div class="modal-image-block"><a href="../r32.jpg" target="_blank" rel="noopener"><img src="../r32.jpg" loading="lazy" alt="Longitudinal control model for the elevator and stabilizer."></a><p class="modal-caption">Longitudinal control model for the elevator and stabilizer.</p>
-<div class="media-links"><a href="../r32.jpg" target="_blank" rel="noopener">Full size ↗</a><a href="../r33.jpg" target="_blank" rel="noopener">Spoiler controls ↗</a></div></div></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Lead Design Engineer — Control Systems Department, Irkut Corporation</div>
+<h3 class="modal-section-title">How does the aircraft respond to a pilot input?</h3>
+<div class="modal-text"><p> Design and development of flight control system algorithms for the MC-21 passenger aircraft. Responsibilities included flight dynamics modelling, system simulation in MATLAB/Simulink and test automation. </p></div></div>
+<div class="project-details"><div class="modal-text"><p> The work covered calculation of control moments with propulsion system corrections, analysis of longitudinal and lateral stability, and integration of autopilot and safety logic. Supported both ground rig tests and flight test stages. </p>
+<p> Contributed to improved flight stability, control precision and overall safety during critical phases of flight. </p>
+<h3 class="modal-section-title">Skills and deliverables</h3>
+<ul> <li>Flight dynamics models and control law design for MC-21 class aircraft.</li> <li>MATLAB/Simulink simulation of normal, abnormal and failure scenarios.</li> <li>Analysis of stability, handling qualities and control margins.</li> <li>Support of simulator and flight tests, telemetry analysis and tuning.</li> </ul>
+<div class="modal-tags"> <span class="modal-tag">MATLAB</span> <span class="modal-tag">Simulink</span> <span class="modal-tag">Flight Control System</span> <span class="modal-tag">Passenger Aircraft</span> <span class="modal-tag">Aerospace Engineering</span> <span class="modal-tag">Test &amp; Validation</span> </div></div>
+<a class="plain" href="about/">About the engineer →</a></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="../mc21_fcs.jpg" target="_blank" rel="noopener" aria-label="Open full size: MC-21 in flight"><img src="../mc21_fcs.jpg" width="640" height="411" loading="lazy" decoding="async" alt="MC-21 in flight"></a>
+<figcaption class="modal-caption"><span class="plate-number">01 / 04</span><span>MC-21 passenger aircraft in flight – control surfaces and high-angle manoeuvre.</span><a href="../mc21_fcs.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 1">Full size ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../r31.jpg" target="_blank" rel="noopener" aria-label="Open full size: MC-21 on ground"><img src="../r31.jpg" width="1180" height="730" loading="lazy" decoding="async" alt="MC-21 on ground"></a>
+<figcaption class="modal-caption"><span class="plate-number">02 / 04</span><span>MC-21 on ground / hangar – aircraft configuration used in modelling and tests.</span><a href="../r31.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 2">Full size ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../r32.jpg" target="_blank" rel="noopener" aria-label="Open full size: Flight control Simulink model"><img src="../r32.jpg" width="1747" height="1225" loading="lazy" decoding="async" alt="Flight control Simulink model"></a>
+<figcaption class="modal-caption"><span class="plate-number">03 / 04</span><span>Simulink model of the MC-21 longitudinal flight controls, including the elevator and trimmable horizontal stabilizer.</span><a href="../r32.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 3">Full size ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../r33.jpg" target="_blank" rel="noopener" aria-label="Open full size: Spoiler and airbrake control diagram"><img src="../r33.jpg" width="1327" height="822" loading="lazy" decoding="async" alt="Spoiler and airbrake control diagram"></a>
+<figcaption class="modal-caption"><span class="plate-number">04 / 04</span><span>Lift dump and drag control using spoilers and airbrakes.</span><a href="../r33.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 4">Full size ↗</a></figcaption>
+</figure>
+</div>
+</div>
 </dialog><dialog data-project="solar-uav" aria-labelledby="title-solar-uav">
 <div class="dialoghead"><h2 id="title-solar-uav">Solar-powered UAV</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
-<div class="inside"><div><div class="modal-role">Aerospace · Prototype</div><h3 class="modal-section-title">Can the aircraft fly through the night?</h3>
-<div class="modal-text"><p>A solar aircraft collects energy in daylight and uses stored energy after sunset. Flight speed and altitude affect how much power the aircraft needs.</p><p>The flight model connects the aircraft dynamics to the propulsion system. A separate launch trace shows how speed builds up during the first seconds of flight.</p></div><div><a class="plain" href="about/">About the engineer →</a></div></div>
-<div class="modal-image-block"><a href="../r24.jpg" target="_blank" rel="noopener"><img src="../r24.jpg" loading="lazy" alt="Velocity and acceleration during a catapult launch."></a><p class="modal-caption">Velocity and acceleration during a catapult launch.</p>
-<div class="media-links"><a href="../r24.jpg" target="_blank" rel="noopener">Full size ↗</a><a href="../r21.jpg" target="_blank" rel="noopener">Flight model ↗</a></div></div></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Lead Systems Engineer / Control &amp; Simulation Specialist</div>
+<h3 class="modal-section-title">Can the aircraft fly through the night?</h3>
+<div class="modal-text"><p>A solar aircraft collects energy in daylight and uses stored energy after sunset. Flight speed and altitude affect how much power the aircraft needs.</p><p> Designed and developed a prototype of a solar-powered unmanned aerial vehicle (UAV) for long-endurance missions. Work included modelling of aerodynamic performance, solar energy harvesting and power management systems. </p></div></div>
+<div class="project-details"><div class="modal-text"><p> Developed control algorithms for stable flight and autonomous navigation in MATLAB/Simulink and C++. Integrated onboard sensors, energy storage and telemetry for continuous real-time monitoring and flight optimisation. </p>
+<p> Results: achieved stable autonomous flight with extended endurance and optimised energy balance between solar input and propulsion demands. </p>
+<h3 class="modal-section-title">Skills and deliverables</h3>
+<ul> <li>MATLAB/Simulink models of aerodynamics, energy and control loops.</li> <li>C++ control modules for onboard computer and navigation.</li> <li>Energy management and long-endurance mission analysis.</li> <li>Simulation of day–night cycles and seasonal conditions.</li> </ul>
+<div class="modal-tags"> <span class="modal-tag">MATLAB</span> <span class="modal-tag">Simulink</span> <span class="modal-tag">C++</span> <span class="modal-tag">Solar UAV</span> <span class="modal-tag">Energy Management</span> <span class="modal-tag">Flight Control</span> </div></div>
+<a class="plain" href="about/">About the engineer →</a></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="../solar_uav.jpg" target="_blank" rel="noopener" aria-label="Open full size: Solar-powered UAV 3D model"><img src="../solar_uav.jpg" width="1046" height="855" loading="lazy" decoding="async" alt="Solar-powered UAV 3D model"></a>
+<figcaption class="modal-caption"><span class="plate-number">01 / 05</span><span>3D model of the solar-powered UAV prototype for long-endurance missions.</span><a href="../solar_uav.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 1">Full size ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../r21.jpg" target="_blank" rel="noopener" aria-label="Open full size: Aircraft and controller block diagram in Simulink"><img src="../r21.jpg" width="2713" height="1270" loading="lazy" decoding="async" alt="Aircraft and controller block diagram in Simulink"></a>
+<figcaption class="modal-caption"><span class="plate-number">02 / 05</span><span>MATLAB/Simulink model of the aircraft and its flight control system.</span><a href="../r21.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 2">Full size ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../r22.jpg" target="_blank" rel="noopener" aria-label="Open full size: Moment calculation with propulsion corrections"><img src="../r22.jpg" width="1851" height="987" loading="lazy" decoding="async" alt="Moment calculation with propulsion corrections"></a>
+<figcaption class="modal-caption"><span class="plate-number">03 / 05</span><span>Calculation of moments with corrections from the propulsion system.</span><a href="../r22.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 3">Full size ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../r23.jpg" target="_blank" rel="noopener" aria-label="Open full size: Longitudinal moment contributions from control surfaces"><img src="../r23.jpg" width="1278" height="1184" loading="lazy" decoding="async" alt="Longitudinal moment contributions from control surfaces"></a>
+<figcaption class="modal-caption"><span class="plate-number">04 / 05</span><span>Longitudinal channel moments from various control surfaces.</span><a href="../r23.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 4">Full size ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../r24.jpg" target="_blank" rel="noopener" aria-label="Open full size: Longitudinal speed and acceleration during launch"><img src="../r24.jpg" width="643" height="362" loading="lazy" decoding="async" alt="Longitudinal speed and acceleration during launch"></a>
+<figcaption class="modal-caption"><span class="plate-number">05 / 05</span><span>Catapult launch. The plots show longitudinal speed and acceleration as the aircraft gains speed.</span><a href="../r24.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 5">Full size ↗</a></figcaption>
+</figure>
+</div>
+</div>
 </dialog><dialog data-project="peltier-control" aria-labelledby="title-peltier-control">
 <div class="dialoghead"><h2 id="title-peltier-control">Thermal control with STM32</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
-<div class="inside"><div><div class="modal-role">Embedded systems · Bench tests</div><h3 class="modal-section-title">How closely can a device follow a temperature profile?</h3>
-<div class="modal-text"><p>An STM32 controller reads two temperature sensors and drives a Peltier module for heating and cooling. I built a Python interface to set the target profile, plot the measured temperature and export test data to Excel.</p><p>In the reported bench runs, the filtered temperature stayed within about 0.5 °C of the target for most of the test. The largest observed deviation was about 1 °C.</p></div><div><a class="plain" href="about/">About the engineer →</a></div></div>
-<div class="modal-image-block"><a href="../04_peltier_working_zone_1600x1200.jpg" target="_blank" rel="noopener"><img src="../04_peltier_working_zone_1600x1200.jpg" loading="lazy" alt="Working area of the temperature control experiment."></a><p class="modal-caption">Working area of the temperature control experiment.</p>
-<div class="media-links"><a href="../04_peltier_working_zone_1600x1200.jpg" target="_blank" rel="noopener">Full size ↗</a><a href="../05_peltier_electronics_1600x1200.jpg" target="_blank" rel="noopener">Electronics ↗</a></div></div></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Embedded control · desktop GUI · telemetry and experimental validation</div>
+<h3 class="modal-section-title">How closely can a device follow a temperature profile?</h3>
+<div class="modal-text"><p>A real-time thermal control platform for tracking programmable temperature profiles. An STM32 controller measures two NTC sensors and drives a Peltier module in both heating and cooling directions, while a Python/PySide6 application configures the experiment, visualizes telemetry and exports measurements to Excel.</p></div></div>
+<div class="project-details"><h3 class="modal-section-title">Control architecture</h3>
+<div class="modal-text"> <ul> <li>STM32 executes the closed-loop controller and safety logic</li> <li>Two NTC channels monitor the controlled block and heatsink</li> <li>Bidirectional Peltier drive supports heating and cooling</li> <li>UART links the embedded controller with the desktop application</li> <li>Profiles, telemetry, plots and Excel export are handled in the GUI</li> </ul> </div>
+<h3 class="modal-section-title">Control features</h3>
+<div class="modal-text"> <ul> <li>Bidirectional PID regulation with configurable PWM limit</li> <li>Linear multi-segment temperature profiles</li> <li>Control by block temperature or the mean of both sensors</li> <li>Filtered measurements and real-time trend visualization</li> <li>Adaptive internal target lead with hysteresis</li> <li>Runtime parameter updates without stopping the experiment</li> <li>Interrupt-driven UART reception and fixed-point command protocol</li> </ul> </div>
+<h3 class="modal-section-title">Technologies</h3>
+<div class="modal-tags"> <span class="modal-tag">STM32</span> <span class="modal-tag">Embedded C</span> <span class="modal-tag">Python</span> <span class="modal-tag">PySide6</span> <span class="modal-tag">PID Control</span> <span class="modal-tag">UART</span> <span class="modal-tag">Excel telemetry</span> </div>
+<h3 class="modal-section-title">Experimental results</h3>
+<div class="modal-text"> Repeated profile tests demonstrated stable tracking without communication-related target corruption. The filtered control temperature remained within approximately ±0.5 °C of the requested profile for most of the experiment, while the maximum observed tracking error remained below approximately 1 °C. Adaptive target lead reduced thermal lag without visible sustained oscillation. </div>
+<div class="result-grid"> <div class="result-item"> <div class="result-value">&lt; 0.5 °C</div> <div class="result-label">Typical filtered tracking error</div> </div> <div class="result-item"> <div class="result-value">&lt; 1.0 °C</div> <div class="result-label">Maximum observed tracking error</div> </div> <div class="result-item"> <div class="result-value">Repeatable</div> <div class="result-label">Repeated profile tests</div> </div> </div>
+<a class="plain" href="about/">About the engineer →</a></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="../01_peltier_hero_vertical_full_1440x1920.jpg" target="_blank" rel="noopener" aria-label="Open full size: Peltier temperature control installation with desktop application"><img src="../01_peltier_hero_vertical_full_1440x1920.jpg" width="1440" height="1920" loading="lazy" decoding="async" alt="Peltier temperature control installation with desktop application"></a>
+<figcaption class="modal-caption"><span class="plate-number">01 / 05</span><span>Complete experimental installation with the desktop control application</span><a href="../01_peltier_hero_vertical_full_1440x1920.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 1">Full size ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../02_peltier_device_overview_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Open full size: General view of the Peltier temperature control device"><img src="../02_peltier_device_overview_1600x1200.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="General view of the Peltier temperature control device"></a>
+<figcaption class="modal-caption"><span class="plate-number">02 / 05</span><span>General view of the assembled Peltier control prototype</span><a href="../02_peltier_device_overview_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 2">Full size ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../03_peltier_cooling_system_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Open full size: Peltier cooling system and heatsink"><img src="../03_peltier_cooling_system_1600x1200.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Peltier cooling system and heatsink"></a>
+<figcaption class="modal-caption"><span class="plate-number">03 / 05</span><span>Cooling subsystem, heatsink and fan assembly</span><a href="../03_peltier_cooling_system_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 3">Full size ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../04_peltier_working_zone_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Open full size: Peltier working zone, sensor and clamping mechanism"><img src="../04_peltier_working_zone_1600x1200.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Peltier working zone, sensor and clamping mechanism"></a>
+<figcaption class="modal-caption"><span class="plate-number">04 / 05</span><span>Controlled block, temperature sensor and clamping mechanism</span><a href="../04_peltier_working_zone_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 4">Full size ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../05_peltier_electronics_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Open full size: STM32 controller and Peltier power electronics"><img src="../05_peltier_electronics_1600x1200.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="STM32 controller and Peltier power electronics"></a>
+<figcaption class="modal-caption"><span class="plate-number">05 / 05</span><span>STM32 controller, power electronics and internal wiring</span><a href="../05_peltier_electronics_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Full size, figure 5">Full size ↗</a></figcaption>
+</figure>
+</div>
+</div>
 </dialog><dialog data-project="uav-delivery" aria-labelledby="title-uav-delivery">
 <div class="dialoghead"><h2 id="title-uav-delivery">UAV delivery planning</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
-<div class="inside"><div><div class="modal-role">Operations · Feasibility study</div><h3 class="modal-section-title">What changes the cost of a delivery?</h3>
-<div class="modal-text"><p>The study compares aircraft types for a given route and payload. The total trip includes loading, flight, turnaround and charging.</p><p>Changing the distance or turnaround time shifts the cost per delivery. A pilot study could check those estimates against actual journey times and completed deliveries.</p></div><div><a class="plain" href="about/">About the engineer →</a></div></div>
-<div class="modal-image-block"><a href="../logist.png" target="_blank" rel="noopener"><img src="../logist.png" loading="lazy" alt="Illustrative delivery routes."></a><p class="modal-caption">Illustrative delivery routes.</p>
-<div class="media-links"><a href="../logist.png" target="_blank" rel="noopener">Full size ↗</a></div></div></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Mission quoting · route constraints · unit economics &amp; SLA</div>
+<h3 class="modal-section-title">What changes the cost of a delivery?</h3>
+<div class="modal-text"><p>Delivery-focused mission engineering: estimating cost/time/energy, selecting an airframe (multirotor / VTOL / fixed-wing), and defining operational KPIs and SOPs for repeatable routes.</p></div></div>
+<div class="project-details"><h3 class="modal-section-title">What I deliver</h3>
+<div class="modal-text"> <ul> <li>Mission quoting model (time/energy/cost) with constraints and risk factors</li> <li>Airframe class selection (S/M/L) and payload/container integration concept</li> <li>Ops KPIs: success rate, cycle time, cancellations, cost per mission / kg·km</li> <li>Telemetry logging and a plan→execute→report workflow for ops and billing</li> </ul> </div>
+<h3 class="modal-section-title">Tools</h3>
+<div class="modal-tags"> <span class="modal-tag">MATLAB / Simulink</span> <span class="modal-tag">Python</span> <span class="modal-tag">Simulation</span> <span class="modal-tag">GNC</span> <span class="modal-tag">Ops engineering</span> </div>
+<a class="plain" href="about/">About the engineer →</a></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="../logist.png" target="_blank" rel="noopener" aria-label="Open full size: UAV delivery routes map"><img src="../logist.png" width="1536" height="1024" loading="lazy" decoding="async" alt="UAV delivery routes map"></a>
+<figcaption class="modal-caption"><span class="plate-number">01 / 01</span><span>Example delivery routes &amp; map (concept)</span><a href="../logist.png" target="_blank" rel="noopener" aria-label="Full size, figure 1">Full size ↗</a></figcaption>
+</figure>
+<div class="project-supplement"><h3 class="modal-section-title">Typical inputs</h3>
+<div class="modal-text"> <ul> <li>Route: points, distance, corridor / no-fly constraints</li> <li>Payload: mass, container/handling method, turnaround time</li> <li>Weather limits: wind / visibility / precipitation thresholds</li> <li>Ops assumptions: launch/landing, staffing, charging/refuel, spares</li> </ul> </div>
+<h3 class="modal-section-title">Outputs for decision-making</h3>
+<div class="modal-text"> <ul> <li>Chosen platform class (S/M/L) and mission profile</li> <li>Cost per mission and cost per kg·km (with sensitivity drivers)</li> <li>Operational KPIs + SOP draft for repeatable execution</li> <li>Data requirements for a pilot (plan vs fact, cancellations, incidents)</li> </ul> </div></div></div>
+</div>
 </dialog></main>
 <footer class="bound"><a href="./">VVTOL</a><a href="about/">About Sergey</a><a href="#contact">Contact</a><a href="#top">Back to top ↑</a></footer>
 </body></html>
