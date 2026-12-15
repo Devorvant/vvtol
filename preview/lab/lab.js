@@ -132,7 +132,7 @@ function display(){
  $('result').textContent=msg;animate();draw();
 }
 function locale(l){
- lang=l;t=copy[l];document.documentElement.lang=l;document.title=t.title+' · Veloca Lab';
+ lang=l;t=copy[l];document.documentElement.lang=l;document.title=t.title+' · VVTOL Lab';
  for(const el of document.querySelectorAll('[data-i]'))el.textContent=t[el.dataset.i];
  $('rigSvg').setAttribute('aria-label',t.diagram);
  for(const id of ['en','ru'])$(id).setAttribute('aria-pressed',id===l);

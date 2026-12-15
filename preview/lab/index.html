@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Active vibration isolation · Veloca Lab</title>
+<title>Active vibration isolation · VVTOL Lab</title>
 <meta name="description" content="Explore active vibration isolation in a one-axis simulation with velocity feedback. An interactive engineering note by Sergey Teterin.">
 <style>
 *{box-sizing:border-box}
@@ -90,10 +90,11 @@ footer a{color:var(--blue)}
 .plot{order:2;border-top:1px solid var(--line);padding:18px 14px}#chart{height:210px}.data b{font-size:clamp(16px,4.7vw,22px)}.data b i{font-size:12px}.data small{font-size:12px}.data{grid-template-columns:1fr 1fr 1fr}.data div+div{padding-left:8px}.legend{gap:14px;font-size:13px}h2{font-size:17px}.insight{font-size:15px}footer{flex-wrap:wrap;font-size:13px}
 }
 @media(max-width:385px){.pair>a{display:none}.plot{padding-inline:10px}.data b{font-size:16px}.data small{font-size:12px}.controls{padding-inline:12px}.value{font-size:14px}}
+.brand .logo{display:flex;align-items:center;gap:6px;color:white;font:700 22px/1 Arial,sans-serif;letter-spacing:.04em;width:auto}.logo svg{width:34px;height:30px}@media(max-width:400px){.brand .logo{font-size:17px}.logo svg{width:25px}.pair{gap:7px}nav.wrap{font-size:12px;gap:5px}}
 </style></head>
 <body>
-<header><nav class="wrap"><a class="brand" href="../"><div class="logo"><img src="../../veloca-logo.png" alt="Veloca"></div><span>Sergey Teterin</span></a>
-<div class="pair"><a href="../../#active-vibration-isolation" data-i="project">View project</a><div class="lang"><button id="en">EN</button><button id="ru">RU</button></div></div></nav></header>
+<header><nav class="wrap"><a class="brand" href="../"><div class="logo"><svg viewBox="0 0 42 32" width="38" height="30" aria-hidden="true" style="fill:currentColor;stroke:none"><path fill="#71cfff" d="M0 4h8l10 18L29 4h8L20 31h-5z"/><path fill="#f3f9ff" d="M12 4h11l-5.5 10z"/><path fill="#ff8947" d="M31 19 42 2v13z"/></svg>VVTOL</div><span>Sergey Teterin</span></a>
+<div class="pair"><a href="../#active-vibration-isolation" data-i="project">View project</a><div class="lang"><button id="en">EN</button><button id="ru">RU</button></div></div></nav></header>
 <main class="wrap">
 <div class="title"><div><h1 data-i="title">Active vibration isolation</h1><p data-i="lead">Change the base frequency and compare the platform motion with feedback on and off.</p></div></div>
 <div class="panel">
@@ -116,5 +117,5 @@ footer a{color:var(--blue)}
 </div></div>
 <div class="insight"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v2"/></svg><p id="result" aria-live="polite"></p></div>
 <details><summary data-i="more">Model and assumptions</summary><div class="notes"><p data-i="notes"></p><p class="formula">mẍ + c(ẋ − ẏ) + k(x − y) = −Kᵥẋ</p><p data-i="constants"></p><p data-i="limits"></p></div></details>
-<footer><span>Sergey Teterin · Veloca</span><a href="../../#active-vibration-isolation" data-i="project">View project</a></footer>
-</main><script src="model.js"></script><script src="lab.js"></script></body></html>
+<footer><span>Sergey Teterin · VVTOL</span><a href="../#active-vibration-isolation" data-i="project">View project</a></footer>
+</main><script src="model.js"></script><script src="lab.js?v=2"></script></body></html>
