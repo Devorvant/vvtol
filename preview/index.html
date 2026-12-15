@@ -6,7 +6,7 @@
 <meta name="description" content="Explore Sergey Teterin’s engineering research, flight simulations, precision mechatronics and opportunities for joint experiments.">
 <meta name="theme-color" content="#080f18">
 <link rel="preload" href="fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=3">
+<link rel="stylesheet" href="portfolio.css?v=4">
 <script src="portfolio.js?v=3" defer></script>
 </head>
 <body id="top">
@@ -18,7 +18,7 @@
 </defs></svg>
 <header><div class="bound mast">
 <a href="./" class="brand" aria-label="VVTOL home"><svg viewBox="0 0 42 32" width="38" height="30" aria-hidden="true" style="fill:currentColor;stroke:none"><path fill="#71cfff" d="M0 4h8l10 18L29 4h8L20 31h-5z"/><path fill="#f3f9ff" d="M12 4h11l-5.5 10z"/><path fill="#ff8947" d="M31 19 42 2v13z"/></svg>VVTOL</a>
-<nav id="links" aria-label="Main"><a href="#projects">Projects</a><a href="#research">Research</a><a href="about/">About</a><a href="lab/" class="lablink"><svg><use href="#wave"/></svg>Interactive lab</a></nav>
+<nav id="links" aria-label="Main"><a href="#projects">Projects</a><a href="#research">Research</a><a href="#services">Services</a><a href="about/">About</a><a href="lab/" class="lablink"><svg><use href="#wave"/></svg>Interactive lab</a></nav>
 <a href="#partnerships" class="reach"><svg><use href="#mail"/></svg>Partnerships</a>
 <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
 <main><section class="hero" aria-label="VVTOL engineering lab">
@@ -35,7 +35,7 @@
 <p class="role">Flight dynamics &amp; precision mechatronics</p>
 <p class="story">How does a tiltrotor move from hover to forward flight? How still can a platform stay when the floor vibrates? Explore the models and experiments behind these questions.</p>
 <div class="ctas"><a class="action" href="#projects"><svg><use href="#grid"/></svg>View projects</a><a class="action secondary" href="lab/"><svg><use href="#wave"/></svg>Interactive lab</a></div>
-<a class="byline" href="about/">Lab by <strong>Sergey Teterin</strong> <span>↗</span></a>
+<a class="byline" href="about/"><strong>Sergey Teterin</strong> <span class="tenure">25+ years in engineering</span><span aria-hidden="true">↗</span></a>
 </div>
 <div class="chooser" role="group" aria-roledescription="carousel" aria-label="Featured project gallery">
 <a href="#mc21-fcs" id="featured" aria-live="off">MC-21 · Passenger aircraft</a>
@@ -49,27 +49,27 @@
 <div class="sectionhead"><h2>Engineering projects</h2><div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Aerospace</button><button aria-pressed="false">Mechatronics</button></div></div>
 <div class="cards"><article class="card" data-group="Aerospace">
  <div class="visual"><img src="../uav_autonomous.jpg" alt="Concept rendering of a passenger tiltrotor" loading="lazy"><span>Simulation</span></div>
- <div class="copy"><h3><a href="#uav-autonomous">Tiltrotor eVTOL</a></h3><p>A MATLAB/Simulink model of the transition from hover to forward flight and its power demands.</p>
+ <div class="copy"><h3><a href="#uav-autonomous">Tiltrotor eVTOL</a></h3><p>I used MATLAB/Simulink to estimate how much power a tiltrotor needs as it accelerates from hover to forward flight.</p>
  <div class="cardfoot"><span class="view">View project</span></div></div></article>
 <article class="card" data-group="Mechatronics">
  <div class="visual"><img src="../vibration-isolation-concept.webp" alt="Concept illustration of the six-axis vibration isolation platform" loading="lazy"><span>6-axis concept</span></div>
- <div class="copy"><h3><a href="#active-vibration-isolation">Active vibration isolation</a></h3><p>Six-axis stabilization for precision equipment, with a single-axis test bench for feedback control.</p>
+ <div class="copy"><h3><a href="#active-vibration-isolation">Active vibration isolation</a></h3><p>I designed feedback loops for a six-axis platform and compared simulations with measurements on a single-axis bench.</p>
  <div class="cardfoot"><span class="view">View project</span><a class="lab-quick" href="lab/">Try the simulation</a></div></div></article>
 <article class="card" data-group="Aerospace">
  <div class="visual"><img src="../mc21_fcs.jpg" alt="MC-21 passenger aircraft banking in flight" loading="lazy"><span>Flight test support</span></div>
- <div class="copy"><h3><a href="#mc21-fcs">MC-21 flight controls</a></h3><p>Flight control laws, stability analysis and test support from the simulator to flight trials.</p>
+ <div class="copy"><h3><a href="#mc21-fcs">MC-21 flight controls</a></h3><p>I developed automatic flight control algorithms and supported their verification in ground and flight tests.</p>
  <div class="cardfoot"><span class="view">View project</span></div></div></article>
 <article class="card" data-group="Mechatronics">
  <div class="visual"><img src="../01_peltier_hero_full_device_1920x1080.jpg" alt="Peltier controller and temperature telemetry" loading="lazy"><span>Bench tests</span></div>
- <div class="copy"><h3><a href="#peltier-control">Thermal control with STM32</a></h3><p>A Peltier test rig with programmable temperature profiles, PID control and live telemetry.</p>
+ <div class="copy"><h3><a href="#peltier-control">Thermal control with STM32</a></h3><p>I built a Peltier temperature controller and a Python interface to compare live measurements with the target profile.</p>
  <div class="cardfoot"><span class="view">View project</span></div></div></article>
 <article class="card" data-group="Aerospace">
  <div class="visual"><img src="../solar_uav.jpg" alt="CAD model of a solar-powered aircraft" loading="lazy"><span>Prototype</span></div>
- <div class="copy"><h3><a href="#solar-uav">Solar-powered UAV</a></h3><p>Flight control and energy management for a long-endurance aircraft through day and night.</p>
+ <div class="copy"><h3><a href="#solar-uav">Solar-powered UAV</a></h3><p>I modeled flight dynamics, solar power generation and energy use to compare flight profiles for a long-endurance UAV.</p>
  <div class="cardfoot"><span class="view">View project</span></div></div></article>
 <article class="card" data-group="Aerospace">
  <div class="visual"><img src="../logist.png" alt="Concept map of cargo routes" loading="lazy"><span>Feasibility study</span></div>
- <div class="copy"><h3><a href="#uav-delivery">UAV delivery planning</a></h3><p>A planning model for comparing flight time, energy use and cost per delivery across aircraft types.</p>
+ <div class="copy"><h3><a href="#uav-delivery">UAV delivery planning</a></h3><p>I compared flight time, energy use and cost per delivery for different aircraft on the same route.</p>
  <div class="cardfoot"><span class="view">View project</span></div></div></article></div>
 </section>
 
@@ -80,6 +80,40 @@
 <figure class="bench"><a href="#active-vibration-isolation"><img src="bench.avif" width="560" height="420" loading="lazy" alt="View the experimental single-axis platform from three angles"></a>
 <figcaption>Single-axis test bench · The simulation uses illustrative parameters.</figcaption></figure>
 </div></section>
+<section class="bound services" id="services" aria-labelledby="services-title">
+  <div class="service-lead">
+    <div class="eyebrow">Engineering services</div>
+    <h2 id="services-title">Work with Sergey</h2>
+    <p>I work remotely with engineering teams on simulation, control design and prototype testing. A project can start with one set of measurements and a question about the response.</p>
+    <a class="action" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Discuss a project</a>
+  </div>
+  <div class="services-list">
+    <details open>
+      <summary>Modeling &amp; simulation</summary>
+      <p class="question">Which design is worth building?</p>
+      <p>I build a MATLAB/Simulink model and compare design options under the same operating conditions. You get a reusable model, comparison plots and a list of assumptions to check.</p>
+      <a class="plain" href="#uav-autonomous">See the tiltrotor simulation →</a>
+    </details>
+    <details>
+      <summary>Control system design</summary>
+      <p class="question">Why does the system overshoot or oscillate?</p>
+      <p>I use response data to identify the dominant dynamics, tune the controller and check how it behaves as the load changes. You get the control logic, tuning notes and test cases.</p>
+      <a class="plain" href="#peltier-control">See the temperature controller →</a>
+    </details>
+    <details>
+      <summary>Mechatronics &amp; bench testing</summary>
+      <p class="question">Why do the measurements differ from the model?</p>
+      <p>I compare sensor signals with simulated motion and look for effects such as friction, delay or actuator limits. The result is a revised model and a test plan for the remaining uncertainties.</p>
+      <a class="plain" href="#active-vibration-isolation">See the vibration test bench →</a>
+    </details>
+    <details>
+      <summary>Engineering software</summary>
+      <p class="question">How can the team repeat a test and compare runs?</p>
+      <p>I build MATLAB or Python tools to set up experiments, log telemetry and compare data across runs. I include an example dataset and instructions for reproducing the plots.</p>
+      <a class="plain" href="#peltier-control">See the telemetry setup →</a>
+    </details>
+  </div>
+</section>
 <section class="bound partners" id="partnerships">
 <div class="eyebrow">Partnerships</div>
 <div class="sectionhead"><h2>Ideas for joint experiments</h2></div>
@@ -95,8 +129,12 @@
 <a class="plain" href="#active-vibration-isolation">See test bench →</a></div></article>
 </div></section>
 <section id="contact"><div class="bound connect">
-<div><div class="eyebrow">Work with Sergey</div><h2>Discuss a pilot study</h2><p>What would you like to measure? Describe the equipment or data you have and the decision the results would help you make.</p></div>
-<div class="contactlinks"><a class="action" href="../#contact"><svg><use href="#mail"/></svg>Contact Sergey</a></div>
+<div><div class="eyebrow">Contact</div><h2>Discuss a project or a pilot study</h2>
+<p>What should the system do, and what happens instead? A short description of the problem and the data you have is enough to start.</p></div>
+<div class="contactlinks">
+  <a class="email" href="mailto:devorvant@gmail.com">devorvant@gmail.com</a>
+  <div><a href="https://www.linkedin.com/in/sergey-teterin/">LinkedIn ↗</a><a href="https://t.me/devorvant">Telegram ↗</a></div>
+</div>
 </div></section>
 <dialog data-project="uav-autonomous" aria-labelledby="title-uav-autonomous">
 <div class="dialoghead"><h2 id="title-uav-autonomous">Tiltrotor eVTOL</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
@@ -107,13 +145,13 @@
 </dialog><dialog data-project="active-vibration-isolation" aria-labelledby="title-active-vibration-isolation">
 <div class="dialoghead"><h2 id="title-active-vibration-isolation">Active vibration isolation</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
 <div class="inside"><div><div class="modal-role">Mechatronics · Experimental hardware</div><h3 class="modal-section-title">How much motion reaches the platform?</h3>
-<div class="modal-text"><p>The single-axis bench lets us study one direction of motion. A sensor measures platform movement and the controller commands an actuator to damp the response.</p><p>The six-axis concept extends this question to three translations and three rotations. The interactive lab isolates one axis so you can change the feedback gain and compare the two responses.</p></div><a class="action inline" href="lab/">Run simulation</a><div><a class="plain" href="#partnerships">Explore a joint study →</a></div></div>
+<div class="modal-text"><p>On the single-axis bench, I compare measured displacement and velocity with the model. A voice-coil actuator applies the force commanded by the feedback controller.</p><p>The six-axis concept extends this question to three translations and three rotations. The interactive lab isolates one axis so you can change the feedback gain and compare the two responses.</p></div><a class="action inline" href="lab/">Run simulation</a><div><a class="plain" href="#partnerships">Explore a joint study →</a></div></div>
 <div class="modal-image-block"><a href="bench.avif" target="_blank" rel="noopener"><img src="bench.avif" loading="lazy" alt="Photographs of the experimental single-axis bench."></a><p class="modal-caption">Photographs of the experimental single-axis bench.</p>
 <div class="media-links"><a href="bench.avif" target="_blank" rel="noopener">Full size ↗</a><a href="../vibration-isolation-concept.webp" target="_blank" rel="noopener">Six-axis concept ↗</a></div></div></div>
 </dialog><dialog data-project="mc21-fcs" aria-labelledby="title-mc21-fcs">
 <div class="dialoghead"><h2 id="title-mc21-fcs">MC-21 flight controls</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
 <div class="inside"><div><div class="modal-role">Aircraft systems · Engineering experience</div><h3 class="modal-section-title">How does the aircraft respond to a pilot input?</h3>
-<div class="modal-text"><p>Work on this passenger aircraft included flight control laws, handling analysis, simulator work and flight test support.</p><p>The longitudinal model shows how the elevator and adjustable stabilizer work together. Comparing predicted and measured responses helps engineers assess how the aircraft handles a change in pitch.</p></div><div><a class="plain" href="about/">About the engineer →</a></div></div>
+<div class="modal-text"><p>I developed and simulated automatic flight control algorithms in MATLAB/Simulink, analyzed stability and supported ground and flight tests.</p><p>The longitudinal model shows how the elevator and adjustable stabilizer work together. Comparing predicted and measured responses helps engineers assess how the aircraft handles a change in pitch.</p></div><div><a class="plain" href="about/">About the engineer →</a></div></div>
 <div class="modal-image-block"><a href="../r32.jpg" target="_blank" rel="noopener"><img src="../r32.jpg" loading="lazy" alt="Longitudinal control model for the elevator and stabilizer."></a><p class="modal-caption">Longitudinal control model for the elevator and stabilizer.</p>
 <div class="media-links"><a href="../r32.jpg" target="_blank" rel="noopener">Full size ↗</a><a href="../r33.jpg" target="_blank" rel="noopener">Spoiler controls ↗</a></div></div></div>
 </dialog><dialog data-project="solar-uav" aria-labelledby="title-solar-uav">
@@ -125,7 +163,7 @@
 </dialog><dialog data-project="peltier-control" aria-labelledby="title-peltier-control">
 <div class="dialoghead"><h2 id="title-peltier-control">Thermal control with STM32</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
 <div class="inside"><div><div class="modal-role">Embedded systems · Bench tests</div><h3 class="modal-section-title">How closely can a device follow a temperature profile?</h3>
-<div class="modal-text"><p>An STM32 controller reads two temperature sensors and drives a Peltier module for heating and cooling. The desktop application records the target and measured temperature.</p><p>In the reported bench runs, the filtered temperature stayed within about 0.5 °C of the target for most of the test. The largest observed deviation was about 1 °C.</p></div><div><a class="plain" href="about/">About the engineer →</a></div></div>
+<div class="modal-text"><p>An STM32 controller reads two temperature sensors and drives a Peltier module for heating and cooling. I built a Python interface to set the target profile, plot the measured temperature and export test data to Excel.</p><p>In the reported bench runs, the filtered temperature stayed within about 0.5 °C of the target for most of the test. The largest observed deviation was about 1 °C.</p></div><div><a class="plain" href="about/">About the engineer →</a></div></div>
 <div class="modal-image-block"><a href="../04_peltier_working_zone_1600x1200.jpg" target="_blank" rel="noopener"><img src="../04_peltier_working_zone_1600x1200.jpg" loading="lazy" alt="Working area of the temperature control experiment."></a><p class="modal-caption">Working area of the temperature control experiment.</p>
 <div class="media-links"><a href="../04_peltier_working_zone_1600x1200.jpg" target="_blank" rel="noopener">Full size ↗</a><a href="../05_peltier_electronics_1600x1200.jpg" target="_blank" rel="noopener">Electronics ↗</a></div></div></div>
 </dialog><dialog data-project="uav-delivery" aria-labelledby="title-uav-delivery">
@@ -135,5 +173,5 @@
 <div class="modal-image-block"><a href="../logist.png" target="_blank" rel="noopener"><img src="../logist.png" loading="lazy" alt="Illustrative delivery routes."></a><p class="modal-caption">Illustrative delivery routes.</p>
 <div class="media-links"><a href="../logist.png" target="_blank" rel="noopener">Full size ↗</a></div></div></div>
 </dialog></main>
-<footer class="bound"><a href="./">VVTOL</a><a href="about/">About Sergey</a><a href="../#contact">Contact</a><a href="#top">Back to top ↑</a></footer>
+<footer class="bound"><a href="./">VVTOL</a><a href="about/">About Sergey</a><a href="#contact">Contact</a><a href="#top">Back to top ↑</a></footer>
 </body></html>
