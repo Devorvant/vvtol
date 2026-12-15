@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VVTOL | Динамика полёта и прецизионная мехатроника</title>
+<meta name="description" content="Инженерные проекты Сергея Тетерина. Моделирование полёта, прецизионная мехатроника, стендовые испытания и идеи для совместных экспериментов.">
+<meta name="theme-color" content="#080f18">
+<link rel="preload" href="../fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../portfolio.css?v=9">
+<script src="../portfolio.js?v=6" defer></script>
+</head>
+<body id="top">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M1 12h5l3-9 5 18 3-9h6"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8L14 2Zm0 0v6h6M8 12h8M8 16h6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+</defs></svg>
+<header><div class="bound mast">
+<a href="./" class="brand" aria-label="VVTOL, на главную"><svg viewBox="0 0 42 32" width="38" height="30" aria-hidden="true" style="fill:currentColor;stroke:none"><path fill="#71cfff" d="M0 4h8l10 18L29 4h8L20 31h-5z"/><path fill="#f3f9ff" d="M12 4h11l-5.5 10z"/><path fill="#ff8947" d="M31 19 42 2v13z"/></svg>VVTOL</a>
+<nav id="links" aria-label="Основная навигация"><a href="#projects">Проекты</a><a href="#research">Исследования</a><a href="#services">Услуги</a><a href="about/">Обо мне</a><a href="../lab/#ru" class="lablink"><svg><use href="#wave"/></svg>Лаборатория</a></nav>
+<a href="#partnerships" class="reach" aria-label="Сотрудничество"><svg><use href="#mail"/></svg><span>Сотрудничество</span></a>
+<div class="languages" role="group" aria-label="Язык"><a href="../" hreflang="en" lang="en" title="English">EN</a><span lang="ru" title="Русский" aria-current="true">RU</span></div>
+<button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
+<main><section class="hero" aria-label="Инженерная лаборатория VVTOL">
+<div class="photos">
+<img src="../../r31.jpg" width="1180" height="730" alt="МС-21 у ангара" fetchpriority="high" class="shown">
+<img src="../../uav_autonomous.jpg" alt="Концепция пассажирского конвертоплана" aria-hidden="true">
+<img src="../../vibration-isolation-concept.webp" alt="Концепция виброизоляционной платформы" aria-hidden="true">
+</div>
+<div class="bound herogrid">
+<div class="pitch">
+
+<div class="eyebrow">Независимая инженерная лаборатория</div>
+<h1>VVTOL</h1>
+<p class="role">Динамика полёта и прецизионная мехатроника</p>
+<p class="story">Как конвертоплан переходит от висения к горизонтальному полёту? Насколько неподвижной может оставаться платформа, когда под ней вибрирует пол? Здесь я показываю, как ищу ответы в моделях и экспериментах.</p>
+<div class="ctas"><a class="action" href="#projects"><svg><use href="#grid"/></svg>Проекты</a><a class="action secondary" href="../lab/#ru"><svg><use href="#wave"/></svg>Лаборатория</a></div>
+<a class="byline" href="about/"><strong>Сергей Тетерин</strong> <span class="tenure">Более 25 лет в инженерии</span><span aria-hidden="true">↗</span></a>
+</div>
+<div class="chooser" role="group" aria-roledescription="карусель" aria-label="Галерея избранных проектов">
+<a href="#mc21-fcs" id="featured" aria-live="off">МС-21 · Пассажирский самолёт</a>
+<div class="frame-controls">
+<button type="button" id="rotation" aria-label="Остановить показ" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play-icon" d="M6 3l14 9-14 9Z"/></svg>
+</button>
+<div class="frames"><button aria-label="Показать МС-21" aria-pressed="true"><img src="../../r31.jpg" alt=""></button><button aria-label="Показать eVTOL" aria-pressed="false"><img src="../../uav_autonomous.jpg" alt=""></button><button aria-label="Показать виброизоляционную платформу" aria-pressed="false"><img src="../../vibration-isolation-concept.webp" alt=""></button></div>
+</div></div></div></section>
+<section class="bound work" id="projects">
+<div class="sectionhead"><h2>Инженерные проекты</h2><div class="filters" role="group" aria-label="Отбор проектов по теме"><button aria-pressed="true" data-filter="All">Все</button><button aria-pressed="false" data-filter="Aerospace">Авиация</button><button aria-pressed="false" data-filter="Mechatronics">Мехатроника</button></div></div>
+<div class="cards"><article class="card" data-group="Aerospace">
+ <div class="visual"><img src="../../uav_autonomous.jpg" alt="Эскиз пассажирского конвертоплана" loading="lazy"><span>Моделирование</span></div>
+ <div class="copy"><h3><a href="#uav-autonomous">Конвертоплан eVTOL</a></h3><p>В MATLAB/Simulink я оценил, как меняется потребная мощность при разгоне конвертоплана от висения до горизонтального полёта.</p>
+ <div class="cardfoot"><span class="view">О проекте</span></div></div></article>
+<article class="card" data-group="Mechatronics">
+ <div class="visual"><img src="../../vibration-isolation-concept.webp" alt="Концепция платформы с виброизоляцией по шести степеням свободы" loading="lazy"><span>Шесть степеней свободы</span></div>
+ <div class="copy"><h3><a href="#active-vibration-isolation">Активная виброизоляция</a></h3><p>Я разработал контуры управления для платформы с шестью степенями свободы и сравнил результаты моделирования с измерениями на одноосевом стенде.</p>
+ <div class="cardfoot"><span class="view">О проекте</span><a class="lab-quick" href="../lab/#ru">Открыть модель</a></div></div></article>
+<article class="card" data-group="Aerospace">
+ <div class="visual"><img src="../../mc21_fcs.jpg" alt="Пассажирский самолёт МС-21 в полёте с креном" loading="lazy"><span>Лётные испытания</span></div>
+ <div class="copy"><h3><a href="#mc21-fcs">Управление полётом МС-21</a></h3><p>Я разрабатывал алгоритмы автоматического управления полётом и участвовал в их проверке на стендах и в воздухе.</p>
+ <div class="cardfoot"><span class="view">О проекте</span></div></div></article>
+<article class="card" data-group="Mechatronics">
+ <div class="visual"><img src="../../01_peltier_hero_full_device_1920x1080.jpg" alt="Регулятор на основе модуля Пельтье и графики температуры" loading="lazy"><span>Стендовые испытания</span></div>
+ <div class="copy"><h3><a href="#peltier-control">Терморегулятор на STM32</a></h3><p>Я собрал терморегулятор с модулем Пельтье и написал на Python программу для сравнения измеренной температуры с заданным профилем в реальном времени.</p>
+ <div class="cardfoot"><span class="view">О проекте</span></div></div></article>
+<article class="card" data-group="Aerospace">
+ <div class="visual"><img src="../../solar_uav.jpg" alt="Трёхмерная модель самолёта на солнечных батареях" loading="lazy"><span>Прототип</span></div>
+ <div class="copy"><h3><a href="#solar-uav">БПЛА на солнечных батареях</a></h3><p>Я моделировал динамику полёта, выработку и расход энергии, чтобы сравнить разные профили длительного полёта.</p>
+ <div class="cardfoot"><span class="view">О проекте</span></div></div></article>
+<article class="card" data-group="Aerospace">
+ <div class="visual"><img src="../../logist.png" alt="Схема маршрутов доставки грузов" loading="lazy"><span>Оценка реализуемости</span></div>
+ <div class="copy"><h3><a href="#uav-delivery">Доставка грузов с помощью БПЛА</a></h3><p>Я сравнивал время полёта, расход энергии и стоимость доставки для разных типов аппаратов на одном маршруте.</p>
+ <div class="cardfoot"><span class="view">О проекте</span></div></div></article></div>
+</section>
+
+<section class="band" id="research"><div class="bound feature">
+<div><div class="eyebrow">Исследования · Виброизоляция</div><h2>Что происходит при резонансе?</h2>
+<p>В этой модели при частоте 2 Гц и амплитуде колебаний основания всего 100 мкм амплитуда колебаний платформы достигает 636 мкм. Обратная связь по скорости снижает её до 65 мкм. Измените частоту и посмотрите, где эффект сильнее всего.</p>
+<a class="action" href="../lab/#ru"><svg><use href="#wave"/></svg>Запустить модель</a></div>
+<figure class="bench"><a href="#active-vibration-isolation"><img src="../bench.avif" width="560" height="420" loading="lazy" alt="Одноосевая экспериментальная платформа в трёх ракурсах"></a>
+<figcaption>Одноосевой стенд. Параметры интерактивной модели выбраны для демонстрации.</figcaption></figure>
+</div></section>
+<section class="bound services" id="services" aria-labelledby="services-title">
+  <div class="service-lead">
+    <div class="eyebrow">Инженерные услуги</div>
+    <h2 id="services-title">Чем я могу помочь</h2>
+    <p>Я работаю удалённо с командами, которым нужно построить модель, разработать систему управления или испытать прототип. Для начала бывает достаточно одной записи измерений и вопроса о поведении системы.</p>
+    <a class="action" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Обсудить проект</a>
+  </div>
+  <div class="services-list">
+    <details open>
+      <summary>Математическое моделирование</summary>
+      <p class="question">Какой вариант конструкции стоит испытать?</p>
+      <p>Я строю модель в MATLAB/Simulink и сравниваю варианты в одинаковых условиях. Вы получаете модель для дальнейшей работы, сравнительные графики и перечень допущений, которые стоит проверить.</p>
+      <a class="plain" href="#uav-autonomous">Модель конвертоплана →</a>
+    </details>
+    <details>
+      <summary>Разработка систем управления</summary>
+      <p class="question">Откуда берутся перерегулирование и колебания?</p>
+      <p>По измеренным откликам я определяю основные динамические свойства системы, настраиваю регулятор и проверяю его при разных нагрузках. Передаю алгоритм управления, рекомендации по настройке и сценарии испытаний.</p>
+      <a class="plain" href="#peltier-control">Терморегулятор на STM32 →</a>
+    </details>
+    <details>
+      <summary>Мехатроника и стендовые испытания</summary>
+      <p class="question">Почему измерения расходятся с расчётом?</p>
+      <p>Я сопоставляю сигналы датчиков с расчётным движением и оцениваю влияние трения, задержек и ограничений привода. По итогам уточняю модель и составляю план экспериментов для проверки оставшихся гипотез.</p>
+      <a class="plain" href="#active-vibration-isolation">Стенд активной виброизоляции →</a>
+    </details>
+    <details>
+      <summary>Инженерное программное обеспечение</summary>
+      <p class="question">Как повторить эксперимент и сравнить результаты?</p>
+      <p>Я разрабатываю программы на MATLAB и Python для настройки экспериментов, записи телеметрии и сравнения результатов. Прилагаю пример данных и инструкцию по построению графиков.</p>
+      <a class="plain" href="#peltier-control">Регистрация телеметрии →</a>
+    </details>
+  </div>
+</section>
+<section class="bound partners" id="partnerships">
+<div class="eyebrow">Сотрудничество</div>
+<div class="sectionhead"><h2>Идеи для совместных экспериментов</h2></div>
+<p class="intro">Небольшой эксперимент позволяет исследовательской команде и инвесторам проверить ключевое предположение ещё до постройки большого прототипа. Предлагаю два таких эксперимента.</p>
+<div class="studies">
+<article><a class="study-img" href="#uav-autonomous"><img src="../../uav_autonomous.jpg" alt="Исследование переходного режима конвертоплана" loading="lazy"></a>
+<div><h3>Переходный режим конвертоплана</h3><p>Как точно модель предсказывает потребную мощность, когда подъёмная сила крыла постепенно замещает вертикальную составляющую тяги винтов?</p>
+<p><strong>Что можно проверить</strong> Сопоставить расчёт для одного переходного режима с измерениями мощности и воздушной скорости, полученными партнёром.</p>
+<a class="plain" href="#uav-autonomous">Графики моделирования →</a></div></article>
+<article><a class="study-img" href="#active-vibration-isolation"><img src="../../vibration-isolation-concept.webp" alt="О проекте платформы" loading="lazy"></a>
+<div><h3>Виброизоляция точных приборов</h3><p>Какая часть колебаний пола передаётся прибору через опору в реальных условиях?</p>
+<p><strong>Что можно проверить</strong> Одновременно измерить колебания пола и платформы и сравнить результаты с расчётом.</p>
+<a class="plain" href="#active-vibration-isolation">Испытательный стенд →</a></div></article>
+</div></section>
+<section id="contact"><div class="bound connect">
+<div><div class="eyebrow">Контакты</div><h2>Обсудим проект или эксперимент?</h2>
+<p>Как должна работать система и что происходит на практике? Для начала достаточно краткого описания задачи и имеющихся данных.</p></div>
+<div class="contactlinks">
+  <a class="email" href="mailto:devorvant@gmail.com">devorvant@gmail.com</a>
+  <div><a href="https://www.linkedin.com/in/sergey-teterin/">LinkedIn ↗</a><a href="https://t.me/devorvant">Telegram ↗</a></div>
+</div>
+</div></section>
+<dialog data-project="uav-autonomous" aria-labelledby="title-uav-autonomous">
+<div class="dialoghead"><h2 id="title-uav-autonomous">Конвертоплан eVTOL</h2><div class="languages" role="group" aria-label="Язык"><a href="../" hreflang="en" lang="en" title="English">EN</a><span lang="ru" title="Русский" aria-current="true">RU</span></div><button class="dismiss" aria-label="Закрыть проект" autofocus>✕</button></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Ведущий инженер по системам управления и ИИ</div>
+<h3 class="modal-section-title">На что расходуется мощность в переходном режиме?</h3>
+<div class="modal-text"><p>По мере поворота винтов вперёд всё большую долю подъёмной силы создаёт крыло. На протяжении этого манёвра потребная мощность меняется.</p><p> Проект посвящён разработке системы управления и стабилизации автономного беспилотного конвертоплана с электрической силовой установкой (eVTOL). В MATLAB/Simulink я моделировал динамику полёта, разрабатывал алгоритмы управления и решал задачу оптимизации энергопотребления. </p></div></div>
+<div class="project-details"><div class="modal-text"><p> Модули стабилизации и планирования траектории с применением ИИ реализованы на Python и интегрированы с бортовым компьютером. Работу системы в реальном времени проверяли с помощью полунатурного моделирования (HIL) и испытаний. </p>
+<p> В результате удалось повысить устойчивость полёта, оптимизировать энергопотребление и проверить сценарии автономного взлёта и посадки. </p>
+<h3 class="modal-section-title">Выполненные работы и инструменты</h3>
+<ul> <li>Моделирование динамики полёта и разработка системы управления в MATLAB/Simulink.</li> <li>Разработка модулей управления с применением ИИ на Python и интеграция с бортовым компьютером.</li> <li>Анализ аэродинамики и энергетических характеристик конвертоплана.</li> <li>Полунатурное моделирование, анализ результатов испытаний и настройка системы.</li> </ul>
+<div class="modal-tags"> <span class="modal-tag">MATLAB</span> <span class="modal-tag">Simulink</span> <span class="modal-tag">Python</span> <span class="modal-tag">БПЛА / eVTOL</span> <span class="modal-tag">Динамика полёта</span> <span class="modal-tag">Машинное обучение</span> </div></div>
+<a class="plain" href="#partnerships">Обсудить совместное исследование →</a></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="../../uav_autonomous.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «Концепция автономного беспилотного конвертоплана»"><img src="../../uav_autonomous.jpg" width="1000" height="714" loading="lazy" decoding="async" alt="Концепция автономного беспилотного конвертоплана"></a>
+<figcaption class="modal-caption"><span class="plate-number">01 / 02</span><span>Эскиз автономного конвертоплана eVTOL, для которого разрабатывалась система управления.</span><a href="../../uav_autonomous.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 1">Увеличить ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../../r1.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «Графики параметров движения аппарата»"><img src="../../r1.jpg" width="1048" height="797" loading="lazy" decoding="async" alt="Графики параметров движения аппарата"></a>
+<figcaption class="modal-caption"><span class="plate-number">02 / 02</span><span>Моделирование переходного режима с разгоном от 5 до 207 км/ч. На общей шкале времени показаны угол поворота винтов, углы ориентации аппарата, перегрузки, угловая скорость тангажа, скорость полёта и потребная мощность.</span><a href="../../r1.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 2">Увеличить ↗</a></figcaption>
+</figure>
+</div>
+</div>
+</dialog><dialog data-project="active-vibration-isolation" aria-labelledby="title-active-vibration-isolation">
+<div class="dialoghead"><h2 id="title-active-vibration-isolation">Активная виброизоляция</h2><div class="languages" role="group" aria-label="Язык"><a href="../" hreflang="en" lang="en" title="English">EN</a><span lang="ru" title="Русский" aria-current="true">RU</span></div><button class="dismiss" aria-label="Закрыть проект" autofocus>✕</button></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Разработчик систем управления и мехатроники · ЦИФ МГУ</div>
+<h3 class="modal-section-title">Какая часть колебаний передаётся платформе?</h3>
+<div class="modal-text"><p>Цель проекта — создать платформу для активной виброизоляции и стабилизации прецизионного научного и промышленного оборудования. Работа охватывает динамику системы, многоканальное управление с обратной связью, интеграцию датчиков и приводов, разработку электроники.</p><p>На одноосевом стенде я сравниваю измеренные перемещения и скорости с расчётными. Электродинамический привод с подвижной катушкой создаёт усилие по команде регулятора.</p><a class="action inline" href="../lab/#ru">Запустить модель</a></div></div>
+<div class="project-details"><h3 class="modal-section-title">Мой вклад</h3>
+<div class="modal-text"> <ul> <li>Разрабатываю алгоритмы виброизоляции, стабилизации и активного демпфирования по шести степеням свободы.</li> <li>Моделирую динамику системы, исследую механические резонансы и поведение замкнутых контуров.</li> <li>Объединяю в одной системе приводы с подвижной катушкой, пружинный подвес, геофоны и датчики положения.</li> <li>Разрабатываю управляющую электронику и схемы управления приводами.</li> <li>Исследую взаимодействие механической части платформы, датчиков и регулятора.</li> </ul> </div>
+<h3 class="modal-section-title">Сотрудничество</h3>
+<div class="modal-text"> Совместные проекты в области прецизионной техники с компаниями Asferika и Nanotronika. </div>
+<h3 class="modal-section-title">Технические направления</h3>
+<div class="modal-tags"> <span class="modal-tag">Системы управления</span> <span class="modal-tag">Мехатроника</span> <span class="modal-tag">Активная виброизоляция</span> <span class="modal-tag">Стабилизация по 6 степеням свободы</span> <span class="modal-tag">Моделирование динамики</span> <span class="modal-tag">Обратная связь</span> <span class="modal-tag">Приводы с подвижной катушкой</span> <span class="modal-tag">Прецизионная техника</span> </div>
+<a class="plain" href="#partnerships">Обсудить совместное исследование →</a></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="../bench.avif" target="_blank" rel="noopener" aria-label="Увеличить изображение «Собранный одноосевой стенд активной виброизоляции в трёх ракурсах»"><img src="../bench.avif" width="560" height="420" loading="lazy" decoding="async" alt="Собранный одноосевой стенд активной виброизоляции в трёх ракурсах"></a>
+<figcaption class="modal-caption"><span class="plate-number">01 / 02</span><span>Экспериментальный одноосевой стенд для исследования методов подавления вибраций.</span><a href="../bench.avif" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 1">Увеличить ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../../vibration-isolation-concept.webp" target="_blank" rel="noopener" aria-label="Увеличить изображение «Концепция платформы с пружинным подвесом и активными приводами»"><img src="../../vibration-isolation-concept.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Концепция платформы с пружинным подвесом и активными приводами"></a>
+<figcaption class="modal-caption"><span class="plate-number">02 / 02</span><span>Эскиз одного из возможных вариантов платформы. Реальная конструкция может отличаться.</span><a href="../../vibration-isolation-concept.webp" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 2">Увеличить ↗</a></figcaption>
+</figure>
+<div class="project-supplement"><h3 class="modal-section-title">Особенности системы</h3>
+<div class="vibration-focus"> <div class="project-item"> <div class="project-title">Многоосевая стабилизация</div> <div class="project-meta">Управление поступательным и вращательным движением платформы по шести степеням свободы.</div> <div class="chip-row"><span class="chip">X</span><span class="chip">Y</span><span class="chip">Z</span><span class="chip">Крен</span><span class="chip">Тангаж</span><span class="chip">Рыскание</span></div> </div> <div class="project-item"> <div class="project-title">Датчики и приводы</div> <div class="project-meta">Геофоны, датчики положения, приводы с подвижной катушкой и специально разработанная силовая электроника.</div> </div> <div class="project-item"> <div class="project-title">Динамика механической системы</div> <div class="project-meta">Пружинный подвес, механические резонансы и взаимодействие платформы с контурами обратной связи.</div> </div> <div class="project-item"> <div class="project-title">Инженерная задача</div> <div class="project-meta">Подавление вибраций и стабилизация положения прецизионного научного и промышленного оборудования.</div> </div> </div></div></div>
+</div>
+</dialog><dialog data-project="mc21-fcs" aria-labelledby="title-mc21-fcs">
+<div class="dialoghead"><h2 id="title-mc21-fcs">Управление полётом МС-21</h2><div class="languages" role="group" aria-label="Язык"><a href="../" hreflang="en" lang="en" title="English">EN</a><span lang="ru" title="Русский" aria-current="true">RU</span></div><button class="dismiss" aria-label="Закрыть проект" autofocus>✕</button></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Ведущий инженер-конструктор отдела систем управления · Корпорация «Иркут»</div>
+<h3 class="modal-section-title">Как самолёт реагирует на действия пилота?</h3>
+<div class="modal-text"><p> Я проектировал и разрабатывал алгоритмы системы управления полётом пассажирского самолёта МС-21. В мои задачи входили моделирование динамики полёта и работы системы в MATLAB/Simulink, а также автоматизация испытаний. </p></div></div>
+<div class="project-details"><div class="modal-text"><p> Я рассчитывал управляющие моменты с учётом влияния силовой установки, исследовал продольную и боковую устойчивость, участвовал в интеграции алгоритмов автопилота и защитных функций. Сопровождал испытания на наземных стендах и в полёте. </p>
+<p> Эта работа помогла повысить устойчивость, точность управления и безопасность на ответственных этапах полёта. </p>
+<h3 class="modal-section-title">Выполненные работы и инструменты</h3>
+<ul> <li>Построение моделей динамики полёта и разработка законов управления для самолётов класса МС-21.</li> <li>Моделирование штатных и нештатных ситуаций, включая отказы, в MATLAB/Simulink.</li> <li>Анализ устойчивости, управляемости и запасов управления.</li> <li>Сопровождение испытаний на тренажёре и в полёте, анализ телеметрии и настройка алгоритмов.</li> </ul>
+<div class="modal-tags"> <span class="modal-tag">MATLAB</span> <span class="modal-tag">Simulink</span> <span class="modal-tag">Система управления полётом</span> <span class="modal-tag">Пассажирская авиация</span> <span class="modal-tag">Авиастроение</span> <span class="modal-tag">Испытания и проверка</span> </div></div>
+<a class="plain" href="about/">Об авторе →</a></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="../../mc21_fcs.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «МС-21 в полёте»"><img src="../../mc21_fcs.jpg" width="640" height="411" loading="lazy" decoding="async" alt="МС-21 в полёте"></a>
+<figcaption class="modal-caption"><span class="plate-number">01 / 04</span><span>Пассажирский МС-21 выполняет манёвр с большим креном. Видны органы управления самолётом.</span><a href="../../mc21_fcs.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 1">Увеличить ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../../r31.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «МС-21 на земле»"><img src="../../r31.jpg" width="1180" height="730" loading="lazy" decoding="async" alt="МС-21 на земле"></a>
+<figcaption class="modal-caption"><span class="plate-number">02 / 04</span><span>МС-21 у ангара. Эту конфигурацию самолёта использовали при моделировании и испытаниях.</span><a href="../../r31.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 2">Увеличить ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../../r32.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «Модель системы управления полётом в Simulink»"><img src="../../r32.jpg" width="1747" height="1225" loading="lazy" decoding="async" alt="Модель системы управления полётом в Simulink"></a>
+<figcaption class="modal-caption"><span class="plate-number">03 / 04</span><span>Модель продольного канала управления МС-21 в Simulink с рулём высоты и переставным стабилизатором.</span><a href="../../r32.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 3">Увеличить ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../../r33.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «Схема управления интерцепторами и воздушными тормозами»"><img src="../../r33.jpg" width="1327" height="822" loading="lazy" decoding="async" alt="Схема управления интерцепторами и воздушными тормозами"></a>
+<figcaption class="modal-caption"><span class="plate-number">04 / 04</span><span>Уменьшение подъёмной силы и регулирование сопротивления с помощью интерцепторов и воздушных тормозов.</span><a href="../../r33.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 4">Увеличить ↗</a></figcaption>
+</figure>
+</div>
+</div>
+</dialog><dialog data-project="solar-uav" aria-labelledby="title-solar-uav">
+<div class="dialoghead"><h2 id="title-solar-uav">БПЛА на солнечных батареях</h2><div class="languages" role="group" aria-label="Язык"><a href="../" hreflang="en" lang="en" title="English">EN</a><span lang="ru" title="Русский" aria-current="true">RU</span></div><button class="dismiss" aria-label="Закрыть проект" autofocus>✕</button></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Ведущий системный инженер по управлению и моделированию</div>
+<h3 class="modal-section-title">Хватит ли энергии на всю ночь?</h3>
+<div class="modal-text"><p>Днём самолёт на солнечных батареях накапливает энергию, а после заката расходует её запас. Потребная мощность зависит от скорости и высоты полёта.</p><p> Я спроектировал и разработал прототип беспилотного самолёта на солнечных батареях для длительных полётов. Моделировал аэродинамические характеристики аппарата, выработку энергии солнечными панелями и работу системы энергоснабжения. </p></div></div>
+<div class="project-details"><div class="modal-text"><p> В MATLAB/Simulink и на C++ разработал алгоритмы стабилизации и автономной навигации. Объединил бортовые датчики, накопители энергии и телеметрию в общую систему для непрерывного контроля параметров и оптимизации полёта в реальном времени. </p>
+<p> Удалось добиться устойчивого автономного полёта, увеличить его продолжительность и оптимизировать баланс между выработкой энергии и потреблением силовой установки. </p>
+<h3 class="modal-section-title">Выполненные работы и инструменты</h3>
+<ul> <li>Модели аэродинамики, энергетики и контуров управления в MATLAB/Simulink.</li> <li>Бортовые модули управления и навигации на C++.</li> <li>Управление энергопотреблением и анализ режимов длительного полёта.</li> <li>Моделирование смены дня и ночи с учётом сезонных условий.</li> </ul>
+<div class="modal-tags"> <span class="modal-tag">MATLAB</span> <span class="modal-tag">Simulink</span> <span class="modal-tag">C++</span> <span class="modal-tag">БПЛА на солнечных батареях</span> <span class="modal-tag">Управление энергией</span> <span class="modal-tag">Управление полётом</span> </div></div>
+<a class="plain" href="about/">Об авторе →</a></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="../../solar_uav.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «Трёхмерная модель БПЛА на солнечных батареях»"><img src="../../solar_uav.jpg" width="1046" height="855" loading="lazy" decoding="async" alt="Трёхмерная модель БПЛА на солнечных батареях"></a>
+<figcaption class="modal-caption"><span class="plate-number">01 / 05</span><span>Трёхмерная модель прототипа беспилотного самолёта на солнечных батареях для длительных полётов.</span><a href="../../solar_uav.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 1">Увеличить ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../../r21.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «Структурная схема самолёта и регулятора в Simulink»"><img src="../../r21.jpg" width="2713" height="1270" loading="lazy" decoding="async" alt="Структурная схема самолёта и регулятора в Simulink"></a>
+<figcaption class="modal-caption"><span class="plate-number">02 / 05</span><span>Модель самолёта и его системы управления в MATLAB/Simulink.</span><a href="../../r21.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 2">Увеличить ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../../r22.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «Расчёт моментов с учётом влияния силовой установки»"><img src="../../r22.jpg" width="1851" height="987" loading="lazy" decoding="async" alt="Расчёт моментов с учётом влияния силовой установки"></a>
+<figcaption class="modal-caption"><span class="plate-number">03 / 05</span><span>Расчёт моментов с поправками на влияние силовой установки.</span><a href="../../r22.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 3">Увеличить ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../../r23.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «Вклад органов управления в продольный момент»"><img src="../../r23.jpg" width="1278" height="1184" loading="lazy" decoding="async" alt="Вклад органов управления в продольный момент"></a>
+<figcaption class="modal-caption"><span class="plate-number">04 / 05</span><span>Составляющие момента тангажа от отклонения различных органов управления.</span><a href="../../r23.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 4">Увеличить ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../../r24.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «Продольная скорость и ускорение при старте»"><img src="../../r24.jpg" width="643" height="362" loading="lazy" decoding="async" alt="Продольная скорость и ускорение при старте"></a>
+<figcaption class="modal-caption"><span class="plate-number">05 / 05</span><span>Старт с катапульты. На графиках показаны продольная скорость и ускорение самолёта при разгоне.</span><a href="../../r24.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 5">Увеличить ↗</a></figcaption>
+</figure>
+</div>
+</div>
+</dialog><dialog data-project="peltier-control" aria-labelledby="title-peltier-control">
+<div class="dialoghead"><h2 id="title-peltier-control">Терморегулятор на STM32</h2><div class="languages" role="group" aria-label="Язык"><a href="../" hreflang="en" lang="en" title="English">EN</a><span lang="ru" title="Русский" aria-current="true">RU</span></div><button class="dismiss" aria-label="Закрыть проект" autofocus>✕</button></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Встроенная система управления · Интерфейс оператора · Телеметрия и испытания</div>
+<h3 class="modal-section-title">Насколько точно можно выдержать заданный температурный профиль?</h3>
+<div class="modal-text"><p>Стенд воспроизводит программируемые температурные профили в реальном времени. Контроллер STM32 считывает показания двух NTC-термисторов и управляет модулем Пельтье в режимах нагрева и охлаждения. В программе на Python и PySide6 можно настроить эксперимент, следить за телеметрией и выгрузить измерения в Excel.</p></div></div>
+<div class="project-details"><h3 class="modal-section-title">Архитектура системы</h3>
+<div class="modal-text"> <ul> <li>На STM32 реализованы замкнутый контур регулирования и защитные функции</li> <li>Два NTC-термистора измеряют температуру рабочего блока и радиатора</li> <li>Двунаправленный драйвер модуля Пельтье обеспечивает нагрев и охлаждение</li> <li>Контроллер обменивается данными с программой на компьютере по UART</li> <li>Интерфейс позволяет задавать профили, просматривать телеметрию и графики, выгружать данные в Excel</li> </ul> </div>
+<h3 class="modal-section-title">Возможности регулятора</h3>
+<div class="modal-text"> <ul> <li>ПИД-регулирование нагрева и охлаждения с настраиваемым ограничением коэффициента заполнения ШИМ</li> <li>Кусочно-линейные температурные профили</li> <li>Регулирование по температуре рабочего блока или среднему значению двух датчиков</li> <li>Фильтрация измерений и построение графиков в реальном времени</li> <li>Адаптивное опережение внутренней уставки с гистерезисом</li> <li>Изменение параметров без остановки эксперимента</li> <li>Приём данных по UART по прерываниям и протокол команд с фиксированной точкой</li> </ul> </div>
+<h3 class="modal-section-title">Технологии</h3>
+<div class="modal-tags"> <span class="modal-tag">STM32</span> <span class="modal-tag">Си для микроконтроллеров</span> <span class="modal-tag">Python</span> <span class="modal-tag">PySide6</span> <span class="modal-tag">ПИД-регулирование</span> <span class="modal-tag">UART</span> <span class="modal-tag">Экспорт телеметрии в Excel</span> </div>
+<h3 class="modal-section-title">Результаты экспериментов</h3>
+<div class="modal-text"> В повторных испытаниях регулятор устойчиво воспроизводил профиль. Ошибок передачи, искажающих уставку, не наблюдалось. Большую часть времени отклонение температуры после фильтрации оставалось в пределах ±0,5 °C, а максимальная зарегистрированная ошибка не превысила примерно 1 °C. Адаптивное опережение уставки уменьшило тепловое запаздывание без заметных устойчивых колебаний. </div>
+<div class="result-grid"> <div class="result-item"> <div class="result-value">&lt; 0,5 °C</div> <div class="result-label">Типичная ошибка после фильтрации</div> </div> <div class="result-item"> <div class="result-value">&lt; 1,0 °C</div> <div class="result-label">Максимальная ошибка в испытаниях</div> </div> <div class="result-item"> <div class="result-value">Воспроизводимость</div> <div class="result-label">Подтверждена повторными испытаниями</div> </div> </div>
+<a class="plain" href="about/">Об авторе →</a></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="../../01_peltier_hero_vertical_full_1440x1920.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «Стенд с модулем Пельтье и программой управления на компьютере»"><img src="../../01_peltier_hero_vertical_full_1440x1920.jpg" width="1440" height="1920" loading="lazy" decoding="async" alt="Стенд с модулем Пельтье и программой управления на компьютере"></a>
+<figcaption class="modal-caption"><span class="plate-number">01 / 05</span><span>Экспериментальная установка и программа управления стендом</span><a href="../../01_peltier_hero_vertical_full_1440x1920.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 1">Увеличить ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../../02_peltier_device_overview_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «Общий вид терморегулятора с модулем Пельтье»"><img src="../../02_peltier_device_overview_1600x1200.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Общий вид терморегулятора с модулем Пельтье"></a>
+<figcaption class="modal-caption"><span class="plate-number">02 / 05</span><span>Прототип терморегулятора в сборе</span><a href="../../02_peltier_device_overview_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 2">Увеличить ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../../03_peltier_cooling_system_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «Система охлаждения модуля Пельтье и радиатор»"><img src="../../03_peltier_cooling_system_1600x1200.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Система охлаждения модуля Пельтье и радиатор"></a>
+<figcaption class="modal-caption"><span class="plate-number">03 / 05</span><span>Система охлаждения с радиатором и вентилятором</span><a href="../../03_peltier_cooling_system_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 3">Увеличить ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../../04_peltier_working_zone_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «Рабочая зона, датчик и прижимной механизм»"><img src="../../04_peltier_working_zone_1600x1200.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Рабочая зона, датчик и прижимной механизм"></a>
+<figcaption class="modal-caption"><span class="plate-number">04 / 05</span><span>Рабочий блок, датчик температуры и прижимной механизм</span><a href="../../04_peltier_working_zone_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 4">Увеличить ↗</a></figcaption>
+</figure>
+<figure class="modal-image-block">
+<a href="../../05_peltier_electronics_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Увеличить изображение «Контроллер STM32 и силовая электроника модуля Пельтье»"><img src="../../05_peltier_electronics_1600x1200.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Контроллер STM32 и силовая электроника модуля Пельтье"></a>
+<figcaption class="modal-caption"><span class="plate-number">05 / 05</span><span>Контроллер STM32, силовая электроника и внутренняя проводка</span><a href="../../05_peltier_electronics_1600x1200.jpg" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 5">Увеличить ↗</a></figcaption>
+</figure>
+</div>
+</div>
+</dialog><dialog data-project="uav-delivery" aria-labelledby="title-uav-delivery">
+<div class="dialoghead"><h2 id="title-uav-delivery">Доставка грузов с помощью БПЛА</h2><div class="languages" role="group" aria-label="Язык"><a href="../" hreflang="en" lang="en" title="English">EN</a><span lang="ru" title="Русский" aria-current="true">RU</span></div><button class="dismiss" aria-label="Закрыть проект" autofocus>✕</button></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Расчёт стоимости рейса · Ограничения маршрута · Экономика доставки и уровень сервиса</div>
+<h3 class="modal-section-title">От чего зависит стоимость доставки?</h3>
+<div class="modal-text"><p>Для грузовых рейсов я оцениваю затраты, время и расход энергии, сравниваю мультикоптеры, аппараты вертикального взлёта и самолёты. Для регулярных маршрутов определяю показатели эффективности и разрабатываю стандартные рабочие процедуры.</p></div></div>
+<div class="project-details"><h3 class="modal-section-title">Что получает заказчик</h3>
+<div class="modal-text"> <ul> <li>Модель расчёта времени, энергозатрат и стоимости рейса с учётом ограничений и рисков</li> <li>Выбор класса аппарата (S/M/L) и концепция размещения груза или контейнера</li> <li>Показатели работы — доля успешных рейсов, время цикла, отмены, стоимость рейса и перевозки одного килограмма на километр</li> <li>Регистрация телеметрии и порядок работы от планирования рейса до отчёта и расчёта стоимости</li> </ul> </div>
+<h3 class="modal-section-title">Инструменты</h3>
+<div class="modal-tags"> <span class="modal-tag">MATLAB / Simulink</span> <span class="modal-tag">Python</span> <span class="modal-tag">Моделирование</span> <span class="modal-tag">Наведение, навигация и управление</span> <span class="modal-tag">Организация эксплуатации</span> </div>
+<a class="plain" href="about/">Об авторе →</a></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="../../logist.png" target="_blank" rel="noopener" aria-label="Увеличить изображение «Карта маршрутов доставки с помощью БПЛА»"><img src="../../logist.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Карта маршрутов доставки с помощью БПЛА"></a>
+<figcaption class="modal-caption"><span class="plate-number">01 / 01</span><span>Пример маршрутов доставки на карте. Концептуальная схема.</span><a href="../../logist.png" target="_blank" rel="noopener" aria-label="Увеличить иллюстрацию 1">Увеличить ↗</a></figcaption>
+</figure>
+<div class="project-supplement"><h3 class="modal-section-title">Исходные данные</h3>
+<div class="modal-text"> <ul> <li>Точки маршрута, расстояние, воздушные коридоры и запретные зоны</li> <li>Масса груза, тип контейнера, способ погрузки и время подготовки к следующему рейсу</li> <li>Предельные значения скорости ветра, видимости и интенсивности осадков</li> <li>Условия взлёта и посадки, персонал, зарядка или заправка, запасные части</li> </ul> </div>
+<h3 class="modal-section-title">Результаты расчёта</h3>
+<div class="modal-text"> <ul> <li>Рекомендуемый класс аппарата (S/M/L) и профиль полёта</li> <li>Стоимость рейса и перевозки в расчёте на кг·км с анализом чувствительности к основным факторам</li> <li>Показатели эффективности и проект регламента регулярных рейсов</li> <li>Данные для пилотного проекта, включая плановые и фактические показатели, отмены и инциденты</li> </ul> </div></div></div>
+</div>
+</dialog></main>
+<footer class="bound"><a href="./">VVTOL</a><a href="about/">Об авторе</a><a href="#contact">Контакты</a><a href="#top">Наверх ↑</a></footer>
+</body></html>

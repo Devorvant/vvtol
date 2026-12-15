@@ -20,7 +20,7 @@ function slab(y,upper){
  <path d="M68 ${y+1}h344" stroke="#e0f3ff"/><path d="M68 ${y+25}h344" stroke="#03070b" opacity=".8"/>
  <rect x="69" y="${y+5}" width="342" height="2" fill="${upper?'var(--motion)':orange}"/>
  ${[82,398].map(x=>`<circle cx="${x}" cy="${y+16}" r="5" fill="#101620" stroke="#788695"/><path d="M${x-2.6} ${y+16}h5.2" stroke="#889cb1"/>`).join('')}
- <text x="240" y="${y+20}" text-anchor="middle" fill="#e1efff" font-family="monospace" font-size="12" letter-spacing="2">${upper?'20 kg':'Y'}</text>`;
+ <text x="240" y="${y+20}" text-anchor="middle" fill="#e1efff" font-family="monospace" font-size="12" letter-spacing="2">${upper?(lang==='ru'?'20 кг':'20 kg'):'Y'}</text>`;
 }
 function cylinder(x,y,w,h,fill){
  let r=w/2,d=Math.min(8,w/9);
@@ -132,9 +132,16 @@ function display(){
  $('result').textContent=msg;animate();draw();
 }
 function locale(l){
+ const home=l==='ru'?'../ru/':'../';
+ const author=l==='ru'?'Сергей Тетерин':'Sergey Teterin';
+ document.querySelector('.brand').href=home;
+ document.querySelector('.brand span').textContent=author;
+ document.querySelector('footer span').textContent=author+' · VVTOL';
+ for(const link of document.querySelectorAll('a[data-i="project"]'))link.href=home+'#active-vibration-isolation';
  lang=l;t=copy[l];document.documentElement.lang=l;document.title=t.title+' · VVTOL Lab';
  for(const el of document.querySelectorAll('[data-i]'))el.textContent=t[el.dataset.i];
  $('rigSvg').setAttribute('aria-label',t.diagram);
+ $('stage').querySelector('text').textContent=l==='ru'?'20 кг':'20 kg';
  for(const id of ['en','ru'])$(id).setAttribute('aria-pressed',id===l);
  document.querySelector('.scale span').textContent=num(.3);
  play();display();
@@ -146,7 +153,13 @@ $('on').onclick=()=>{active=true;display()};$('off').onclick=()=>{active=false;d
 $('res').onclick=()=>{f=f0;display()};
 $('reset').onclick=()=>{kv=350;active=true;f=f0;phase=1.1;display()};
 $('pause').onclick=()=>{paused=!paused;play()};
-$('ru').onclick=()=>locale('ru');$('en').onclick=()=>locale('en');
+for(const id of ['ru','en'])$(id).onclick=()=>{
+ history.replaceState(null,'','#'+id);
+ locale(id);
+};
+window.addEventListener('hashchange',()=>{
+ if(['ru','en'].includes(location.hash.slice(1)))locale(location.hash.slice(1));
+});
 const graph=$('chart');
 function pick(e){const rect=graph.getBoundingClientRect();setFreq((e.clientX-rect.left-41)/(rect.width-56))}
 graph.onpointerdown=e=>{graph.setPointerCapture(e.pointerId);pick(e)};

@@ -6,8 +6,8 @@
 <meta name="description" content="Explore Sergey Teterin’s engineering research, flight simulations, precision mechatronics and opportunities for joint experiments.">
 <meta name="theme-color" content="#080f18">
 <link rel="preload" href="fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=8">
-<script src="portfolio.js?v=5" defer></script>
+<link rel="stylesheet" href="portfolio.css?v=9">
+<script src="portfolio.js?v=6" defer></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -18,8 +18,9 @@
 </defs></svg>
 <header><div class="bound mast">
 <a href="./" class="brand" aria-label="VVTOL home"><svg viewBox="0 0 42 32" width="38" height="30" aria-hidden="true" style="fill:currentColor;stroke:none"><path fill="#71cfff" d="M0 4h8l10 18L29 4h8L20 31h-5z"/><path fill="#f3f9ff" d="M12 4h11l-5.5 10z"/><path fill="#ff8947" d="M31 19 42 2v13z"/></svg>VVTOL</a>
-<nav id="links" aria-label="Main"><a href="#projects">Projects</a><a href="#research">Research</a><a href="#services">Services</a><a href="about/">About</a><a href="lab/" class="lablink"><svg><use href="#wave"/></svg>Interactive lab</a></nav>
-<a href="#partnerships" class="reach"><svg><use href="#mail"/></svg>Partnerships</a>
+<nav id="links" aria-label="Main"><a href="#projects">Projects</a><a href="#research">Research</a><a href="#services">Services</a><a href="about/">About</a><a href="lab/#en" class="lablink"><svg><use href="#wave"/></svg>Interactive lab</a></nav>
+<a href="#partnerships" class="reach" aria-label="Partnerships"><svg><use href="#mail"/></svg><span>Partnerships</span></a>
+<div class="languages" role="group" aria-label="Language"><span lang="en" title="English" aria-current="true">EN</span><a href="ru/" hreflang="ru" lang="ru" title="Русский">RU</a></div>
 <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
 <main><section class="hero" aria-label="VVTOL engineering lab">
 <div class="photos">
@@ -34,7 +35,7 @@
 <h1>VVTOL</h1>
 <p class="role">Flight dynamics &amp; precision mechatronics</p>
 <p class="story">How does a tiltrotor move from hover to forward flight? How still can a platform stay when the floor vibrates? Explore the models and experiments behind these questions.</p>
-<div class="ctas"><a class="action" href="#projects"><svg><use href="#grid"/></svg>View projects</a><a class="action secondary" href="lab/"><svg><use href="#wave"/></svg>Interactive lab</a></div>
+<div class="ctas"><a class="action" href="#projects"><svg><use href="#grid"/></svg>View projects</a><a class="action secondary" href="lab/#en"><svg><use href="#wave"/></svg>Interactive lab</a></div>
 <a class="byline" href="about/"><strong>Sergey Teterin</strong> <span class="tenure">25+ years in engineering</span><span aria-hidden="true">↗</span></a>
 </div>
 <div class="chooser" role="group" aria-roledescription="carousel" aria-label="Featured project gallery">
@@ -46,7 +47,7 @@
 <div class="frames"><button aria-label="Show MC-21" aria-pressed="true"><img src="../r31.jpg" alt=""></button><button aria-label="Show eVTOL" aria-pressed="false"><img src="../uav_autonomous.jpg" alt=""></button><button aria-label="Show isolation platform" aria-pressed="false"><img src="../vibration-isolation-concept.webp" alt=""></button></div>
 </div></div></div></section>
 <section class="bound work" id="projects">
-<div class="sectionhead"><h2>Engineering projects</h2><div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Aerospace</button><button aria-pressed="false">Mechatronics</button></div></div>
+<div class="sectionhead"><h2>Engineering projects</h2><div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true" data-filter="All">All</button><button aria-pressed="false" data-filter="Aerospace">Aerospace</button><button aria-pressed="false" data-filter="Mechatronics">Mechatronics</button></div></div>
 <div class="cards"><article class="card" data-group="Aerospace">
  <div class="visual"><img src="../uav_autonomous.jpg" alt="Concept rendering of a passenger tiltrotor" loading="lazy"><span>Simulation</span></div>
  <div class="copy"><h3><a href="#uav-autonomous">Tiltrotor eVTOL</a></h3><p>I used MATLAB/Simulink to estimate how much power a tiltrotor needs as it accelerates from hover to forward flight.</p>
@@ -54,7 +55,7 @@
 <article class="card" data-group="Mechatronics">
  <div class="visual"><img src="../vibration-isolation-concept.webp" alt="Concept illustration of the six-axis vibration isolation platform" loading="lazy"><span>6-axis concept</span></div>
  <div class="copy"><h3><a href="#active-vibration-isolation">Active vibration isolation</a></h3><p>I designed feedback loops for a six-axis platform and compared simulations with measurements on a single-axis bench.</p>
- <div class="cardfoot"><span class="view">View project</span><a class="lab-quick" href="lab/">Try the simulation</a></div></div></article>
+ <div class="cardfoot"><span class="view">View project</span><a class="lab-quick" href="lab/#en">Try the simulation</a></div></div></article>
 <article class="card" data-group="Aerospace">
  <div class="visual"><img src="../mc21_fcs.jpg" alt="MC-21 passenger aircraft banking in flight" loading="lazy"><span>Flight test support</span></div>
  <div class="copy"><h3><a href="#mc21-fcs">MC-21 flight controls</a></h3><p>I developed automatic flight control algorithms and supported their verification in ground and flight tests.</p>
@@ -76,7 +77,7 @@
 <section class="band" id="research"><div class="bound feature">
 <div><div class="eyebrow">Research · vibration isolation</div><h2>What happens at resonance?</h2>
 <p>In this model, a base moving just 100 μm at 2 Hz makes the platform oscillate by 636 μm. Turn on velocity feedback and the amplitude falls to 65 μm. Try changing the frequency to see where feedback helps most.</p>
-<a class="action" href="lab/"><svg><use href="#wave"/></svg>Run simulation</a></div>
+<a class="action" href="lab/#en"><svg><use href="#wave"/></svg>Run simulation</a></div>
 <figure class="bench"><a href="#active-vibration-isolation"><img src="bench.avif" width="560" height="420" loading="lazy" alt="View the experimental single-axis platform from three angles"></a>
 <figcaption>Single-axis test bench · The simulation uses illustrative parameters.</figcaption></figure>
 </div></section>
@@ -137,7 +138,7 @@
 </div>
 </div></section>
 <dialog data-project="uav-autonomous" aria-labelledby="title-uav-autonomous">
-<div class="dialoghead"><h2 id="title-uav-autonomous">Tiltrotor eVTOL</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
+<div class="dialoghead"><h2 id="title-uav-autonomous">Tiltrotor eVTOL</h2><div class="languages" role="group" aria-label="Language"><span lang="en" title="English" aria-current="true">EN</span><a href="ru/" hreflang="ru" lang="ru" title="Русский">RU</a></div><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
 <div class="inside">
 <div class="project-copy">
 <div class="project-intro"><div class="modal-role">Lead Control Systems &amp; AI Engineer</div>
@@ -160,12 +161,12 @@
 </div>
 </div>
 </dialog><dialog data-project="active-vibration-isolation" aria-labelledby="title-active-vibration-isolation">
-<div class="dialoghead"><h2 id="title-active-vibration-isolation">Active vibration isolation</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
+<div class="dialoghead"><h2 id="title-active-vibration-isolation">Active vibration isolation</h2><div class="languages" role="group" aria-label="Language"><span lang="en" title="English" aria-current="true">EN</span><a href="ru/" hreflang="ru" lang="ru" title="Русский">RU</a></div><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
 <div class="inside">
 <div class="project-copy">
 <div class="project-intro"><div class="modal-role">Control Systems &amp; Mechatronics Developer · CIF MSU</div>
 <h3 class="modal-section-title">How much motion reaches the platform?</h3>
-<div class="modal-text"><p>Development of an active vibration isolation and stabilization platform for precision scientific and industrial equipment. The work combines multi-axis feedback control, system dynamics, sensing, actuator integration and custom electronics.</p><p>On the single-axis bench, I compare measured displacement and velocity with the model. A voice-coil actuator applies the force commanded by the feedback controller.</p><a class="action inline" href="lab/">Run simulation</a></div></div>
+<div class="modal-text"><p>Development of an active vibration isolation and stabilization platform for precision scientific and industrial equipment. The work combines multi-axis feedback control, system dynamics, sensing, actuator integration and custom electronics.</p><p>On the single-axis bench, I compare measured displacement and velocity with the model. A voice-coil actuator applies the force commanded by the feedback controller.</p><a class="action inline" href="lab/#en">Run simulation</a></div></div>
 <div class="project-details"><h3 class="modal-section-title">My contribution</h3>
 <div class="modal-text"> <ul> <li>Developing control algorithms for six-degree-of-freedom vibration isolation, stabilization and active damping.</li> <li>Modeling and analyzing system dynamics, mechanical resonances and closed-loop behavior.</li> <li>Integrating voice-coil actuators, spring suspension, geophones and position sensors.</li> <li>Developing custom control electronics and actuator drive systems.</li> <li>Working on the interaction between the mechanical platform, sensors and feedback controller.</li> </ul> </div>
 <h3 class="modal-section-title">Collaboration</h3>
@@ -185,7 +186,7 @@
 <div class="vibration-focus"> <div class="project-item"> <div class="project-title">Multi-axis stabilization</div> <div class="project-meta">Control of platform translation and rotation across six degrees of freedom.</div> <div class="chip-row"><span class="chip">X</span><span class="chip">Y</span><span class="chip">Z</span><span class="chip">Roll</span><span class="chip">Pitch</span><span class="chip">Yaw</span></div> </div> <div class="project-item"> <div class="project-title">Sensing &amp; actuation</div> <div class="project-meta">Geophones and position sensors, voice-coil actuators and custom drive electronics.</div> </div> <div class="project-item"> <div class="project-title">Mechanical dynamics</div> <div class="project-meta">Spring suspension, mechanical resonances and coupling between platform motion and feedback control.</div> </div> <div class="project-item"> <div class="project-title">Engineering objective</div> <div class="project-meta">Vibration suppression and motion stabilization for precision scientific and industrial equipment.</div> </div> </div></div></div>
 </div>
 </dialog><dialog data-project="mc21-fcs" aria-labelledby="title-mc21-fcs">
-<div class="dialoghead"><h2 id="title-mc21-fcs">MC-21 flight controls</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
+<div class="dialoghead"><h2 id="title-mc21-fcs">MC-21 flight controls</h2><div class="languages" role="group" aria-label="Language"><span lang="en" title="English" aria-current="true">EN</span><a href="ru/" hreflang="ru" lang="ru" title="Русский">RU</a></div><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
 <div class="inside">
 <div class="project-copy">
 <div class="project-intro"><div class="modal-role">Lead Design Engineer — Control Systems Department, Irkut Corporation</div>
@@ -216,7 +217,7 @@
 </div>
 </div>
 </dialog><dialog data-project="solar-uav" aria-labelledby="title-solar-uav">
-<div class="dialoghead"><h2 id="title-solar-uav">Solar-powered UAV</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
+<div class="dialoghead"><h2 id="title-solar-uav">Solar-powered UAV</h2><div class="languages" role="group" aria-label="Language"><span lang="en" title="English" aria-current="true">EN</span><a href="ru/" hreflang="ru" lang="ru" title="Русский">RU</a></div><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
 <div class="inside">
 <div class="project-copy">
 <div class="project-intro"><div class="modal-role">Lead Systems Engineer / Control &amp; Simulation Specialist</div>
@@ -251,7 +252,7 @@
 </div>
 </div>
 </dialog><dialog data-project="peltier-control" aria-labelledby="title-peltier-control">
-<div class="dialoghead"><h2 id="title-peltier-control">Thermal control with STM32</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
+<div class="dialoghead"><h2 id="title-peltier-control">Thermal control with STM32</h2><div class="languages" role="group" aria-label="Language"><span lang="en" title="English" aria-current="true">EN</span><a href="ru/" hreflang="ru" lang="ru" title="Русский">RU</a></div><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
 <div class="inside">
 <div class="project-copy">
 <div class="project-intro"><div class="modal-role">Embedded control · desktop GUI · telemetry and experimental validation</div>
@@ -290,7 +291,7 @@
 </div>
 </div>
 </dialog><dialog data-project="uav-delivery" aria-labelledby="title-uav-delivery">
-<div class="dialoghead"><h2 id="title-uav-delivery">UAV delivery planning</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
+<div class="dialoghead"><h2 id="title-uav-delivery">UAV delivery planning</h2><div class="languages" role="group" aria-label="Language"><span lang="en" title="English" aria-current="true">EN</span><a href="ru/" hreflang="ru" lang="ru" title="Русский">RU</a></div><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
 <div class="inside">
 <div class="project-copy">
 <div class="project-intro"><div class="modal-role">Mission quoting · route constraints · unit economics &amp; SLA</div>

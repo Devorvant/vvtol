@@ -3,7 +3,12 @@ const byId=id=>document.getElementById(id);
 const all=s=>[...document.querySelectorAll(s)];
 
 const frames=all('.frames button'),photos=all('.photos img');
-const featured=[
+const russian=document.documentElement.lang==='ru';
+const featured=russian?[
+  ['mc21-fcs','МС-21 · Пассажирский самолёт'],
+  ['uav-autonomous','eVTOL · Конвертоплан'],
+  ['active-vibration-isolation','Виброизоляционная платформа · Эскиз']
+]:[
   ['mc21-fcs','MC-21 · Passenger aircraft'],
   ['uav-autonomous','eVTOL · Tiltrotor concept'],
   ['active-vibration-isolation','Isolation platform · Concept']
@@ -21,7 +26,7 @@ function scheduleSlide(){
 function setPaused(value){
   paused=value;
   rotation.classList.toggle('paused',paused);
-  rotation.title=paused?'Play slideshow':'Pause slideshow';
+  rotation.title=russian?(paused?'Продолжить показ':'Остановить показ'):paused?'Play slideshow':'Pause slideshow';
   rotation.setAttribute('aria-label',rotation.title);
   byId('featured').setAttribute('aria-live',paused?'polite':'off');
   scheduleSlide();
@@ -75,10 +80,10 @@ hero?.addEventListener('touchend',e=>{
 },{passive:true});
 const filters=all('.filters button');
 function filter(by){
-  filters.forEach(btn=>btn.setAttribute('aria-pressed',btn.textContent===by));
+  filters.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.filter===by));
   for(const card of all('.card'))card.hidden=by!=='All'&&card.dataset.group!==by;
 }
-for(const btn of filters)btn.onclick=()=>filter(btn.textContent);
+for(const btn of filters)btn.onclick=()=>filter(btn.dataset.filter);
 const menu=byId('menu');
 function toggleMenu(show){
   menu.setAttribute('aria-expanded',show);
@@ -89,6 +94,14 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(fal
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
 
 // Project links work from the lab, the About page and shared URLs.
+// Keep project and section links shareable across languages.
+const languageLink=document.querySelector('header .languages a');
+function matchSection(){
+  if(languageLink) languageLink.hash=location.hash;
+}
+matchSection();
+window.addEventListener('hashchange',matchSection);
+for(const link of all('dialog .languages a'))link.hash=link.closest('dialog').dataset.project;
 const projects = all('dialog[data-project]');
 function syncProject() {
   const match = projects.find(d => d.dataset.project === location.hash.slice(1));
@@ -105,6 +118,7 @@ function dismissProject() {
   if (history.state?.projectOpened) history.back();
   else {
     history.replaceState(null, '', '#projects');
+    matchSection();
     syncProject();
     byId('projects').scrollIntoView();
   }
@@ -129,6 +143,7 @@ if (projects.length) {
     } else if (link.closest('dialog') && link.hash === '#partnerships') {
       e.preventDefault();
       history.replaceState(null, '', link.hash);
+      matchSection();
       syncProject();
       byId('partnerships').scrollIntoView();
     }

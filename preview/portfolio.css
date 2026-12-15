@@ -352,3 +352,47 @@ dialog .result-value{font-size:19px;font-weight:bold}
  dialog .modal-caption a{padding:5px 0;margin:-5px 0}
  dialog .project-intro h3{font-size:20px}
 }
+
+/* Language stays visible above the fold, including in an open project. */
+.languages{display:inline-flex;align-items:center;gap:2px;flex:none;border:1px solid #485b70;border-radius:8px;padding:3px;background:#0a1421;font:700 13px/1 Inter,Arial,sans-serif;letter-spacing:.025em}
+.languages>*{display:grid;place-items:center;min-width:37px;min-height:32px;border-radius:5px}
+.languages span{background:#22384e;color:white}
+.languages a{color:#86d3ff}
+.languages a:hover,.languages a:focus-visible{color:#061420;background:#86d3ff}
+.dialoghead .languages{margin-left:auto}
+.dialoghead h2{min-width:0}
+.mast{gap:clamp(16px,2vw,30px);white-space:nowrap}
+.mast nav{gap:clamp(15px,2vw,29px)}
+:lang(ru) .ctas{flex-wrap:wrap}
+html:lang(ru) .eyebrow{letter-spacing:.09em}
+html:lang(ru) .result-value{font-size:17px}
+@media(min-width:971px) and (max-width:1150px){
+ .mast{gap:16px}.mast nav{gap:16px;font-size:14px}.reach{padding-inline:11px}
+ .mast .lablink svg{display:none}
+}
+@media(min-width:741px) and (max-width:970px){
+ .mast{gap:12px}.mast nav{font-size:14px;gap:12px}
+ .mast .reach span{display:none}.mast .reach svg{display:block}
+}
+@media(max-width:740px){
+ .mast{gap:12px}.mast nav.open{gap:0}
+ .languages>*{min-width:39px;min-height:34px}
+}
+@media(max-width:510px){
+ .mast{gap:clamp(6px,2.4vw,12px)}.mast .reach span{display:none}
+ .mast .reach{padding:10px}.mast .reach svg{display:block}
+ .dialoghead{gap:9px;display:grid;grid-template-columns:1fr auto auto}
+ .dialoghead h2{font-size:18px;overflow-wrap:anywhere}
+ .dialoghead .languages>*{min-width:30px;min-height:30px}
+ .dialoghead .languages{font-size:12px;padding:2px}
+ html:lang(ru) .pitch .ctas{gap:8px}
+ html:lang(ru) .pitch .action{padding-inline:10px;font-size:14px}
+ html:lang(ru) .filters button{padding-inline:9px}
+ html:lang(ru) .eyebrow{font-size:11px;letter-spacing:.06em}
+}
+@media(max-width:365px){
+ .mast .languages>*{min-width:34px}
+ .mast .reach{padding:8px}
+ .mast{gap:5px}
+ html:lang(ru) .pitch .action svg{display:none}
+}
