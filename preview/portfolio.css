@@ -211,7 +211,7 @@ figcaption{font-size:13px;color:var(--dim);margin-top:12px}
 .bio{background:linear-gradient(112deg,#09121f,#11273b);border-bottom:1px solid var(--border)}
 .bio-grid{align-items:center;padding-block:64px}
 .bio h1{font-size:clamp(50px,5.3vw,74px)}
-.bio .portrait{aspect-ratio:1;object-fit:contain;justify-self:center;width:min(78%,390px);border-radius:14px;box-shadow:0 12px 40px #02091140;outline:1px solid #ffffff19;outline-offset:-1px}
+.bio .portrait{aspect-ratio:1;object-fit:contain;justify-self:center;width:min(62%,300px);border-radius:14px;box-shadow:0 12px 40px #02091140;outline:1px solid #ffffff19;outline-offset:-1px}
 .bio-work .media-links{flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:15px}
 .bio-work a[href$="#mc21-fcs"] img{aspect-ratio:1.55;object-fit:contain}
 .essay-grid{grid-template-columns:34% 1fr;gap:6%}
@@ -239,10 +239,10 @@ figcaption{font-size:13px;color:var(--dim);margin-top:12px}
  .study-img img{aspect-ratio:1.95}
  .bench{justify-self:center;padding:25px 0 36px}
  .brand{font-size:19px}.reach{font-size:13px}
- .bio-grid{grid-template-columns:minmax(0,1fr) 32%;gap:0 4%}
+ .bio-grid{grid-template-columns:minmax(0,1fr) 27%;gap:0 4%}
  .bio-intro{display:contents}
  .bio-heading{grid-column:1;grid-row:1}
- .bio .portrait{grid-column:2;grid-row:1;width:100%;max-width:180px;border-radius:9px}
+ .bio .portrait{grid-column:2;grid-row:1;width:100%;max-width:144px;border-radius:9px}
  .bio-grid .story,.bio-grid .ctas{grid-column:1/-1}
  .bio .role{font-size:clamp(15px,3.8vw,22px)}
  .bio .ctas{flex-wrap:wrap}
