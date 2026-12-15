@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sergey Teterin | Flight Dynamics & Control Systems | Veloca</title>
+<meta name="description" content="Sergey Teterin’s engineering portfolio. Flight controls for the MC-21, tiltrotor simulation, active vibration isolation and embedded control.">
+<meta name="theme-color" content="#080f18">
+<link rel="preload" href="fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css">
+<script src="portfolio.js" defer></script>
+</head>
+<body id="top">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M1 12h5l3-9 5 18 3-9h6"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8L14 2Zm0 0v6h6M8 12h8M8 16h6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+</defs></svg>
+<header><div class="bound mast">
+<a href="../" class="brand" aria-label="Veloca home"><img alt="Veloca" width="156" height="156" src="../veloca-logo.png"></a>
+<nav id="links"><a href="#projects">Projects</a><a href="#skills">Expertise</a><a href="../#about">About</a><a href="lab/" class="lablink"><svg><use href="#wave"/></svg>Interactive lab</a></nav>
+<a href="../#contact" class="reach"><svg><use href="#mail"/></svg>Get in touch</a>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
+<main>
+<section class="hero" aria-label="Engineering portfolio">
+<div class="photos">
+<img src="../r31.jpg" width="1180" height="730" alt="MC-21 outside the hangar" fetchpriority="high" class="shown">
+<img src="../uav_autonomous.jpg" alt="Passenger tiltrotor concept" aria-hidden="true">
+<img src="../vibration-isolation-concept.webp" alt="Vibration platform concept" aria-hidden="true">
+</div>
+<div class="bound herogrid">
+<div class="pitch">
+<div class="eyebrow">Aerospace &amp; mechatronics</div>
+<h1>Sergey Teterin</h1>
+<p class="role">Flight Control &amp; UAV Systems Engineer</p>
+<p class="story">Explore flight control models, aircraft simulations and precision mechatronics, from the MC-21 airliner to an active vibration isolation test bench.</p>
+<div class="ctas"><a class="action" href="#projects"><svg><use href="#grid"/></svg>View projects</a><a class="action secondary" href="lab/"><svg><use href="#wave"/></svg>Interactive lab</a></div>
+<p class="available">MATLAB / Simulink · Python · C/C++</p>
+</div>
+<div class="chooser" aria-label="Featured project gallery">
+<a href="../#mc21-fcs" id="featured" aria-live="polite">MC-21 · Passenger aircraft</a>
+<div class="frames"><button aria-label="Show MC-21" aria-pressed="true"><img src="../r31.jpg" alt=""></button><button aria-label="Show eVTOL" aria-pressed="false"><img src="../uav_autonomous.jpg" alt=""></button><button aria-label="Show isolation platform" aria-pressed="false"><img src="../vibration-isolation-concept.webp" alt=""></button></div>
+</div></div></section>
+<section class="bound work" id="projects">
+<div class="sectionhead"><h2>Selected projects</h2><div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Aerospace</button><button aria-pressed="false">Mechatronics</button></div></div>
+<div class="cards"><article class="card" data-group="Aerospace">
+ <div class="visual"><img src="../mc21_fcs.jpg" alt="MC-21 passenger aircraft banking in flight" loading="lazy"></div>
+ <div class="copy"><h3><a href="../#mc21-fcs">MC-21 flight controls</a></h3><p>Flight control laws, stability analysis and test support from the simulator to flight trials.</p>
+ <div class="cardfoot"><span class="view">View project</span></div></div></article>
+<article class="card" data-group="Aerospace">
+ <div class="visual"><img src="../uav_autonomous.jpg" alt="Concept rendering of a passenger tiltrotor" loading="lazy"><span>Concept</span></div>
+ <div class="copy"><h3><a href="../#uav-autonomous">Tiltrotor eVTOL</a></h3><p>A MATLAB/Simulink model of the transition from hover to forward flight and its power demands.</p>
+ <div class="cardfoot"><span class="view">View project</span></div></div></article>
+<article class="card" data-group="Mechatronics">
+ <div class="visual"><img src="../vibration-isolation-concept.webp" alt="Concept illustration of the six-axis vibration isolation platform" loading="lazy"><span>Concept</span></div>
+ <div class="copy"><h3><a href="../#active-vibration-isolation">Active vibration isolation</a></h3><p>Six-axis stabilization for precision equipment, with a single-axis test bench for feedback control.</p>
+ <div class="cardfoot"><span class="view">View project</span><a class="lab-quick" href="lab/">Try the simulation</a></div></div></article>
+<article class="card" data-group="Aerospace">
+ <div class="visual"><img src="../solar_uav.jpg" alt="CAD model of a solar-powered aircraft" loading="lazy"></div>
+ <div class="copy"><h3><a href="../#solar-uav">Solar-powered UAV</a></h3><p>Flight control and energy management for a long-endurance aircraft through day and night.</p>
+ <div class="cardfoot"><span class="view">View project</span></div></div></article>
+<article class="card" data-group="Mechatronics">
+ <div class="visual"><img src="../01_peltier_hero_full_device_1920x1080.jpg" alt="Peltier controller and temperature telemetry" loading="lazy"></div>
+ <div class="copy"><h3><a href="../#peltier-control">Thermal control with STM32</a></h3><p>A Peltier test rig with programmable temperature profiles, PID control and live telemetry.</p>
+ <div class="cardfoot"><span class="view">View project</span></div></div></article>
+<article class="card" data-group="Aerospace">
+ <div class="visual"><img src="../logist.png" alt="Concept map of cargo routes" loading="lazy"><span>Concept</span></div>
+ <div class="copy"><h3><a href="../#uav-delivery">UAV delivery planning</a></h3><p>A planning model for comparing flight time, energy use and cost per delivery across aircraft types.</p>
+ <div class="cardfoot"><span class="view">View project</span></div></div></article></div>
+</section>
+<section class="band" id="research"><div class="bound feature">
+<div><div class="eyebrow">Interactive lab</div><h2>What happens at resonance?</h2>
+<p>Switch velocity feedback on and off at 2 Hz. Follow the motion of the platform and see how the response changes as you adjust the gain.</p>
+<a class="action" href="lab/"><svg><use href="#wave"/></svg>Run simulation</a></div>
+<a class="lab-preview" href="lab/" aria-label="Explore the interactive vibration isolation model"><img src="../vibration-isolation-concept.webp" loading="lazy" alt="Concept of the isolation platform"></a>
+</div></section>
+<section class="bound expertise" id="skills">
+<h2>Engineering expertise</h2>
+<div class="areas"><div><h3>Flight dynamics</h3><p>Flight models for fixed-wing aircraft, rotorcraft and VTOL configurations. Simulation of stability, handling and control margins.</p><span>MATLAB / Simulink · GNC · HIL</span></div>
+<div><h3>Feedback control</h3><p>Controller design, sensor and actuator integration, and comparison of models with test bench measurements.</p><span>STM32 · C / C++ · Embedded control</span></div>
+<div><h3>Telemetry and perception</h3><p>Flight log analysis, visualization tools and computer vision for object tracking and navigation.</p><span>Python · ML / CV · Sensor fusion</span></div></div>
+</section>
+<section id="contact"><div class="bound connect">
+<div><div class="eyebrow">Contact</div><h2>Discuss a project</h2><p>Flight dynamics, simulation and precision mechatronics.</p></div>
+<div class="contactlinks"><a class="action" href="../#contact"><svg><use href="#mail"/></svg>Get in touch</a></div>
+</div></section></main>
+<footer class="bound"><a href="../">VVTOL home</a><a href="#top">Back to top</a></footer>
+</body></html>
