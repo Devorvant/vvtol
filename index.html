@@ -10,7 +10,7 @@
 <meta name="description" content="Explore Sergey Teterin’s engineering research, flight simulations, precision mechatronics and opportunities for joint experiments.">
 <meta name="theme-color" content="#080f18">
 <link rel="preload" href="fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=9">
+<link rel="stylesheet" href="portfolio.css?v=10">
 <script src="portfolio.js?v=6" defer></script>
 </head>
 <body id="top">
@@ -51,7 +51,7 @@
 <div class="frames"><button aria-label="Show MC-21" aria-pressed="true"><img src="r31.jpg" alt=""></button><button aria-label="Show eVTOL" aria-pressed="false"><img src="uav_autonomous.jpg" alt=""></button><button aria-label="Show isolation platform" aria-pressed="false"><img src="vibration-isolation-concept.webp" alt=""></button></div>
 </div></div></div></section>
 <section class="bound work" id="projects">
-<div class="sectionhead"><h2>Engineering projects</h2><div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true" data-filter="All">All</button><button aria-pressed="false" data-filter="Aerospace">Aerospace</button><button aria-pressed="false" data-filter="Mechatronics">Mechatronics</button></div></div>
+<div class="sectionhead"><h2>Engineering projects</h2><div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true" data-filter="All">All</button><button aria-pressed="false" data-filter="Aerospace">Aerospace</button><button aria-pressed="false" data-filter="Mechatronics">Mechatronics</button><button aria-pressed="false" data-filter="Marine">Marine</button></div></div>
 <div class="cards"><article class="card" data-group="Aerospace">
  <div class="visual"><img src="uav_autonomous.jpg" alt="Concept rendering of a passenger tiltrotor" loading="lazy"><span>Simulation</span></div>
  <div class="copy"><h3><a href="#uav-autonomous">Tiltrotor eVTOL</a></h3><p>I used MATLAB/Simulink to estimate how much power a tiltrotor needs as it accelerates from hover to forward flight.</p>
@@ -75,7 +75,11 @@
 <article class="card" data-group="Aerospace">
  <div class="visual"><img src="logist.png" alt="Concept map of cargo routes" loading="lazy"><span>Feasibility study</span></div>
  <div class="copy"><h3><a href="#uav-delivery">UAV delivery planning</a></h3><p>I compared flight time, energy use and cost per delivery for different aircraft on the same route.</p>
- <div class="cardfoot"><span class="view">View project</span></div></div></article></div>
+ <div class="cardfoot"><span class="view">View project</span></div></div></article>
+<article class="card marine-card" data-group="Marine">
+<div class="visual"><img src="/lab/anchor/cover.webp" width="1672" height="941" alt="Concept illustration of a twin-waterjet motorboat holding position" loading="lazy"><span>Preliminary design</span></div>
+<div class="copy"><h3><a href="#marine-control">Marine control systems</a></h3><p>I explored the propulsion layout and power requirements for a 10.2 m boat with twin waterjets and a bow thruster.</p>
+<div class="cardfoot"><span class="view">View project</span><a class="lab-quick" href="/lab/anchor/#en">Virtual anchor →</a></div></div></article></div>
 </section>
 
 <section class="band" id="research"><div class="bound feature">
@@ -316,7 +320,24 @@
 <h3 class="modal-section-title">Outputs for decision-making</h3>
 <div class="modal-text"> <ul> <li>Chosen platform class (S/M/L) and mission profile</li> <li>Cost per mission and cost per kg·km (with sensitivity drivers)</li> <li>Operational KPIs + SOP draft for repeatable execution</li> <li>Data requirements for a pilot (plan vs fact, cancellations, incidents)</li> </ul> </div></div></div>
 </div>
-</dialog></main>
+</dialog>
+<dialog data-project="marine-control" aria-labelledby="title-marine-control">
+<div class="dialoghead"><h2 id="title-marine-control">Marine control systems</h2><div class="languages" role="group" aria-label="Language"><span lang="en" title="English" aria-current="true">EN</span><a href="ru/" hreflang="ru" lang="ru" title="Русский">RU</a></div><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Preliminary design</div>
+<h3 class="modal-section-title">How can a boat hold position without an anchor?</h3>
+<div class="modal-text"><p>The brief called for waypoint tracking, course and speed control, and station keeping in wind and current.</p>
+<a class="action inline" href="/lab/anchor/#en">Try the virtual anchor</a></div></div>
+<div class="project-details"><h3 class="modal-section-title">My contribution</h3>
+<div class="modal-text"><p>I explored the propulsion layout and power requirements for a 10.2 m boat with twin waterjets and a bow thruster.</p><p>I also studied mechanical linkages for the controls. The project ended before on-water trials.</p></div>
+<h3 class="modal-section-title">Interactive demonstration</h3>
+<div class="modal-text"><p>Compare free drift and position hold in a separate educational model. Change the wind and current and watch the thrust at each actuator. Drag and thrust limits are illustrative.</p></div></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="/lab/anchor/#en"><img src="/lab/anchor/cover.webp" width="1672" height="941" loading="lazy" alt="Concept illustration of a twin-waterjet motorboat holding position"></a>
+<figcaption class="modal-caption"><span>Concept illustration</span><a href="/lab/anchor/#en">Open simulation →</a></figcaption></figure></div>
+</div></dialog>
+</main>
 <footer class="bound"><a href="./">VVTOL</a><a href="about/">About Sergey</a><a href="#contact">Contact</a><a href="/archive/">Previous site</a><a href="#top">Back to top ↑</a></footer>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">

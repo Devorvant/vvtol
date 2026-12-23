@@ -10,7 +10,7 @@
 <meta name="description" content="Инженерные проекты Сергея Тетерина. Моделирование полёта, прецизионная мехатроника, стендовые испытания и идеи для совместных экспериментов.">
 <meta name="theme-color" content="#080f18">
 <link rel="preload" href="../fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../portfolio.css?v=9">
+<link rel="stylesheet" href="../portfolio.css?v=10">
 <script src="../portfolio.js?v=6" defer></script>
 </head>
 <body id="top">
@@ -51,7 +51,7 @@
 <div class="frames"><button aria-label="Показать МС-21" aria-pressed="true"><img src="../r31.jpg" alt=""></button><button aria-label="Показать eVTOL" aria-pressed="false"><img src="../uav_autonomous.jpg" alt=""></button><button aria-label="Показать виброизоляционную платформу" aria-pressed="false"><img src="../vibration-isolation-concept.webp" alt=""></button></div>
 </div></div></div></section>
 <section class="bound work" id="projects">
-<div class="sectionhead"><h2>Инженерные проекты</h2><div class="filters" role="group" aria-label="Отбор проектов по теме"><button aria-pressed="true" data-filter="All">Все</button><button aria-pressed="false" data-filter="Aerospace">Авиация</button><button aria-pressed="false" data-filter="Mechatronics">Мехатроника</button></div></div>
+<div class="sectionhead"><h2>Инженерные проекты</h2><div class="filters" role="group" aria-label="Отбор проектов по теме"><button aria-pressed="true" data-filter="All">Все</button><button aria-pressed="false" data-filter="Aerospace">Авиация</button><button aria-pressed="false" data-filter="Mechatronics">Мехатроника</button><button aria-pressed="false" data-filter="Marine">Море</button></div></div>
 <div class="cards"><article class="card" data-group="Aerospace">
  <div class="visual"><img src="../uav_autonomous.jpg" alt="Эскиз пассажирского конвертоплана" loading="lazy"><span>Моделирование</span></div>
  <div class="copy"><h3><a href="#uav-autonomous">Конвертоплан eVTOL</a></h3><p>В MATLAB/Simulink я оценил, как меняется потребная мощность при разгоне конвертоплана от висения до горизонтального полёта.</p>
@@ -75,7 +75,11 @@
 <article class="card" data-group="Aerospace">
  <div class="visual"><img src="../logist.png" alt="Схема маршрутов доставки грузов" loading="lazy"><span>Оценка реализуемости</span></div>
  <div class="copy"><h3><a href="#uav-delivery">Доставка грузов с помощью БПЛА</a></h3><p>Я сравнивал время полёта, расход энергии и стоимость доставки для разных типов аппаратов на одном маршруте.</p>
- <div class="cardfoot"><span class="view">О проекте</span></div></div></article></div>
+ <div class="cardfoot"><span class="view">О проекте</span></div></div></article>
+<article class="card marine-card" data-group="Marine">
+<div class="visual"><img src="/lab/anchor/cover.webp" width="1672" height="941" alt="Катер с двухводомётной установкой, иллюстрация режима удержания позиции" loading="lazy"><span>Предварительный проект</span></div>
+<div class="copy"><h3><a href="#marine-control">Автоматизация управления катером</a></h3><p>Я оценивал мощность и компоновку движителей для катера длиной 10,2 м с двумя водомётами и носовым подруливающим устройством.</p>
+<div class="cardfoot"><span class="view">О проекте</span><a class="lab-quick" href="/lab/anchor/#ru">Виртуальный якорь →</a></div></div></article></div>
 </section>
 
 <section class="band" id="research"><div class="bound feature">
@@ -316,7 +320,24 @@
 <h3 class="modal-section-title">Результаты расчёта</h3>
 <div class="modal-text"> <ul> <li>Рекомендуемый класс аппарата (S/M/L) и профиль полёта</li> <li>Стоимость рейса и перевозки в расчёте на кг·км с анализом чувствительности к основным факторам</li> <li>Показатели эффективности и проект регламента регулярных рейсов</li> <li>Данные для пилотного проекта, включая плановые и фактические показатели, отмены и инциденты</li> </ul> </div></div></div>
 </div>
-</dialog></main>
+</dialog>
+<dialog data-project="marine-control" aria-labelledby="title-marine-control">
+<div class="dialoghead"><h2 id="title-marine-control">Автоматизация управления катером</h2><div class="languages" role="group" aria-label="Язык"><a href="../" hreflang="en" lang="en" title="English">EN</a><span lang="ru" title="Русский" aria-current="true">RU</span></div><button class="dismiss" aria-label="Закрыть проект" autofocus>✕</button></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Предварительный проект</div>
+<h3 class="modal-section-title">Как удержать катер в заданной точке без якоря?</h3>
+<div class="modal-text"><p>Задание предусматривало три режима — движение по маршруту между точками, выдерживание курса и скорости, а также удержание позиции при ветре и течении.</p>
+<a class="action inline" href="/lab/anchor/#ru">Запустить «Виртуальный якорь»</a></div></div>
+<div class="project-details"><h3 class="modal-section-title">Мой вклад</h3>
+<div class="modal-text"><p>Я оценивал мощность и компоновку движителей для катера длиной 10,2 м с двумя водомётами и носовым подруливающим устройством.</p><p>Также я проработал варианты механической передачи усилий на органы управления. До ходовых испытаний проект не дошёл.</p></div>
+<h3 class="modal-section-title">Демонстрационная модель</h3>
+<div class="modal-text"><p>В отдельной учебной модели можно сравнить дрейф и удержание позиции. Меняйте ветер и течение и следите за тягой каждого движителя. Параметры сопротивления и пределы тяги условные.</p></div></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="/lab/anchor/#ru"><img src="/lab/anchor/cover.webp" width="1672" height="941" loading="lazy" alt="Катер с двухводомётной установкой, иллюстрация режима удержания позиции"></a>
+<figcaption class="modal-caption"><span>Концепт-иллюстрация</span><a href="/lab/anchor/#ru">Открыть модель →</a></figcaption></figure></div>
+</div></dialog>
+</main>
 <footer class="bound"><a href="./">VVTOL</a><a href="about/">Об авторе</a><a href="#contact">Контакты</a><a href="/archive/">Архив сайта</a><a href="#top">Наверх ↑</a></footer>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">

@@ -396,3 +396,15 @@ html:lang(ru) .result-value{font-size:17px}
  .mast{gap:5px}
  html:lang(ru) .pitch .action svg{display:none}
 }
+
+/* Marine project and fourth filter */
+.work .sectionhead,.work .filters{flex-wrap:wrap}
+@media(min-width:781px){
+ .cards .marine-card{grid-column:1/-1;flex-direction:row}
+ .marine-card .visual{width:42%;min-height:220px;aspect-ratio:auto}
+ .marine-card .visual img{position:absolute;inset:0}
+ .marine-card .copy{padding:clamp(22px,3vw,40px);justify-content:center}
+ .marine-card .cardfoot{margin-top:0}
+}
+@media(max-width:780px){.cards .marine-card{grid-column:1/-1}}
+@media(max-width:460px){.work .filters button{padding-inline:6px;font-size:13px}}

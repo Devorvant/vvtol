@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VVTOL — Virtual Anchor</title>
+<link rel="canonical" href="https://vvtol.com/lab/anchor/">
+<meta name="description" content="Compare free drift and position hold on a 10.2 m motorboat. Change the wind and current and watch the boat respond in this interactive VVTOL demonstration.">
+<meta property="og:image" content="https://vvtol.com/lab/anchor/cover.webp">
+<meta property="og:title" content="Virtual Anchor — VVTOL Engineering Lab">
+<style>
+header a.home{border:0;display:flex;align-items:center;gap:12px;color:#143844}
+header a.home:hover{color:var(--sea)}
+header .home span{font-size:14px}
+@media(max-width:480px){header .home span{font-size:12px}#lab small{font-size:10px;letter-spacing:0.6px}}
+</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#122d39;background:#fff;font:17px/1.53 Arial,Helvetica,sans-serif;--sea:#076e73}
+main,header,footer{margin:auto;width:min(1140px,91%)}
+header,footer,.languages,nav{display:flex;align-items:center;justify-content:space-between}
+header{height:74px;border-bottom:1px solid #dfe6e6}
+strong.logo{font:900 24px Arial;letter-spacing:-1.6px}
+nav{gap:16px}
+.lang{position:absolute;left:-2000px}
+.languages{gap:1px;border:1px solid #cedbdc;border-radius:20px;overflow:hidden}
+label{padding:6px 12px;font:600 13px Arial;cursor:pointer}
+#ru:checked~header [for=ru],#en:checked~header [for=en]{background:#113640;color:white}
+.lang:focus-visible~header .languages{outline:2px solid teal}
+#ru:checked~* [lang=en],#en:checked~* [lang=ru]{display:none}
+small,.tag{font:600 12px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.15px;color:var(--sea)}
+article{display:grid;grid-template-columns:42% 54%;gap:4%;align-items:center;padding:46px 0}
+h1,h2{font-weight:550;letter-spacing:-.048em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(36px,4.2vw,60px);margin:16px 0 20px}
+h2{font-size:clamp(27px,3vw,39px);margin:10px 0 20px}
+p{margin:0 0 14px;color:#425b64}
+.lead{font:normal clamp(21px,2.1vw,28px)/1.27 Georgia,serif;color:#193947}
+img{width:100%;display:block;border-radius:10px}
+figure{margin:0}
+figcaption{margin-top:9px;color:#5a737b;font-size:13px}
+a{color:var(--sea);font-weight:bold;font-size:15px;text-decoration:none;border-bottom:1px solid;padding-bottom:3px}
+a:hover{color:#093d42}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);margin:0;border-block:1px solid #d6e0e1;padding:20px 0}
+.specs div{padding:0 2vw;border-left:1px solid #d6e0e1}
+.specs div:first-child{padding:0;border:none}
+dt{font-size:14px;color:#50666d}dd{font-weight:550;font-size:27px;margin:0;letter-spacing:-.5px}
+section{padding:42px 0 28px}
+.copy{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.copy h3{margin:0 0 8px;font-size:20px}
+.drawing{background:#eff6f6;border-radius:10px;padding:20px 3% 15px;margin-top:12px}
+svg{display:block;width:100%;max-width:900px;margin:auto;height:auto}
+.legend{display:flex;gap:24px;flex-wrap:wrap;font-size:15px;justify-content:center}
+b{color:#006e77}
+.gold{color:#a2450a}
+footer{padding:18px 0 28px;border-top:1px solid #d6e0e1;color:#546871;font-size:14px}
+@media(max-width:800px){article,.copy{grid-template-columns:1fr;gap:20px}article{padding:25px 0}main,header,footer{width:90%}header{height:61px}nav small{display:none}h1{font-size:40px}section{padding-top:27px}.specs{grid-template-columns:1fr 1fr;row-gap:16px}.specs div:nth-child(odd){border:none;padding:0}.specs div:nth-child(even){padding-left:17px}dd{font-size:23px}.legend{display:grid;justify-content:start;gap:4px;font-size:14px}.drawing{padding:12px}.drawing svg{width:106%;margin-left:-3%}footer{font-size:12px;gap:20px}}
+#lab{padding:34px 0 0}
+#lab button{font:600 14px Arial;cursor:pointer;border:none;transition:background .15s;color:#23464e;background:transparent;border-radius:8px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#lab button svg{margin:0;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#lab button:hover{background:#e5efee}
+#lab button:disabled{opacity:.72;cursor:default}
+#lab button:focus-visible,#lab input:focus-visible,canvas:focus-visible{outline:3px solid #e8ad41;outline-offset:2px}
+.bar,.row,.foot,.tools,.modes,.ctrl,.meter,.readout,.key{display:flex;align-items:center;justify-content:space-between}
+.bar{margin:6px 0 21px;gap:10px;flex-wrap:wrap}
+#lab h1{font-size:clamp(34px,4vw,47px);margin:0}
+.modes{border-radius:11px;background:#eff3f3;padding:4px;gap:3px}
+#lab button[aria-pressed=true]{color:white;background:#096e70;box-shadow:0 2px 6px #08343921}
+.labgrid{display:grid;grid-template-columns:minmax(0,1fr) 302px;border:1px solid #d5e0e0;border-radius:15px;overflow:hidden}
+.chart{position:relative;min-height:430px;overflow:hidden;background:#063c49;isolation:isolate;color:white}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.chartTools,.hint,.state{position:absolute;display:flex;align-items:center;gap:8px;font-size:13px;border:1px solid #ffffff36;background:#062c3dcc;border-radius:8px}
+.state{left:16px;top:15px;padding:7px 12px;pointer-events:none;letter-spacing:.1px}
+.bulb{width:7px;height:7px;background:#8defba;border-radius:100%}
+.chartTools{bottom:15px;right:15px;padding:2px;gap:0}
+#lab .chartTools button{min-width:40px;color:#fff;min-height:36px;border-radius:6px;padding:0 9px}
+#lab .chartTools button:hover{background:#ffffff26}
+.hint{bottom:15px;left:15px;pointer-events:none;border:0;background:none;text-shadow:0 1px 3px #002a35;padding:9px 0}
+.panel{padding:19px 21px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.ctrl{font-size:16px;font-weight:bold}
+.ctrl output{color:#087175;font-size:15px;font-variant-numeric:tabular-nums}
+.range{display:flex;align-items:center;gap:11px;margin:6px 0 0}
+.range input{width:100%;min-width:0;margin:0;height:24px;accent-color:#07787b;cursor:pointer}
+.range label{font:normal 13px Arial;color:#52686f;padding:0;white-space:nowrap;cursor:default}
+.range output{font-size:14px;min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+#lab #gust{background:#e6f4f2;color:#086665;width:100%;margin-top:8px}
+#lab #gust:hover{background:#c9e8e4}
+.sep{border-top:1px solid #dce5e6;padding-top:14px}
+.meter{font-size:13px;gap:9px;margin:8px 0}
+.meter>span{width:74px;color:#425b64}
+.meter output{width:49px;text-align:right;font-variant-numeric:tabular-nums}
+.track{background:#e7eeed;height:7px;border-radius:4px;position:relative;flex:1}
+.track:after{position:absolute;content:'';height:13px;width:1px;left:50%;top:-3px;background:#97abaf}
+.track i{position:absolute;background:#048886;top:0;bottom:0;border-radius:4px}
+#bar2{background:#cc7619}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);grid-column:1/-1;border-top:1px solid #d5e0e0;padding:16px 0;background:#f8fbfb}
+.metrics div{padding:0 23px;border-right:1px solid #d5e0e0}
+.metrics div:last-child{border:0}
+.metrics span{font-size:13px;color:#476570}
+.metrics output{font-size:24px;display:block;font-variant-numeric:tabular-nums;letter-spacing:-.7px;font-weight:bold}
+.metrics em{font-size:15px;font-weight:400;font-style:normal;color:#537179;letter-spacing:0}
+.key{justify-content:flex-start;gap:12px 24px;flex-wrap:wrap;padding:16px 0 13px;font-size:13px;color:#425b64}
+.key i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px;border-radius:50%}
+.key>span:first-child i{border:2px dashed #1c9160}
+details{border-block:1px solid #dbe5e6;padding:14px 0;font-size:15px}
+summary{cursor:pointer;color:#066766;font-weight:600}
+details p{margin:12px 0 0;max-width:880px}
+[hidden]{display:none!important}
+#lab .n{font-weight:500;color:#556f76;font-size:12px;line-height:1.3}
+#lab+article h2{font-size:clamp(28px,3vw,40px)}
+@media(max-width:950px){.labgrid{grid-template-columns:minmax(0,1fr) 267px}.panel{padding:16px 14px}.hint{max-width:45%;line-height:1.2}.metrics div{padding:0 13px}}
+@media(max-width:760px){#lab{padding-top:18px}.bar{margin-bottom:12px;gap:14px}.modes{width:100%}#lab .modes button{flex:1;font-size:13px;padding:0 3px;white-space:nowrap;gap:4px}
+.labgrid{display:flex;flex-direction:column}.chart{min-height:0;height:clamp(290px,42svh,410px)}.state{top:9px;left:9px;font-size:12px;padding:5px 8px}.metrics{order:1;grid-template-columns:repeat(2,1fr);gap:10px 0;padding:10px 0}.metrics div:nth-child(even){border:0}.metrics output{font-size:20px;line-height:1.15}.metrics span{font-size:12px}
+.panel{order:2;border-top:1px solid #dbe5e6;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:14px}
+.sep:nth-child(2){border:0;padding:0}.sep:last-child{grid-column:1/-1}.ctrl{font-size:14px}.ctrl output{font-size:13px}.range{gap:4px;flex-wrap:wrap}.range label{flex:1}.range input{order:3}#lab #gust{font-size:12px;padding:0 5px}
+.chartTools{bottom:8px;right:8px}.hint{font-size:11px;left:9px;bottom:10px;padding:0;max-width:44%}.key{gap:7px 13px;font-size:12px}.key i{width:10px;height:10px;margin-right:4px}
+body{overflow-wrap:anywhere}#lab h1{font-size:clamp(24px,8.4vw,34px)}}
+</style>
+</head><body>
+<input class="lang" id="ru" name="lang" type="radio" checked><input class="lang" id="en" name="lang" type="radio">
+<header><a class="home" id="home" href="/#projects"><strong class="logo">VVTOL</strong><span lang="ru">← Все проекты</span><span lang="en">← All projects</span></a><nav><small><span lang="ru">Лаборатория</span><span lang="en">Interactive lab</span></small><div class="languages"><label for="ru">RU</label><label for="en">EN</label></div></nav></header>
+<main><section id="lab">
+<small>VVTOL Engineering Lab &nbsp; / &nbsp; <span lang="ru">Морские системы</span><span lang="en">Marine systems</span></small>
+<div class="bar"><h1><span lang="ru">Виртуальный якорь</span><span lang="en">Virtual anchor</span></h1>
+<div class="modes" role="group"><button id="drift" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7q4-3 9 0t9 0M3 12q4-3 9 0t9 0M3 17q4-3 9 0t9 0"/></svg><span lang="ru">Дрейф</span><span lang="en">Free drift</span></button><button id="anchor" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a3 3 0 1 1 0-6a3 3 0 1 1 0 6M12 8v14M8 11h8M3 14q0 6 9 8q9-2 9-8M1 16l2-2 3 2M18 16l3-2 2 2"/></svg><span lang="ru">Удержание</span><span lang="en">Hold position</span></button></div></div>
+<div class="labgrid">
+<div class="chart">
+<canvas id="water" tabindex="0" aria-label="Точка удержания, перемещайте стрелками / Move target with arrow keys"></canvas>
+<div class="state"><i class="bulb" id="lamp"></i><span id="status"></span></div>
+<div class="hint"><span lang="ru">Перетащите цель или нажмите на воду</span><span lang="en">Drag the target or tap the water</span></div>
+<div class="chartTools"><button id="pause"><span id="stopIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></span><span id="playIcon" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8Z"/></svg></span></button><button id="rate">1×</button><button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1.2 7M3 4v6h6"/></svg></button></div>
+</div>
+<aside class="panel">
+<div class=""><div class="ctrl"><label style="padding:0" for="wind"><span lang="ru">Ветер</span><span lang="en">Wind</span></label><output id="windVal"></output></div>
+<div class="range"><input id="wind" type="range" min="0" max="14" step="0.5" value="6"></div>
+<div class="range"><label for="winddir"><span lang="ru">Направление</span><span lang="en">Towards</span></label><input id="winddir" type="range" min="0" max="360" step="5" value="130"><output id="winddirVal"></output></div>
+<button id="gust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-2-5M3 16h10a3 3 0 1 1-3 3"/></svg><span id="gustText"></span></button></div><div class="sep"><div class="ctrl"><label style="padding:0" for="flow"><span lang="ru">Течение</span><span lang="en">Current</span></label><output id="flowVal"></output></div>
+<div class="range"><input id="flow" type="range" min="0" max="0.9" step="0.05" value="0.3"></div>
+<div class="range"><label for="flowdir"><span lang="ru">Направление</span><span lang="en">Towards</span></label><input id="flowdir" type="range" min="0" max="360" step="5" value="90"><output id="flowdirVal"></output></div>
+</div>
+<div class="sep"><div class="ctrl"><span lang="ru">Тяга</span><span lang="en">Thrust</span><span class="n"><span lang="ru">Доля от предела</span><span lang="en">% of limit</span></span></div>
+<div class="meter"><span><span lang="ru">Левый</span><span lang="en">Port</span></span><div class="track"><i id="bar0"></i></div><output id="f0"></output></div><div class="meter"><span><span lang="ru">Правый</span><span lang="en">Starboard</span></span><div class="track"><i id="bar1"></i></div><output id="f1"></output></div><div class="meter"><span><span lang="ru">Носовой</span><span lang="en">Bow</span></span><div class="track"><i id="bar2"></i></div><output id="f2"></output></div></div>
+</aside>
+<div class="metrics"><div><span lang="ru">До цели</span><span lang="en">Distance</span><output id="dist"></output></div><div><span lang="ru">Скорость</span><span lang="en">Ground speed</span><output id="speed"></output></div><div><span lang="ru">Курс</span><span lang="en">Heading</span><output id="course"></output></div><div><span lang="ru">Время модели</span><span lang="en">Sim time</span><output id="clock"></output></div></div>
+</div>
+<div class="key"><span><i></i><span lang="ru">Допуск 2 м</span><span lang="en">2 m tolerance</span></span><span><i style="background:#138b97"></i><span lang="ru">Водомёты</span><span lang="en">Waterjets</span></span><span><i style="background:#dd841c"></i><span lang="ru">Носовая тяга</span><span lang="en">Bow thrust</span></span><span><i style="border-top:2px dashed #537781;border-radius:0;height:4px;width:22px"></i><span lang="ru">След за 60 с</span><span lang="en">60 s trail</span></span></div>
+<details><summary><span lang="ru">Как устроена модель и что попробовать</span><span lang="en">How it works and what to try</span></summary>
+<div lang="ru"><p>Включите дрейф на 15 секунд и верните удержание. Цель остаётся на месте. Затем задайте ветер и течение в направлении 145° и постепенно увеличивайте их до максимума. Когда носовой движитель достигнет предела, катер начнёт выходить из круга. Для возврата уменьшите нагрузку.</p>
+<p>Цель задаёт положение центра катера, курс при удержании задан равным 55°. Направления отсчитываются от севера по часовой стрелке и показывают, куда движутся воздух и вода. Положительная тяга водомётов направлена вперёд, носового устройства — на правый борт. Стрелки показывают силы на корпусе. При удалении катера масштаб меняется автоматически.</p>
+<p>Это отдельная учебная модель движения в горизонтальной плоскости. В расчёте участвуют инерция, сопротивление воды, ветер, разворот и запаздывание тяги. Взяты масса 4,5 т и габариты из задания. Коэффициенты сопротивления, реверс, пределы тяги и настройки регулятора условные. Ходовых испытаний не было. Модель не предназначена для расчёта оборудования или навигации.</p></div>
+<div lang="en"><p>Let the boat drift for 15 seconds, then re-engage position hold. The target stays fixed. Set both directions to 145° and gradually increase both speeds to maximum. Watch the bow thruster reach its limit and the boat leave the circle. Reduce the load to recover.</p>
+<p>The target marks the boat’s centre. The heading setpoint is 55°. Bearings are clockwise from north and show where the air and water move towards. Positive jet thrust acts forward and positive bow thrust acts to starboard. Arrows show forces acting on the hull. The view zooms out automatically.</p>
+<p>This independent educational model simulates planar motion with inertia, water drag, wind, yaw and thrust lag. Mass (4.5 t) and dimensions come from the design brief. Drag, reverse thrust, actuator limits and controller settings are illustrative. No sea trials were conducted. This demo is unsuitable for equipment sizing or navigation.</p></div></details>
+<noscript>Для запуска модели откройте HTML в браузере с JavaScript. / Open the file in a JavaScript-enabled browser.</noscript>
+</section>
+<article>
+<div>
+<div class="tag"><span lang="ru">Катер / Предварительное проектирование</span><span lang="en">Motorboat / Preliminary design</span></div>
+<div lang="ru"><h2>Автоматизация управления катером</h2><p class="lead">Как удержать катер в заданной точке без якоря?</p><p>Два водомёта создают продольную тягу. Меняя соотношение тяги между ними, можно разворачивать катер. Носовое подруливающее устройство смещает нос вбок.</p><a href="#layout">Посмотреть схему ↓</a></div>
+<div lang="en"><h2>Marine Control Systems</h2><p class="lead">How can a boat hold its position without dropping anchor?</p><p>The two waterjets provide longitudinal thrust. A difference in thrust turns the boat, while a transverse thruster pushes the bow sideways.</p><a href="#layout">Explore the layout ↓</a></div>
+</div>
+<figure><img width="1672" height="941" style="height:auto" alt="Катер на воде / Motorboat concept" src="cover.webp"><figcaption><span lang="ru">Концепт-иллюстрация режима удержания позиции.</span><span lang="en">Concept illustration of station keeping.</span></figcaption></figure>
+</article>
+<dl class="specs">
+<div><dt><span lang="ru">Длина</span><span lang="en">Length</span></dt><dd><span lang="ru">10,2 м</span><span lang="en">10.2 m</span></dd></div>
+<div><dt><span lang="ru">Ширина</span><span lang="en">Beam</span></dt><dd><span lang="ru">2,5 м</span><span lang="en">2.5 m</span></dd></div>
+<div><dt><span lang="ru">Осадка</span><span lang="en">Draft</span></dt><dd><span lang="ru">0,6 м</span><span lang="en">0.6 m</span></dd></div>
+<div><dt><span lang="ru">Масса</span><span lang="en">Mass</span></dt><dd><span lang="ru">4,5 т</span><span lang="en">4.5 t</span></dd></div>
+</dl>
+<section id="layout">
+<small><span lang="ru">Компоновка / Вид сверху</span><span lang="en">Propulsion layout / Plan view</span></small>
+<h2><span lang="ru">Два водомёта и носовое подруливающее устройство</span><span lang="en">Twin waterjets and a bow thruster</span></h2>
+<figure class="drawing">
+<svg viewBox="0 0 860 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Принципиальная схема тяги / Thrust diagram">
+<defs>
+<pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#d4e5e5" stroke-width="1"/></pattern>
+<marker id="teal" markerWidth="4" markerHeight="4" refX="3.6" refY="2" orient="auto"><path d="M0 0L4 2L0 4Z" fill="#007782"/></marker>
+<marker id="orange" markerWidth="4" markerHeight="4" refX="3.6" refY="2" orient="auto"><path d="M0 0L4 2L0 4Z" fill="#be5418"/></marker>
+</defs>
+<rect width="860" height="348" fill="url(#grid)"/>
+<g fill="#fff" stroke="#254b58" stroke-width="2.8" stroke-linejoin="round">
+<path d="M98 101 Q305 85 510 92 Q682 96 778 174 Q682 252 510 256 Q305 263 98 247Z"/>
+<g stroke="#86a4aa" stroke-width="1.7" fill="#eaf1f2">
+<path d="M114 115L274 109V239L114 233Z"/>
+<path d="M307 111H489L535 140V208L489 237H307Z"/>
+<path d="M558 115Q651 122 742 174Q651 226 558 233Z" fill="none"/>
+<path d="M327 126H469L491 144V204L469 222H327Z" fill="white"/>
+<path d="M492 119L524 142V206L492 229L502 205V143Z" fill="#91b1b8"/>
+<rect x="389" y="146" width="48" height="56" rx="8" fill="#ccdee1"/>
+</g>
+<g fill="#cfe4e6">
+<path d="M68 123H102L134 117H178V155H134L102 149H68Z"/>
+<path d="M68 199H102L134 193H178V231H134L102 225H68Z"/>
+<rect x="605" y="111" width="34" height="126" rx="8"/>
+<circle cx="622" cy="174" r="13" fill="#fff"/>
+</g>
+</g>
+<path d="M36 174H818" stroke="#6b909a" stroke-dasharray="14 5 3 5" stroke-width="1.7"/>
+<g stroke="#007782" stroke-width="6" marker-end="url(#teal)"><path d="M89 136H257"/><path d="M89 212H257"/></g>
+<path stroke="#be5418" stroke-width="6" marker-end="url(#orange)" d="M622 174V28"/>
+<g font-family="Arial,sans-serif" font-weight="bold" font-size="29" fill="#006773"><text x="192" y="119">T₁</text><text x="192" y="247">T₂</text><text x="645" y="62" fill="#a2450a">T₃</text></g>
+<g stroke="#63828b" fill="none" stroke-width="1.6"><path d="M98 265V313M778 190V313M98 295H778M91 302l14-14M771 302l14-14"/></g>
+<rect x="382" y="277" width="112" height="36" rx="8" fill="#eff6f6"/><text x="438" y="304" font-family="Arial" font-size="27" text-anchor="middle" fill="#213e4a">10.2 m</text>
+</svg>
+<div class="legend"><span><b>T₁, T₂</b> &nbsp;Kjet 230S</span><span><b class="gold">T₃</b> &nbsp;Vetus BOW95HMD</span></div>
+<figcaption><span lang="ru">Стрелки показывают один из вариантов направления тяги, действующей на корпус. Расположение узлов условное, длина стрелок не задаёт величину силы.</span><span lang="en">Arrows show one possible set of thrust directions acting on the hull. Equipment positions are illustrative. Arrow lengths do not represent force magnitudes.</span></figcaption>
+</figure>
+</section>
+<div class="copy">
+<div lang="ru"><h3>Что требовалось</h3><p>В задании предусматривались три режима. Катер должен был идти по отрезкам маршрута между заданными точками, выдерживать курс и скорость либо удерживать позицию при ветре и течении.</p></div>
+<div lang="ru"><h3>Что удалось проработать</h3><p>Я рассматривал варианты размещения движителей и механических связей с органами управления, оценивал необходимую мощность. Проект завершился до испытаний на воде. Интерактивную модель я добавил позже для демонстрации принципа управления.</p></div>
+<div lang="en"><h3>Design brief</h3><p>The brief called for three modes of operation. The boat would follow straight legs between waypoints, maintain a specified course and speed, or hold position in wind and current.</p></div>
+<div lang="en"><h3>My contribution</h3><p>I reviewed the propulsion layout, estimated power needs and explored mechanical control linkages for the existing boat. My work concluded at the preliminary design stage, before on-water trials. I added this interactive model later to illustrate the control principle.</p></div>
+</div>
+</main><footer><span>Sergey Teterin</span><a id="aviLink" href="/lab/#en"><span lang="ru">Модель виброизоляции →</span><span lang="en">Vibration isolation lab →</span></a></footer>
+<script>
+const PI=Math.PI,rad=PI/180,clamp=(v,l,h)=>Math.max(l,Math.min(v,h)),angle=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const dir=a=>[Math.sin(a*rad),-Math.cos(a*rad)],sq=x=>x*Math.abs(x);
+const defaults={wind:6,winddir:130,flow:.30,flowdir:90};
+let env={...defaults},hold=true,paused=false,rate=1,goal,s,trail;
+const limits=[4800,4800,1450],R=2;
+function reset(){
+ goal=[0,0];s={x:-5,y:2.1,dx:0,dy:0,a:-35*rad,da:0,f:[0,0,0],time:0,gust:0,sample:0};
+ trail=[{x:s.x,y:s.y,t:0}];
+}
+reset();
+function windNow(){return env.wind+ (s.gust>0?8*Math.sin(PI*s.gust/6):0)}
+function step(dt){
+ const c=Math.cos(s.a),b=Math.sin(s.a),w=dir(env.winddir),v=dir(env.flowdir),speed=windNow();
+ const forward=(x,y)=>x*c+y*b,side=(x,y)=>y*c-x*b;
+ const u=forward(s.dx,s.dy),l=side(s.dx,s.dy);
+ const windX=speed*forward(...w),windY=speed*side(...w),waterX=env.flow*forward(...v),waterY=env.flow*side(...v);
+ const hX=q=>460*q+420*sq(q),hY=q=>1050*q+2500*sq(q);
+ const Wx=3.6*sq(windX-u),Wy=9*sq(windY-l),Hx=hX(waterX-u),Hy=hY(waterY-l);
+ const m=4500,I=42000,arm=.85,bow=3.55;
+ let command=[0,0,0];
+ if(hold){
+  const ex=goal[0]-s.x,ey=goal[1]-s.y;
+  const vx=1.65*Math.tanh(.37*forward(ex,ey)/1.65),vy=.72*Math.tanh(.29*side(ex,ey)/.72);
+  const xForce=m*.77*(vx-u)-3.6*sq(env.wind*forward(...w))-hX(waterX);
+  const yForce=m*.67*(vy-l)-9*sq(env.wind*side(...w))-hY(waterY);
+  const bowForce=clamp(yForce,-limits[2],limits[2]);
+  const moment=I*(.37*angle(-35*rad-s.a)-.75*s.da)-.8*Wy-.15*Hy;
+  const turn=clamp((moment-bow*bowForce)/(2*arm),-limits[0],limits[0]);
+  const room=limits[0]-Math.abs(turn),common=clamp(.5*xForce,-room,room);
+  command=[common+turn,common-turn,bowForce];
+ }
+ const act=1-Math.exp(-dt/.29);
+ for(let i=0;i<3;i++)s.f[i]+=(command[i]-s.f[i])*act;
+ const [left,right,front]=s.f,fx=Wx+Hx+left+right,fy=Wy+Hy+front;
+ const M=.8*Wy+.15*Hy+arm*(left-right)+bow*front-12500*s.da-24000*sq(s.da);
+ s.dx+=(fx*c-fy*b)/m*dt;s.dy+=(fx*b+fy*c)/m*dt;s.da+=M/I*dt;
+ s.x+=s.dx*dt;s.y+=s.dy*dt;s.a+=s.da*dt;
+ s.time+=dt;s.gust=Math.max(0,s.gust-dt);s.sample+=dt;
+ if(s.sample>=.16){
+   s.sample=0;trail.push({x:s.x,y:s.y,t:s.time});
+   while(trail.length&&trail[0].t<s.time-60)trail.shift();
+ }
+}
+
+const $=id=>document.getElementById(id),cv=$('water'),g=cv.getContext('2d',{alpha:false});
+let viewX=0,viewY=0,W=0,H=0,px=0,scale=0,ox=0,oy=0,drag=null,english=false;
+const tr=(a,b)=>english?b:a;
+const pool=document.createElement('canvas'),pctx=pool.getContext('2d');
+pool.width=900;pool.height=560;
+let seed=1731;
+function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+const vals=Float32Array.from({length:65536},()=>random());
+function noise(x,y){
+ let a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b;
+ u=u*u*(3-2*u);v=v*v*(3-2*v);
+ const i=((b*256+a)&65535);
+ return ((1-u)*vals[i]+u*vals[(i+1)&65535])*(1-v)+v*((1-u)*vals[(i+256)&65535]+u*vals[(i+257)&65535]);
+}
+function texture(){
+ const buf=pctx.createImageData(900,560),d=buf.data;
+ for(let y=0,k=0;y<560;y++)for(let x=0;x<900;x++){
+  const q=x*.91-y*.41,w=y*.91+x*.41;
+  const deep=noise(x/280,y/270)*.73+noise(q/105,w/125)*.27;
+  const h=w+noise(q/33,w/18)*11+noise(q/8,w/6)*3;
+  const rip=noise(q/24,h/4)*.68+noise(q/9,h/2)*.32;
+  const t=(rip-.5)*27+Math.pow(rip,7)*125+random()*4;
+  d[k++]=4+deep*2+t*.73;d[k++]=49+deep*66+t;d[k++]=64+deep*57+t;d[k++]=255;
+ }
+ pctx.putImageData(buf,0,0)
+}
+texture();
+const waves=Array.from({length:490},()=>[random(),random(),random(),random()]);
+const aqua='#57f6ff',honey='#ffb44d',mint='#80ffc1',white='#eafaff';
+function line(x,y,a,b,color,width=1,dash=[]){
+ g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.lineWidth=width;g.strokeStyle=color;g.setLineDash(dash);g.stroke();g.setLineDash([])
+}
+function ring(x,y,r,color,w,fill,dash=[]){
+ g.beginPath();g.arc(x,y,r,0,2*PI);
+ if(fill){g.fillStyle=fill;g.fill()}
+ if(w){g.lineWidth=w;g.strokeStyle=color;g.setLineDash(dash);g.stroke();g.setLineDash([])}
+}
+function label(t,x,y,size,color=white,align='center'){
+ g.font='600 '+size+'px Arial';g.fillStyle=color;g.textAlign=align;g.fillText(t,x,y)
+}
+function arrow(x,y,a,len,color,width=2){
+ if(len<.2)return;
+ g.save();g.translate(x,y);g.rotate(a);
+ let tip=Math.min(9,len*.42);
+ line(0,0,len-tip*.6,0,color,width);
+ g.fillStyle=color;g.beginPath();g.moveTo(len,0);g.lineTo(len-tip,-tip*.56);g.lineTo(len-tip,tip*.56);g.closePath();g.fill();g.restore()
+}
+function sea(){
+ g.drawImage(pool,0,0,W,H)
+ g.lineCap='round';
+ const [fx,fy]=dir(env.flowdir);
+ for(const [x,y,z,t] of waves){
+  const u=((x*W+fx*env.flow*s.time*scale)%(W+32)+(W+32))%(W+32)-16;
+  const v=((y*H+fy*env.flow*s.time*scale)%(H+20)+(H+20))%(H+20)-10;
+  g.globalAlpha=(.06+.055*Math.sin(t*46+s.time*(.8+z*2)))*(.6+windNow()*.08);
+  line(u,v,u+3+z*12,v-1-4*z,'#b3f7ef',.5+t)
+ }
+ g.globalAlpha=1;
+ const step=gridStep(),sz=step*scale;
+ for(let i=ox%sz;i<W;i+=sz)line(i,0,i,H,'#b0e9f421',1);
+ for(let i=oy%sz;i<H;i+=sz)line(0,i,W,i,'#b0e9f421',1);
+ const grad=g.createLinearGradient(0,0,0,H);
+ grad.addColorStop(0,'#001c294f');grad.addColorStop(.28,'#00273300');grad.addColorStop(.67,'#00273300');grad.addColorStop(1,'#0019269a');
+ g.fillStyle=grad;g.fillRect(0,0,W,H)
+}
+function gridStep(){const base=10**Math.floor(Math.log10(80/scale));return [1,2,5,10].find(i=>i*base*scale>58)*base}
+function shape(d,fill,stroke,w=1){
+ const p=new Path2D(d);if(fill){g.fillStyle=fill;g.fill(p)}if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke(p)}
+}
+function rect(x,y,w,h,r,fill,stroke){
+ g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill();
+ if(stroke){g.strokeStyle=stroke;g.lineWidth=.9;g.stroke()}
+}
+function boat(k){
+ g.save();g.scale(k/20,k/20)
+ const hull='M-102 -21 Q-98 -24 -81 -24 L16 -25 Q70 -25 102 0 Q70 25 16 25 L-81 24 Q-98 24 -102 21Z';
+ g.shadowColor='#00151ecc';g.shadowBlur=10;g.shadowOffsetX=2;g.shadowOffsetY=6;
+ shape(hull,'#102d38','#051f2b',3);
+ g.shadowColor='transparent';
+ shape(hull,'#f3f5ea','#e2f6f7',1.8);
+ shape('M-97 -18 L-72 -20 L14 -21 Q66 -21 94 0 Q66 21 14 21 L-72 20 L-97 18Z','#c99965','#875c43');
+ for(let y=-16;y<=16;y+=4){let end=90-1.6*Math.abs(y)-.075*y*y;line(-96,y,end,y,'#906444',.6)}
+ rect(-97,-18,47,36,3,'#f7f4e7','#bcafa1');rect(-89,-12,39,24,2,'#b28254')
+ rect(-80,-7,15,14,2,'#814b32');rect(-81,-8,15,14,2,'#d7aa77')
+ for(let j of [-1,1]){
+  rect(-107,14*j-3.5,8,7,1.3,'#233d4a','#a7bebe');
+  rect(-97,14*j-3,31,6,1,'#fdf7e9','#d1caba');
+  line(-45,20*j,32,20*j,'#ffffff',1.3);
+  line(42,19*j,67,13*j,'#fff',1.3);line(67,13*j,95,0,'#fff',1.3)
+ }
+ shape('M-47 -18L14 -19L33 -14Q39 0 33 14L14 19L-47 18Z','#102a39','#e9f6f7',2);
+ shape('M19 -16L32 -13Q36 0 32 13L19 16Z','#42626b');
+ rect(-48,-16,66,32,4,'#c7d4d4');rect(-48,-17,63,31,4,'#fafbf7','#e7e9df');
+ rect(-7,-11,15,19,2,'#273c47','#c3cdd5');rect(-6,-10,13,16,1,'#405f6a');
+ ring(-32,0,6,'#a2b7bc',1,'#ecf0ea');ring(-33,-1,4,null,0,'#fff');
+ rect(50,-6,12,12,1,'#324951','#f7f8f2');g.restore()
+}
+function draw(dt){
+ let k=Math.min(W/30,H/20);
+ const diffx=Math.abs(s.x-goal[0]),diffy=Math.abs(s.y-goal[1]);
+ const ideal=Math.min(k,(W-46)/(diffx+16),(H-105)/(diffy+14));
+ if(!drag){
+   const smooth=scale?1-Math.exp(-dt*3):1;
+   scale=scale?scale+(ideal-scale)*smooth:ideal;
+   const limx=Math.max(0,(W/2-19)/scale-6.2),limy=Math.max(0,(H/2-50)/scale-5.8);
+   const fix=(a,b,t,l)=>Math.abs(a-b)>2*l?(a+b)/2:clamp(t,Math.max(a,b)-l,Math.min(a,b)+l);
+   viewX=fix(s.x,goal[0],viewX,limx);viewY=fix(s.y,goal[1],viewY,limy);
+   ox+=(W/2-viewX*scale-ox)*smooth;
+   oy+=(H/2-viewY*scale-oy)*smooth
+ }
+ const X=x=>ox+scale*x,Y=y=>oy+scale*y;
+ sea();
+ const cx=X(s.x),cy=Y(s.y),tx=X(goal[0]),ty=Y(goal[1]),r=Math.max(6,scale*R);
+ g.beginPath();for(const t of trail)g.lineTo(X(t.x),Y(t.y));g.lineTo(cx,cy);g.lineWidth=2;g.setLineDash([3,5]);g.strokeStyle='#e7fcffbf';g.stroke();g.setLineDash([]);
+ line(cx,cy,tx,ty,'#94ffcaac',1,[5,4]);
+ ring(tx,ty,r,mint,1.6,'#65ffac1d',[6,5]);
+ const bd=Math.max(4.5,scale);
+ g.save();g.translate(cx,cy);g.rotate(s.a);
+ const relx=s.dx-dir(env.flowdir)[0]*env.flow,rely=s.dy-dir(env.flowdir)[1]*env.flow;
+ const motion=relx*Math.cos(s.a)+rely*Math.sin(s.a);
+ for(let j of [-1,1]){
+   const wake=Math.min(1,Math.abs(motion)*.6+Math.abs(s.f[j<0?0:1])/4000);
+   for(let i=0;i<22;i++){
+    let p=(i/22+s.time*.8)%1;
+    g.globalAlpha=wake*(1-p)*.67;
+    ring((-4.8-4*p)*bd,(j*(.77+p*.5)+.28*Math.sin(i*12))*bd,1+p*2,null,0,'#ceffff')
+   }
+ }
+ g.globalAlpha=1;boat(bd);
+ for(let i=0;i<3;i++){
+  const f=s.f[i],a=(i===2?PI/2:0)+(f<0?PI:0),x=(i===2?3.55:-4.7)*bd,y=(i===0?-.8:i===1?.8:0)*bd;
+  if(Math.abs(f)>16){
+   let len=Math.min(83,Math.max(32,bd*4)) * Math.sqrt(Math.abs(f)/limits[i])+7;
+   g.shadowColor='#012231';g.shadowBlur=4;
+   arrow(x,y,a,len,'#093d4c',5);arrow(x,y,a,len,i===2?honey:aqua,3);g.shadowBlur=0
+  }
+ }
+ g.restore();
+ ring(tx,ty,8,'#0c4237',3,'#153e39ab');ring(tx,ty,7,mint,2);
+ line(tx-11,ty,tx+11,ty,mint,1.6);line(tx,ty-11,tx,ty+11,mint,1.6);
+ const x=W-42,y=52;
+ ring(x,y,24,'#c2edf180',1,'#052c3a75');label('N',x,y-29,11);
+ for(let i=0;i<4;i++){const a=i*PI/2;line(x+21*Math.cos(a),y+21*Math.sin(a),x+25*Math.cos(a),y+25*Math.sin(a),'#c3edf1',1)}
+ for(const [i,d,col] of [[0,'wind',white],[1,'flow','#76e5fd']]){
+  const a=env[d+'dir']*rad-PI/2;
+  if(env[d]>0||(!i&&s.gust))arrow(x,y,a,i?14:20,col,2);
+  const yy=H<350?60+i*20:72+i*23;
+  arrow(22-8*Math.cos(a),yy-8*Math.sin(a),a,17,col,2);
+  label((i?tr('Течение','Current'):tr('Ветер','Wind'))+' '+num(i?env.flow:windNow(),i?2:1)+' '+tr('м/с','m/s'),39,yy+4,12,col,'left')
+ }
+ const m=gridStep(),x1=16,x2=x1+scale*m,y1=H-62;
+ line(x1,y1,x2,y1,white,1.5);line(x1,y1-4,x1,y1+4,white);line(x2,y1-4,x2,y1+4,white);
+ label(m+tr(' м',' m'),(x1+x2)/2,y1-6,11);
+}
+
+const num=(x,n)=>x.toFixed(n).replace('.',english?'.':',');
+function tip(id,title){$(id).title=title;$(id).setAttribute('aria-label',title)}
+function fields(){
+ for(let k in env)$(k).value=env[k];
+ for(let id of ['wind','flow']){
+   $(id+'Val').textContent=num(env[id],id==='wind'?1:2)+tr(' м/с',' m/s');
+   $(id+'dirVal').textContent=env[id+'dir']+'°'
+ }
+}
+function controls(){
+ $('anchor').setAttribute('aria-pressed',String(hold));$('drift').setAttribute('aria-pressed',String(!hold));
+ $('playIcon').hidden=!paused;$('stopIcon').hidden=paused;
+ $('rate').textContent=rate+'×';
+ tip('pause',paused?tr('Продолжить','Resume'):tr('Пауза','Pause'));
+ tip('rate',tr('Скорость времени модели','Simulation speed'));tip('reset',tr('Сбросить условия и положение','Reset conditions and position'));
+ tip('gust',tr('Порыв на 6 секунд, до +8 м/с','Six-second gust, up to +8 m/s'));
+ fields();stats()
+}
+function stats(){
+ const e=Math.hypot(goal[0]-s.x,goal[1]-s.y),sat=s.f.some((x,i)=>Math.abs(x)>limits[i]*.985);
+ const text=paused?tr('Пауза','Paused'):!hold?tr('Свободный дрейф','Free drift'):sat?tr('Предел тяги','Thrust limit'):e>R?tr('Возврат к цели','Approaching target'):tr('В пределах допуска','Within tolerance');
+ $('status').textContent=text;$('lamp').style.background=paused?'#ccc':!hold?'#9ae6ff':sat?'#ff8752':e>R?'#ffca62':mint;
+ $('gust').disabled=s.gust>0;
+ $('gustText').textContent=s.gust>0?tr('Порыв ','Gust ')+Math.ceil(s.gust)+tr(' с',' s'):tr('Порыв ветра','Wind gust');
+ $('dist').innerHTML=num(e,2)+' <em>'+tr('м','m')+'</em>';
+ $('speed').innerHTML=num(Math.hypot(s.dx,s.dy),2)+' <em>'+tr('м/с','m/s')+'</em>';
+ $('course').textContent=(Math.round(s.a/rad+90)%360+360)%360+'°';
+ $('clock').textContent=String(Math.floor(s.time/60)).padStart(2,'0')+':'+String(Math.floor(s.time%60)).padStart(2,'0');
+ for(let i=0;i<3;i++){
+  const t=Math.round(s.f[i]/limits[i]*100);
+  $('f'+i).textContent=(t>0?'+':'')+t+'%';
+  $('bar'+i).style.left=(50+Math.min(0,t)*.5)+'%';$('bar'+i).style.width=Math.abs(t)*.5+'%'
+ }
+}
+for(const id in env)$(id).addEventListener('input',()=>{env[id]=Number($(id).value);fields()});
+function language(){
+ const choice=location.hash.slice(1);
+ english=choice==='en'||(choice!=='ru'&&!navigator.language.startsWith('ru'));
+ const lang=english?'en':'ru';
+ $(lang).checked=true;
+ document.documentElement.lang=lang;
+ document.title=tr('Виртуальный якорь','Virtual Anchor')+' — VVTOL';
+ $('home').href=tr('/ru/','/')+'#projects';
+ $('aviLink').href='/lab/#'+lang;
+ controls();
+}
+for(const id of ['ru','en'])$(id).onchange=()=>{history.replaceState(null,'','#'+id);language()};
+window.addEventListener('hashchange',language);
+language();
+$('anchor').onclick=()=>{hold=true;controls()};$('drift').onclick=()=>{hold=false;controls()};
+$('rate').onclick=()=>{rate=rate===1?2:rate===2?4:1;controls()};
+$('pause').onclick=()=>{paused=!paused;controls()};
+$('gust').onclick=()=>{s.gust=6;paused=false;controls()};
+$('reset').onclick=()=>{env={...defaults};paused=false;rate=1;hold=true;drag=null;scale=viewX=viewY=0;reset();controls();draw(.03)};
+function move(e){
+ const r=cv.getBoundingClientRect();
+ goal=[(clamp(e.clientX-r.left,18,W-18)-ox)/scale,(clamp(e.clientY-r.top,22,H-22)-oy)/scale];stats()
+}
+cv.onpointerdown=e=>{if(e.button!==0||drag!==null)return;drag=e.pointerId;cv.setPointerCapture(drag);move(e)};
+cv.onpointermove=e=>{if(drag===e.pointerId)move(e)};
+cv.onpointercancel=cv.onlostpointercapture=cv.onpointerup=e=>{if(drag===e.pointerId)drag=null};
+cv.onkeydown=e=>{
+ let d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();goal=goal.map((v,i)=>v+d[i]);stats()}
+};
+function resize(){
+ const box=cv.getBoundingClientRect();W=box.width;H=box.height;if(W<1||H<1)return;
+ px=Math.min(window.devicePixelRatio||1,2);
+ cv.width=Math.round(W*px);cv.height=Math.round(H*px);g.setTransform(px,0,0,px,0,0);scale=0;draw(.033)
+}
+let before=0,carry=0,last=0;
+function frame(now){
+ requestAnimationFrame(frame);if(document.hidden||W<1||H<1||now-before<30)return;
+ const dt=before?Math.min((now-before)/1000,.15):.03;before=now;
+ if(!paused){carry+=dt*rate;while(carry>=1/60){step(1/60);carry-=1/60}}
+ draw(dt);if(now-last>100){stats();last=now}
+}
+document.onvisibilitychange=()=>{before=0};
+controls();resize();new ResizeObserver(resize).observe(cv);requestAnimationFrame(frame);
+
+</script></body></html>
