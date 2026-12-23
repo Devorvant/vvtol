@@ -79,7 +79,11 @@
 <article class="card marine-card" data-group="Marine">
 <div class="visual"><img src="/lab/anchor/cover.webp" width="1672" height="941" alt="Concept illustration of a twin-waterjet motorboat holding position" loading="lazy"><span>Preliminary design</span></div>
 <div class="copy"><h3><a href="#marine-control">Marine control systems</a></h3><p>I explored the propulsion layout and power requirements for a 10.2 m boat with twin waterjets and a bow thruster.</p>
-<div class="cardfoot"><span class="view">View project</span><a class="lab-quick" href="/lab/anchor/#en">Virtual anchor →</a></div></div></article></div>
+<div class="cardfoot"><span class="view">View project</span><a class="lab-quick" href="/lab/anchor/#en">Virtual anchor →</a></div></div></article>
+<article class="card marine-card aircalc-card" data-group="Aerospace">
+<div class="visual"><img src="/lab/aircalc/cover.webp" width="1100" height="619" loading="lazy" alt="A pallet on a high loader at the cargo door of a freighter"><span>Air cargo software</span></div>
+<div class="copy"><h3><a href="#aircalc">AirCalc — Air freight calculator</a></h3><p>I built a Python tool that compares air freight rates and flight schedules. Change the box dimensions to see how much you could save with smaller packaging.</p>
+<div class="cardfoot"><span class="view">View project</span><a class="lab-quick" href="/lab/aircalc/en/">Try the calculator →</a></div></div></article></div>
 </section>
 
 <section class="band" id="research"><div class="bound feature">
@@ -336,6 +340,22 @@
 <div class="project-plates"><figure class="modal-image-block">
 <a href="/lab/anchor/#en"><img src="/lab/anchor/cover.webp" width="1672" height="941" loading="lazy" alt="Concept illustration of a twin-waterjet motorboat holding position"></a>
 <figcaption class="modal-caption"><span>Concept illustration</span><a href="/lab/anchor/#en">Open simulation →</a></figcaption></figure></div>
+</div></dialog>
+<dialog data-project="aircalc" aria-labelledby="title-aircalc">
+<div class="dialoghead"><h2 id="title-aircalc">AirCalc — Air freight calculator</h2><button class="dismiss" aria-label="Close project" autofocus>✕</button></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">Air cargo software</div>
+<h3 class="modal-section-title">Why pay for 160 kg when the cargo weighs 120 kg?</h3>
+<div class="modal-text"><p>Four boxes measuring 80 × 60 × 50 cm each take up 0.96 m³. With a divisor of 6,000 cm³ per kilogram, the carrier bills 160 kg. Reduce the height to 35 cm and the actual weight of 120 kg sets the price.</p>
+<a class="action inline" href="/lab/aircalc/en/">Try the calculator</a></div></div>
+<div class="project-details"><h3 class="modal-section-title">My contribution</h3>
+<div class="modal-text"><p>I built a Python pricing engine and a FastAPI web interface. The tool reads Excel rate sheets, extracts tables from images using OCR and compares routes by departure date, weight band, surcharges and cargo restrictions.</p></div>
+<h3 class="modal-section-title">Interactive demo</h3>
+<div class="modal-text"><p>Compare the lowest fare with the earliest arrival. This simplified browser demo uses fictional rates and schedules for flights from China to Russia.</p></div></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="/lab/aircalc/en/"><img src="/lab/aircalc/cover.webp" width="1100" height="619" loading="lazy" alt="A pallet on a high loader at the cargo door of a freighter"></a>
+<figcaption class="modal-caption"><span>Cargo loading · Illustration</span><a href="/lab/aircalc/en/">Open calculator →</a></figcaption></figure></div>
 </div></dialog>
 </main>
 <footer class="bound"><a href="./">VVTOL</a><a href="about/">About Sergey</a><a href="#contact">Contact</a><a href="/archive/">Previous site</a><a href="#top">Back to top ↑</a></footer>
