@@ -1,0 +1,104 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AirCalc · Расчёт авиаперевозки</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f8;color:#112440;font:15px/1.45 Arial,sans-serif;font-variant-numeric:tabular-nums;--line:#dce4ef;--muted:#526681;--blue:#1455cf}main,header{width:min(1150px,94%);margin:auto}header,.row,.flex,.tabs,.money,.piece{display:flex;align-items:center;gap:12px}.row,header,.money{justify-content:space-between}header{height:82px}.logo{font-size:26px;font-weight:bold;letter-spacing:-1px;gap:9px}.logo svg{width:37px}.demo{border-left:1px solid #c1ccdf;padding-left:16px;margin-left:8px;font-size:14px;letter-spacing:0;font-weight:400;color:var(--muted)}
+main{display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start}article,.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 6px 20px #132a4f05}h1,h2,h3,p{margin:0}h1,h2{font-size:21px;letter-spacing:-.55px;line-height:1.15}button,input,select{font:inherit;color:inherit;min-width:0}button,select{cursor:pointer}button{border:none;background:none;color:var(--blue);font-weight:bold;font-size:14px;padding:8px 0}button:hover{color:#093e93}button:focus-visible,input:focus,select:focus{outline:2px solid #428cf8;outline-offset:2px}label,small,.hint{display:block;color:var(--muted);font-size:13px}label{margin-top:15px}select,input{font-size:15px;width:100%;padding:10px 9px;border:1px solid #cdd8e6;border-radius:8px;display:block;margin-top:5px;background:white;color:#112440;font-weight:500;height:43px}input:invalid{border-color:#d45737}input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}.two,.three{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{grid-template-columns:repeat(3,1fr)}hr{border:none;border-top:1px solid var(--line);margin:22px 0}.piece{gap:10px}.piece label{flex:1}.tabs{gap:3px;background:#eff3f8;border-radius:9px;padding:4px}.tabs button{flex:1;white-space:nowrap;border-radius:6px;padding:7px 10px;color:var(--muted);font-size:13px;font-weight:500}.tabs [aria-pressed=true]{color:var(--blue);box-shadow:0 1px 5px #1426501a;background:white;font-weight:bold}.mode{margin-top:16px}.check{display:flex;gap:8px;align-items:center;font-size:14px;color:#112440}.check input{width:17px;height:17px;accent-color:var(--blue);margin:0}.asidefoot{margin-top:17px}.asidefoot summary{color:var(--blue);font-size:13px;cursor:pointer}.asidefoot p{margin-top:8px}.flight{position:relative;background:radial-gradient(ellipse at 68% 0%,#18589a,transparent 77%),#0c2546;border-radius:18px;overflow:hidden;padding:24px 30px;color:white}.flight:before{content:"";position:absolute;inset:0;background:radial-gradient(#93baff42 .9px,transparent 1px) 0 0/14px 14px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}.flight>*{position:relative}.route{display:flex;align-items:center;gap:16px;margin-bottom:21px}.route strong{font-size:36px;letter-spacing:1px;line-height:1.12}.route small{color:#c3defa;font-size:14px}.route div:last-child{text-align:right}.route svg{flex:1;min-width:0;height:68px}.weight{display:grid;grid-template-columns:repeat(4,1fr);padding-top:17px;border-top:1px solid #accbf33b}.weight small{color:#bdd4ed}.weight b{display:block;font-size:21px;margin-top:2px}.weight>div:last-child{color:#80e3fb}.weight>div:last-child small{color:inherit}.card{margin-top:16px}.choice{width:100%;display:grid;grid-template-columns:1.3fr 1fr .8fr .98fr;align-items:center;text-align:left;gap:8px;padding:14px 15px;border:1px solid var(--line);border-radius:11px;color:#162946;margin-top:9px;font-weight:normal;font-size:15px}.choice:hover{border-color:#94b1ea}.choice[aria-pressed=true]{background:#f2f7ff;border-color:#3372de;box-shadow:inset 0 0 0 .4px #3372de}.choice b{font-size:16px}.choice small{margin-top:3px;font-size:12px}.choice span:last-child{text-align:right}.choice span:last-child b{font-size:19px;white-space:nowrap}.choice[aria-pressed=true] span:last-child b{color:var(--blue)}.radio{width:16px;height:16px;flex-shrink:0;border:1.5px solid #b5c3d6;border-radius:50%;background:#fff}.choice[aria-pressed=true] .radio{border:5px solid var(--blue)}.cost{margin-top:16px;padding:18px 0 0;border-top:1px solid var(--line)}.money{margin-top:8px;color:var(--muted);font-size:14px}.money strong{color:#1b3353;white-space:nowrap}.total{font-weight:bold;font-size:19px;color:#112440;margin:12px 0}.total b{font-size:24px;color:var(--blue)}.track{display:flex;height:7px;border-radius:7px;overflow:hidden;gap:2px;margin:12px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}.note{font-size:13px;line-height:1.5;color:var(--muted);margin-top:13px}.note b{color:#112440}.err{color:#ac3a1c}.subhead{margin-bottom:14px}.pill{font-size:12px;color:#125a52;background:#dcf7ed;padding:4px 8px;border-radius:6px}footer{margin:17px auto 28px;color:var(--muted);text-align:center;font-size:13px;padding:0 16px}
+[hidden]{display:none!important}
+@media(max-width:1020px){main{grid-template-columns:310px minmax(0,1fr);gap:14px}.flight,article,.card{padding:18px}.choice{padding:12px 9px;gap:5px}.choice .flex{gap:6px}.choice b{font-size:14px}.choice span:last-child b{font-size:16px}.weight b{font-size:18px}.weight small{font-size:12px}.subhead{flex-wrap:wrap}}
+@media(max-width:870px){main,header{width:min(620px,94%)}main{grid-template-columns:1fr}header{height:68px}.flight{padding:20px}.weight{gap:10px}.logo{font-size:23px}.demo{font-size:12px;padding-left:9px;margin-left:0}.route strong{font-size:30px}}
+@media(max-width:535px){.flight,article,.card{padding:16px}.route{gap:8px;margin-bottom:12px}.route svg{height:47px}.route small{font-size:12px}.weight{grid-template-columns:1fr 1fr}.choice{grid-template-columns:1fr 1fr;padding:12px;gap:10px}.choice span:last-child{grid-row:1;grid-column:2}.choice>span:nth-child(3){text-align:right}.choice b{font-size:16px}.choice span:last-child b{font-size:18px}.subhead .tabs{width:100%}.money{font-size:13px}.total{font-size:17px}.two{gap:7px}select,input{font-size:16px;padding:8px 5px}.demo{max-width:90px;line-height:1.2}.total b{font-size:21px}}
+main>* ,form,.tabs,.flight,.card,.route,.two>*,.three>*,.piece>*{min-width:0}
+.logo svg{margin-right:8px}.radio{margin-right:10px}.choice .flex,.logo,.check{gap:0}.check input{margin-right:8px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:870px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:535px){.flight,.card,article{padding:15px}.route div:last-child{max-width:38%}.route svg{margin:0 6px}.tabs button{padding-inline:6px}.two select{font-size:14px}.choice{grid-template-columns:1.1fr 1fr}.choice b{font-size:15px}.choice span:last-child b{font-size:16px}.radio{margin-right:6px}.weight>div{padding-bottom:5px}.weight{column-gap:4px}.subhead .tabs{margin-top:12px}.money{flex-wrap:wrap}.money strong{margin-left:auto}.demo{padding-left:6px;margin-left:6px}.logo{font-size:20px}.logo svg{width:29px;margin-right:5px}}
+@media(max-width:380px){.two select{font-size:13px}.two label,.three label,.tabs button{font-size:12px}.choice{padding:9px}.choice span:last-child b{font-size:15px}.route strong{font-size:25px}.route small{font-size:11px}}
+</style>
+<header><div class="flex logo"><svg viewBox="0 0 44 38" aria-hidden="true"><path fill="#135add" d="M1 7 42 1 24 37 17 22 33 8 13 18Z"/><path fill="#13a2d0" d="m3 22 10 1 5 11Z"/></svg>AirCalc<span class="demo">Демо</span></div><button id="reset">↺ &nbsp; Сбросить</button></header>
+<main><article><form id="form" autocomplete="off">
+<h1>Авиаперевозка груза</h1>
+<div class="two"><label>Откуда<select id="from"><option value="PVG">Шанхай</option><option value="PKX">Пекин</option><option value="CAN">Гуанчжоу</option></select></label>
+<label>Куда<select id="to"><option value="SVO">Москва</option><option value="LED">Санкт-Петербург</option></select></label></div>
+<label>Груз готов к отправке<input type="date" id="day" required min="2000-01-01" max="2099-12-31"></label>
+<hr><h2>Параметры груза</h2>
+<div class="two"><label>Общий вес, кг<input id="mass" type="number" value="120" min="0.01" max="100000" step="any" required></label><label>Число мест<input id="count" type="number" min="1" max="10000" value="4" required></label></div>
+<div class="tabs mode"><button type="button" id="dims" aria-pressed="true">Габариты места</button><button type="button" id="vol" aria-pressed="false">Общий объём</button></div>
+<div id="dimPanel"><div class="three"><label>Длина, см<input type="number" value="80" id="L" min="1" max="1200" step="any" required></label><label>Ширина, см<input type="number" value="60" id="W" min="1" max="1200" step="any" required></label><label>Высота, см<input type="number" value="50" id="H" min="1" max="1200" step="any" required></label></div><p class="note">Все места одинакового размера. Для разных мест укажи суммарный объём.</p></div>
+<label id="volumePanel" hidden>Объём всей партии, м³<input type="number" id="volume" min="0.000001" max="1000" step="any" value="0.96" disabled required></label>
+<hr><h2>Дополнительные услуги</h2>
+<label class="check"><input type="checkbox" id="pickup">Забор груза со склада</label>
+<label class="check"><input type="checkbox" id="docs">Экспортные документы</label>
+<details class="asidefoot"><summary>Как устроен расчёт</summary><p class="hint">Объёмный вес в кг равен объёму в см³, делённому на 6000. Из двух весов берём больший и округляем вверх до 0,5 кг. По нему выбираем тарифную ступень. Если провозная плата ниже минимума, берём минимум.</p><p class="hint">Каждое место учитывается в сборе за обработку. Дата вылета определяется по условным дням рейсов, начиная с дня готовности. Доставка до аэропорта назначения занимает указанное число календарных дней после вылета.</p></details>
+</form></article>
+<section><div class="flight">
+<div class="route"><div><strong id="start"></strong><small id="dep"></small></div>
+<svg viewBox="0 0 400 72" aria-hidden="true"><path d="M10 55Q200 -24 390 55" stroke="#92dfff" stroke-width="1.8" stroke-dasharray="5 6" fill="none"/><path d="M10 55Q105 15.5 200 15.5" stroke="#92dfff" stroke-width="2.4" fill="none"/><g stroke="#8adeff" fill="#184876" stroke-width="2"><circle cx="10" cy="55" r="6"/><circle cx="390" cy="55" r="6"/></g><path fill="#fff" transform="translate(200 16) scale(.8)" d="M-25 -9L-21 -9 -14 -4 -4 -4 -12 -22 -7 -22 8 -4 20 -4 Q35 0 20 4 L8 4 -7 22 -12 22 -4 4 -14 4 -21 9 -25 9 -21 0Z"/></svg>
+<div><strong id="end"></strong><small id="arr"></small></div></div>
+<div class="weight" id="weights"></div></div>
+<div class="card"><div class="row subhead"><h2>Варианты отправки</h2><div class="tabs"><button id="price" aria-pressed="true">Дешевле</button><button id="speed" aria-pressed="false">Быстрее</button></div></div>
+<div id="list"></div><div id="bill" aria-live="polite"></div></div></section></main>
+<footer>Все тарифы, сборы и расписания вымышлены. Цены в китайских юанях (CNY). Таможня и доставка от аэропорта не включены.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), num=id=>Number($(id).value);
+const fmt=(n,d=2)=>n.toLocaleString('ru-RU',{maximumFractionDigits:d}), yen=n=>fmt(n)+' ¥';
+const dateText=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short',timeZone:'UTC'}).replace(' г.','');
+const dayMs=86400000;
+const options=[
+ {name:'Эконом',days:[2,5],time:4,rates:[36,31,26,23,21,19],min:760,fee:185,unit:10},
+ {name:'Стандарт',days:[1,3,5,6],time:2,rates:[42,36,31,27,24,22],min:900,fee:140,unit:8},
+ {name:'Экспресс',days:[0,1,2,3,4,5,6],time:1,rates:[50,44,39,35,32,29],min:1150,fee:225,unit:12}
+];
+const thresholds=[0,45,100,300,500,1000],colors=['#195bd4','#26adbd','#ec923f','#8c6fd2'];
+let manual=false,fast=false,chosen=null;
+function tabs(a,b,on){
+ $(a).setAttribute('aria-pressed',String(!on));$(b).setAttribute('aria-pressed',String(on))
+}
+function dimensions(){return num('L')*num('W')*num('H')*num('count')/1e6}
+function mode(on){
+ if(on===manual)return;
+ if(on&&dimensions()>0&&dimensions()<=1000)$('volume').value=+dimensions().toFixed(9);
+ manual=on; tabs('dims','vol',on);$('dimPanel').hidden=on;$('volumePanel').hidden=!on;
+ for(let k of ['L','W','H'])$(k).disabled=on;
+ $('volume').disabled=!on;chosen=null;render();
+}
+function reset(){
+ $('form').reset();let today=new Date();$('day').value=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ fast=false;chosen=null;tabs('price','speed',false);mode(false);render()
+}
+function render(){
+ const from=$('from').value,to=$('to').value;
+ $('start').textContent=from;$('end').textContent=to;
+ $('dep').textContent=$('from').selectedOptions[0].textContent;$('arr').textContent=$('to').selectedOptions[0].textContent;
+ const volume=manual?num('volume'):dimensions(),mass=num('mass'),count=num('count'),vw=volume*1e6/6000;
+ const charge=Math.ceil(Math.max(vw,mass)*2-1e-9)/2;
+ const valid=$('form').checkValidity()&&volume<=1000;
+ $('weights').innerHTML=['Объём','Фактический вес','Объёмный вес','К оплате'].map((l,i)=>'<div><small>'+l+'</small><b>'+(valid?[(volume<.001?'<0,001':fmt(volume,3))+' м³',fmt(mass)+' кг',fmt(vw)+' кг',fmt(charge)+' кг'][i]:'—')+'</b></div>').join('');
+ if(!valid){let field=$('form').querySelector(':invalid');$('list').innerHTML='<p class="err">'+(field?'Проверь поле «'+field.parentNode.firstChild.textContent+'». Допустимый диапазон от '+field.min+' до '+field.max+(field.id==='count'?' (целое число)':'')+'.':'Объём партии превышает 1 000 м³. Уменьши габариты или количество мест.')+'</p>';$('bill').innerHTML='';return}
+ const ready=$('day').valueAsNumber, band=thresholds.filter(t=>charge>=t).length-1;
+ const quotes=options.map((q,id)=>{
+  let departure=ready;
+  while(!q.days.includes(new Date(departure).getUTCDay()))departure+=dayMs;
+  const rate=q.rates[band]+({PVG:0,PKX:-1,CAN:2})[from]+(to==='LED'?3:0);
+  const freight=Math.max(q.min,charge*rate),arrival=departure+q.time*dayMs;
+  const costs=[['Перевозка · '+fmt(charge)+' кг × '+rate+' ¥'+(freight>charge*rate?' (минимум)':''),freight],['Обработка · '+q.fee+' + '+count+' × '+q.unit+' ¥',q.fee+count*q.unit]];
+  if($('pickup').checked)costs.push(['Забор со склада',Math.max(180,charge*1.5)]);
+  if($('docs').checked)costs.push(['Экспортные документы',290]);
+  return {...q,id,departure,arrival,rate,costs,total:costs.reduce((sum,c)=>sum+c[1],0)}
+ });
+ const cheap=[...quotes].sort((a,b)=>a.total-b.total||a.arrival-b.arrival)[0];
+ const quick=[...quotes].sort((a,b)=>a.arrival-b.arrival||a.total-b.total)[0];
+ quotes.sort((a,b)=>fast?a.arrival-b.arrival||a.total-b.total:a.total-b.total||a.arrival-b.arrival);
+ const active=quotes.find(q=>q.id===chosen)??quotes[0];
+ $('list').innerHTML=quotes.map(q=>'<button class="choice" data-id="'+q.id+'" aria-pressed="'+(q===active)+'"><span class="flex"><i class="radio"></i><span><b>'+q.name+'</b><small>'+fmt(q.rate)+' ¥/кг</small></span></span><span>'+dateText(q.departure)+'<small>Вылет</small></span><span>'+dateText(q.arrival)+'<small>Прибытие</small></span><span><b>'+yen(q.total)+'</b><small>'+(q===cheap?'Мин. цена':q===quick?'Самый быстрый':'+'+yen(q.total-cheap.total))+'</small></span></button>').join('');
+ const diff=(cheap.arrival-quick.arrival)/dayMs;
+ const comparison=diff>0?'«'+quick.name+'» доставит груз на '+diff+' дн. раньше, чем «'+cheap.name+'». Доплата составит '+yen(quick.total-cheap.total)+'.':'Самый дешёвый вариант также самый быстрый.';
+ const min=active.min,breakText=band?thresholds[band]+'+ кг':'до 45 кг';
+ $('bill').innerHTML='<div class="cost"><div class="row"><b>Расчёт · '+active.name+'</b><span class="pill">Тариф '+breakText+'</span></div><div class="track" aria-hidden="true">'+active.costs.map(([l,v],i)=>'<div style="background:'+colors[i]+';flex:'+v+'"></div>').join('')+'</div>'+active.costs.map(([l,v],i)=>'<div class="money"><span><i class="dot" style="background:'+colors[i]+'"></i>'+l+'</span><strong>'+yen(v)+'</strong></div>').join('')+'<div class="money total">Итого <b>'+yen(active.total)+'</b></div><small>Минимальная плата за перевозку '+yen(min)+'.</small><p class="note"><b>'+(vw>mass+1e-8?'Расчёт по объёмному весу.':mass>vw+1e-8?'Расчёт по фактическому весу.':'Оба веса совпадают.')+'</b> '+comparison+'</p></div>'
+}
+$('list').onclick=e=>{let b=e.target.closest('button');if(b){chosen=Number(b.dataset.id);render();$('list').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+$('form').oninput=()=>{chosen=null;render()};$('form').onsubmit=e=>e.preventDefault();
+$('reset').onclick=reset;$('dims').onclick=()=>mode(false);$('vol').onclick=()=>mode(true);
+for(let id of ['price','speed'])$(id).onclick=()=>{fast=id==='speed';chosen=null;tabs('price','speed',fast);render()};
+reset();
+</script></html>
