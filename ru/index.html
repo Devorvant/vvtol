@@ -79,7 +79,11 @@
 <article class="card marine-card" data-group="Marine">
 <div class="visual"><img src="/lab/anchor/cover.webp" width="1672" height="941" alt="Катер с двухводомётной установкой, иллюстрация режима удержания позиции" loading="lazy"><span>Предварительный проект</span></div>
 <div class="copy"><h3><a href="#marine-control">Автоматизация управления катером</a></h3><p>Я оценивал мощность и компоновку движителей для катера длиной 10,2 м с двумя водомётами и носовым подруливающим устройством.</p>
-<div class="cardfoot"><span class="view">О проекте</span><a class="lab-quick" href="/lab/anchor/#ru">Виртуальный якорь →</a></div></div></article></div>
+<div class="cardfoot"><span class="view">О проекте</span><a class="lab-quick" href="/lab/anchor/#ru">Виртуальный якорь →</a></div></div></article>
+<article class="card marine-card aircalc-card" data-group="Aerospace">
+<div class="visual"><img src="/lab/aircalc/cover.webp" width="1100" height="619" loading="lazy" alt="Грузовая палета на подъёмной платформе у грузового люка самолёта"><span>ПО для авиаперевозок</span></div>
+<div class="copy"><h3><a href="#aircalc">AirCalc — Калькулятор авиаперевозок</a></h3><p>Я разработал инструмент на Python для сравнения тарифов на авиаперевозки и расписаний рейсов. Измените габариты коробок, чтобы оценить возможную экономию за счёт более компактной упаковки.</p>
+<div class="cardfoot"><span class="view">О проекте</span><a class="lab-quick" href="/lab/aircalc/">Попробовать калькулятор →</a></div></div></article></div>
 </section>
 
 <section class="band" id="research"><div class="bound feature">
@@ -336,6 +340,22 @@
 <div class="project-plates"><figure class="modal-image-block">
 <a href="/lab/anchor/#ru"><img src="/lab/anchor/cover.webp" width="1672" height="941" loading="lazy" alt="Катер с двухводомётной установкой, иллюстрация режима удержания позиции"></a>
 <figcaption class="modal-caption"><span>Концепт-иллюстрация</span><a href="/lab/anchor/#ru">Открыть модель →</a></figcaption></figure></div>
+</div></dialog>
+<dialog data-project="aircalc" aria-labelledby="title-aircalc">
+<div class="dialoghead"><h2 id="title-aircalc">AirCalc — Калькулятор авиаперевозок</h2><button class="dismiss" aria-label="Закрыть проект" autofocus>✕</button></div>
+<div class="inside">
+<div class="project-copy">
+<div class="project-intro"><div class="modal-role">ПО для авиаперевозок</div>
+<h3 class="modal-section-title">Зачем платить за 160 кг, если груз весит 120 кг?</h3>
+<div class="modal-text"><p>Четыре коробки размером 80 × 60 × 50 см каждая занимают 0,96 м³. При коэффициенте 6 000 см³/кг перевозчик рассчитывает стоимость по весу 160 кг. Если уменьшить высоту коробок до 35 см, стоимость будет определяться фактическим весом 120 кг.</p>
+<a class="action inline" href="/lab/aircalc/">Попробовать калькулятор</a></div></div>
+<div class="project-details"><h3 class="modal-section-title">Мой вклад</h3>
+<div class="modal-text"><p>Я разработал расчётный модуль на Python и веб-интерфейс на FastAPI. Инструмент читает тарифные таблицы Excel, извлекает таблицы из изображений с помощью OCR и сравнивает маршруты по дате вылета, весовой категории, дополнительным сборам и ограничениям на перевозку грузов.</p></div>
+<h3 class="modal-section-title">Интерактивная демонстрация</h3>
+<div class="modal-text"><p>Сравните самый дешёвый тариф с вариантом наиболее раннего прибытия. Эта упрощённая браузерная демонстрация использует условные тарифы и расписания рейсов из Китая в Россию.</p></div></div></div>
+<div class="project-plates"><figure class="modal-image-block">
+<a href="/lab/aircalc/"><img src="/lab/aircalc/cover.webp" width="1100" height="619" loading="lazy" alt="Грузовая палета на подъёмной платформе у грузового люка самолёта"></a>
+<figcaption class="modal-caption"><span>Погрузка груза · Иллюстрация</span><a href="/lab/aircalc/">Открыть калькулятор →</a></figcaption></figure></div>
 </div></dialog>
 </main>
 <footer class="bound"><a href="./">VVTOL</a><a href="about/">Об авторе</a><a href="#contact">Контакты</a><a href="/archive/">Архив сайта</a><a href="#top">Наверх ↑</a></footer>
