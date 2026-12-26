@@ -421,4 +421,4 @@ html:lang(ru) .result-value{font-size:17px}
 .journal-sign:is(:hover,:focus-visible) span span{text-decoration:underline;text-underline-offset:4px}
 .essay .journal-sign{margin-top:24px}
 .essay .journal-sign img{width:120px}
-@media(max-width:600px){.journal-sign{gap:14px}.essay .journal-sign img{width:94px}.journal-sign img{width:80px}}
+@media(max-width:600px){.journal-sign{gap:14px}.essay .journal-sign img{width:76px}.journal-sign img{width:64px}}
