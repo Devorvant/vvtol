@@ -409,3 +409,16 @@ html:lang(ru) .result-value{font-size:17px}
 }
 @media(max-width:780px){.cards .marine-card{grid-column:1/-1}}
 @media(max-width:460px){.work .filters button{padding-inline:6px;font-size:13px}}
+
+/* Author's journal */
+.journal-end{display:flex;justify-content:center;padding-top:28px}
+.journal-sign{display:inline-flex;align-items:center;gap:18px;text-align:left;max-width:100%;border-radius:8px}
+.journal-sign img{width:88px;height:auto;flex:none;border-radius:50%}
+.journal-sign>span{display:grid;gap:3px;line-height:1.35}
+.journal-sign strong{font-size:16px}
+.journal-sign em{font:italic 17px/1.3 Georgia,serif;color:#edc582}
+.journal-sign span span{font-size:14px;color:var(--blue)}
+.journal-sign:is(:hover,:focus-visible) span span{text-decoration:underline;text-underline-offset:4px}
+.essay .journal-sign{margin-top:24px}
+.essay .journal-sign img{width:120px}
+@media(max-width:600px){.journal-sign{gap:14px}.essay .journal-sign img{width:94px}.journal-sign img{width:80px}}
