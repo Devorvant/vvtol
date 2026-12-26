@@ -7,15 +7,17 @@ const russian=document.documentElement.lang==='ru';
 const featured=russian?[
   ['mc21-fcs','МС-21 · Пассажирский самолёт'],
   ['uav-autonomous','eVTOL · Конвертоплан'],
-  ['active-vibration-isolation','Виброизоляционная платформа · Эскиз']
+  ['active-vibration-isolation','Виброизоляционная платформа · Эскиз'],
+  ['marine-control','Катер · Виртуальный якорь']
 ]:[
   ['mc21-fcs','MC-21 · Passenger aircraft'],
   ['uav-autonomous','eVTOL · Tiltrotor concept'],
-  ['active-vibration-isolation','Isolation platform · Concept']
+  ['active-vibration-isolation','Isolation platform · Concept'],
+  ['marine-control','Motorboat · Virtual anchor']
 ];
 const hero=document.querySelector('.hero');
 const rotation=byId('rotation');
-const slideDelay=6000;
+const slideDelay=4000;
 let visible=0,start,timer,paused=false,hoveringLink=false;
 function scheduleSlide(){
   clearTimeout(timer);

@@ -34,7 +34,7 @@ nav a:hover,footer a:hover,.contactlinks a:hover,#featured:hover,.view,.plain,.l
 .photos img.shown{opacity:1;z-index:1}
 /* The previous photo stays underneath until the new one is fully opaque. */
 @media(prefers-reduced-motion:no-preference){
- .photos{--dissolve:2.6s}
+ .photos{--dissolve:1.7s}
  .photos img.previous{animation:hold-photo var(--dissolve) linear}
  .photos img.entering{animation:reveal-photo var(--dissolve) cubic-bezier(.36,.08,.64,.92)}
 }
@@ -139,6 +139,7 @@ dialog::backdrop{background:#02070dcf;backdrop-filter:blur(5px)}
 .result-item{flex:1;min-width:120px;padding:10px 0;border-top:1px solid var(--border)}
 @media(min-width:1600px){.photos img{width:min(67%,1250px);right:calc(50% - 1040px);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 85%,transparent)}}
 @media(max-width:1080px){
+.frames button{width:7.2vw;height:4.6vw}
 .bound{width:92%}.mast{gap:25px}nav{gap:24px}.herogrid{grid-template-columns:54% 46%}.story{max-width:420px}
 .cards{gap:15px}.copy{padding:18px}.copy h3,.areas h3{font-size:20px}.areas{gap:24px}
 .photos:after{background:linear-gradient(90deg,#070f1c 31%,#070f1cd1 42%,#070f1c10 82%),linear-gradient(0deg,#070f1cf7,#070f1c73 22%,#09162a0b 62%,#09152546)}
