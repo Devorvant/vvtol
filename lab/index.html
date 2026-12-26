@@ -92,11 +92,15 @@ footer a{color:var(--blue)}
 }
 @media(max-width:385px){.pair>a{display:none}.plot{padding-inline:10px}.data b{font-size:16px}.data small{font-size:12px}.controls{padding-inline:12px}.value{font-size:14px}}
 .brand .logo{display:flex;align-items:center;gap:6px;color:white;font:700 22px/1 Arial,sans-serif;letter-spacing:.04em;width:auto}.logo svg{width:34px;height:30px}@media(max-width:400px){.brand .logo{font-size:17px}.logo svg{width:25px}.pair{gap:7px}nav.wrap{font-size:12px;gap:5px}}
+html:lang(en) main a[lang=ru],html:lang(ru) main a[lang=en]{display:none}
 </style></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="../"><div class="logo"><svg viewBox="0 0 42 32" width="38" height="30" aria-hidden="true" style="fill:currentColor;stroke:none"><path fill="#71cfff" d="M0 4h8l10 18L29 4h8L20 31h-5z"/><path fill="#f3f9ff" d="M12 4h11l-5.5 10z"/><path fill="#ff8947" d="M31 19 42 2v13z"/></svg>VVTOL</div><span>Sergey Teterin</span></a>
 <div class="pair"><a href="../#active-vibration-isolation" data-i="project">View project</a><div class="lang"><button id="en">EN</button><button id="ru">RU</button></div></div></nav></header>
 <main class="wrap">
+<div style="margin-top:18px;font-size:14px;color:#72cbff">
+<a href="/lab/catalog/ru/" lang="ru">← Лаборатория</a><a href="/lab/catalog/" lang="en">← Interactive lab</a>
+</div>
 <div class="title"><div><h1 data-i="title">Active vibration isolation</h1><p data-i="lead">Change the base frequency and compare the platform motion with feedback on and off.</p></div></div>
 <div class="panel">
 <section class="rig"><div class="row"><h2 data-i="rig">1-DOF simulation</h2><button id="pause"><svg viewBox="0 0 16 16" fill="currentColor"><path id="playIcon"/></svg><span></span></button></div>
