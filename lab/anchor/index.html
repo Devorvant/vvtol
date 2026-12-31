@@ -112,6 +112,75 @@ details p{margin:12px 0 0;max-width:880px}
 .chartTools{bottom:8px;right:8px}.hint{font-size:11px;left:9px;bottom:10px;padding:0;max-width:44%}.key{gap:7px 13px;font-size:12px}.key i{width:10px;height:10px;margin-right:4px}
 body{overflow-wrap:anywhere}#lab h1{font-size:clamp(24px,8.4vw,34px)}}
 </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://vvtol.com/about/#person",
+      "name": "Sergey Teterin",
+      "alternateName": "Сергей Тетерин",
+      "url": "https://vvtol.com/about/",
+      "image": "https://vvtol.com/about/sergey-teterin.png",
+      "jobTitle": "Control systems engineer",
+      "sameAs": [
+        "https://www.linkedin.com/in/sergey-teterin/",
+        "https://vvtol.com/ru/about/",
+        "https://devorvant.ru/#about",
+        "https://devorvant.ru/index_en.html#about"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vvtol.com/#website",
+      "url": "https://vvtol.com/",
+      "name": "VVTOL",
+      "inLanguage": [
+        "ru",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://vvtol.com/about/#person"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://vvtol.com/lab/anchor/#webpage",
+      "url": "https://vvtol.com/lab/anchor/",
+      "name": "VVTOL — Virtual Anchor",
+      "description": "Compare free drift and position hold on a 10.2 m motorboat. Change the wind and current and watch the boat respond in this interactive VVTOL demonstration.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://vvtol.com/#website"
+      },
+      "publisher": {
+        "@id": "https://vvtol.com/about/#person"
+      },
+      "mainEntity": {
+        "@id": "https://vvtol.com/lab/anchor/#app"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://vvtol.com/lab/anchor/#app",
+      "url": "https://vvtol.com/lab/anchor/",
+      "inLanguage": "en",
+      "mainEntityOfPage": {
+        "@id": "https://vvtol.com/lab/anchor/#webpage"
+      },
+      "publisher": {
+        "@id": "https://vvtol.com/about/#person"
+      },
+      "description": "Compare free drift and position hold on a 10.2 m motorboat. Change the wind and current and watch the boat respond in this interactive VVTOL demonstration.",
+      "name": "VVTOL — Virtual Anchor",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any"
+    }
+  ]
+}
+</script>
 </head><body>
 <input class="lang" id="ru" name="lang" type="radio" checked><input class="lang" id="en" name="lang" type="radio">
 <header><a class="home" id="home" href="/#projects"><strong class="logo">VVTOL</strong><span lang="ru">← Все проекты</span><span lang="en">← All projects</span></a><nav><small><span lang="ru">Лаборатория</span><span lang="en">Interactive lab</span></small><div class="languages"><label for="ru">RU</label><label for="en">EN</label></div></nav></header>

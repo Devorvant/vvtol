@@ -12,6 +12,62 @@
 <link rel="preload" href="../fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../portfolio.css?v=12">
 <script src="../portfolio.js?v=6" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://vvtol.com/about/#person",
+      "name": "Sergey Teterin",
+      "alternateName": "Сергей Тетерин",
+      "url": "https://vvtol.com/about/",
+      "image": "https://vvtol.com/about/sergey-teterin.png",
+      "jobTitle": "Control systems engineer",
+      "sameAs": [
+        "https://www.linkedin.com/in/sergey-teterin/",
+        "https://vvtol.com/ru/about/",
+        "https://devorvant.ru/#about",
+        "https://devorvant.ru/index_en.html#about"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vvtol.com/#website",
+      "url": "https://vvtol.com/",
+      "name": "VVTOL",
+      "inLanguage": [
+        "ru",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://vvtol.com/about/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://vvtol.com/about/#webpage",
+      "url": "https://vvtol.com/about/",
+      "name": "Sergey Teterin | About VVTOL",
+      "description": "Sergey Teterin on flight control, physical experiments and the ideas behind VVTOL.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://vvtol.com/#website"
+      },
+      "publisher": {
+        "@id": "https://vvtol.com/about/#person"
+      },
+      "mainEntity": {
+        "@id": "https://vvtol.com/about/#person"
+      },
+      "about": {
+        "@id": "https://vvtol.com/about/#person"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
